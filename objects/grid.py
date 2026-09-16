@@ -1,5 +1,4 @@
-import pygame
-from objects.functions import relative_path
+from objects.misc import U, universal_drawing
 
 # Grille
 class Grid:
@@ -10,10 +9,13 @@ class Grid:
     - la taille de la marge autour de la case, par défaut 0px
     - la taille des cases, par défaut 100px
     """
-    def __init__(self, width, height, background_path: str, content: list, size = 75, edge = 0):
+    def __init__(self, width, height, background_path: str, content: list, size = U, edge = 0):
         self.width = width
         self.height = height
         self.size = size
         self.content = content
         self.edge = edge
-        self.background = pygame.transform.scale(pygame.image.load(relative_path(background_path)).convert_alpha(), (self.width * self.size, self.height * self.size))
+        self.background_path = background_path
+
+    def draw(self):
+        universal_drawing((0,0), (self.width * self.size, self.height * self.size), self.background_path)

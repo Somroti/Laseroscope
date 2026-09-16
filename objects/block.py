@@ -1,5 +1,4 @@
-import pygame
-from objects.functions import relative_path
+from objects.misc import U, universal_drawing
 
 # Bloc
 class Block:
@@ -8,8 +7,11 @@ class Block:
     - taille en fonction de la grille
     - texture renseignée avec son chemin relatif
     """
-    def __init__(self, coord: tuple, texture_path: str, size = 75):
+    def __init__(self, coord: tuple, texture_path: str, size = U):
         self.gx = coord[0] # grid x
         self.gy = coord[1] # grid y
         self.size = size
-        self.texture = pygame.transform.scale(pygame.image.load(relative_path(texture_path)).convert_alpha(), (self.size, self.size))
+        self.texture_path = texture_path
+
+    def draw(self):
+        universal_drawing((self.gx * U, self.gy * U), (self.size, self.size), self.texture_path)

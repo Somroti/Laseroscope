@@ -1,4 +1,4 @@
-""" Laser Arcade """
+""" Jeu NSI """
 import pygame
 from objects.grid import Grid
 from objects.block import Block
@@ -6,11 +6,6 @@ from objects.sound import Sound
 
 # Initialisation
 pygame.init()
-
-# Fenêtre
-WIDTH, HEIGHT = 854, 480 # La fenetre commence petite pour pas prendre tout l'ecran
-screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
-pygame.display.set_caption("Sheepism Studio")
 
 music1 = Sound("assets\\sounds\\music.mp3") # Rickroll
 music2 = Sound("assets\\sounds\\music2.mp3") # Truc Michael Jackson
@@ -51,9 +46,9 @@ while running:
 
 
     # Rendu
-    screen.blit(grid.background, (0,0))
+    grid.draw()
     for cell in grid.content:
-        screen.blit(cell.texture, (cell.gx * grid.size + grid.edge, cell.gy * grid.size + grid.edge))
+        cell.draw()
     pygame.display.flip()
 
 # Nettoyage

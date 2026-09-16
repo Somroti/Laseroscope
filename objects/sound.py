@@ -1,5 +1,5 @@
 import pygame
-from objects.functions import relative_path
+from objects.misc import relative_path
 
 class Sound:
     def __init__(self, path):
