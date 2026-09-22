@@ -14,4 +14,5 @@ class Block:
         self.texture_path = texture_path
 
     def draw(self):
+        """Se dessine"""
         universal_drawing((self.gx * U, self.gy * U), (self.size, self.size), self.texture_path)
