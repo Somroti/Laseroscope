@@ -1,4 +1,4 @@
 # Laser Arcade
-Le meilleur jeu de laser avec plein de mecaniques intéressates !
+Le meilleur jeu de lasers avec plein de mécaniques intéressantes !
 
 ---
