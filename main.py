@@ -9,8 +9,8 @@ from objects.misc import screen
 # Initialisation
 pygame.init()
 
-music1 = Sound("assets\\sounds\\music.mp3") # Rickroll
-music2 = Sound("assets\\sounds\\music2.mp3") # Truc Michael Jackson
+music1 = Sound("assets/sounds/music.mp3") # Rickroll
+music2 = Sound("assets/sounds/music2.mp3") # Truc Michael Jackson
 laser_list = []
 dir = 1
 
@@ -22,10 +22,10 @@ running = True
 
 # Pour ajouter un block: ajouter Block((coords),"chemindelimage") dans la liste Grid
 
-grid = Grid(25, 15, "assets\\textures\\fond.png",
-             [Block((0,0),"assets\\textures\\image.png"),
-              Block((4,2),"assets\\textures\\image.png"),
-              Block((5,2),"assets\\textures\\image.png"),])
+grid = Grid(25, 15, "assets/textures/fond.png",
+             [Block((0,0),"assets/textures/image.png"),
+              Block((4,2),"assets/textures/image.png"),
+              Block((5,2),"assets/textures/image.png"),])
 
 # Boucle principale
 while running:
@@ -60,7 +60,7 @@ while running:
         cell.draw()
 
     # Déplacements lasers
-    laser_list.append(Laser((250,250),"assets\\textures\\laser.png", dir))
+    laser_list.append(Laser((250,250),"assets/textures/laser.png", dir))
     for laser in laser_list:
         laser.forward()
         laser_list = laser.test_remove(laser_list)
