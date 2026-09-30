@@ -3,17 +3,19 @@ import pygame
 from objects.block import Block
 from objects.sound import Sound
 from objects.laser import Laser
+from objects.miror import Miror
+from objects.plain_block import PlainBlock
 
 # Initialisation
 pygame.init()
 
-music1 = Sound("assets/sounds/music.mp3") # Rickroll&
-music2 = Sound("assets/sounds/music2.mp3") # Truc Michael Jackson
-laser_list = [Laser((350,70), 20)]
+music1 = Sound("assets/sounds/music.mp3")
+music2 = Sound("assets/sounds/music2.mp3")
+laser_list = [Laser((350,70), 45)]
 block_list = [
-    Block((500,500), 45, "assets/textures/miror.png", (200,40)), # Miroir
-    Block((400,500), 85, "assets/textures/miror.png", (200,40)),
-    Block((500,400), 248, "assets/textures/miror.png", (200,40)),
+    Miror((500,500), 45), # Miroir
+    PlainBlock((800,500), 0),
+    Block((500,400), 248, "assets/textures/image.png", (200,40)),
     ]
 
 # Horloge
