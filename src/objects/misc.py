@@ -15,7 +15,7 @@ def relative_path(path: str):
     return os.path.join(os.path.dirname(os.path.dirname(__file__)), path)
 
 # Dessin universel
-def universal_drawing(coord: tuple, size: tuple, path, dir = 0):
+def universal_drawing(coord: tuple, size: tuple, path, angle = 0):
     """ Dessin en fonction de la hauteur de l'écran:
     - pygame.transform.rotate(image, dir: int ou float) -> image        Tourne
     - pygame.transform.scale(image, size: tuple) -> image               Redimensionne
@@ -25,7 +25,7 @@ def universal_drawing(coord: tuple, size: tuple, path, dir = 0):
                                         pygame.transform.scale(pygame.image.load(relative_path(path)).convert_alpha(),
                                                                (size[0] / 1000 * pygame.Surface.get_size(screen)[1],
                                                                 size[1] / 1000 * pygame.Surface.get_size(screen)[1])),
-                                        dir),
+                                        -angle),
                 (coord[0] / 1000 * pygame.Surface.get_size(screen)[1],
                  coord[1] / 1000 * pygame.Surface.get_size(screen)[1]))
 
@@ -37,4 +37,4 @@ def draw_line(color, start_pos: tuple, end_pos: tuple, width = 1):
                       start_pos[1] / 1000 * pygame.Surface.get_size(screen)[1]),
                      (end_pos[0] / 1000 * pygame.Surface.get_size(screen)[1],
                       end_pos[1] / 1000 * pygame.Surface.get_size(screen)[1]),
-                     int(round(width)))
+                     int(width))

@@ -1,4 +1,4 @@
-from math import tan
+from math import tan, radians
 
 class Point:
     """ Point: 
@@ -38,12 +38,9 @@ class Line:
                     return True
 
         else:                   # Segment
-            if self.go_right:
-                if self.start.x < x < self.end.x:
-                    return True
-            else:
-                if self.end.x < x < self.start.x:
-                    return True
+            if self.start.x < x < self.end.x:
+                return True
+
         return False
 
     def get_collision_with_line(self, line):
@@ -64,9 +61,10 @@ class Line:
             x = (self.y_intercept - line.y_intercept) / (line.slope - self.slope)
             y = self.slope * x + self.y_intercept
 
-        if not (self.is_in_range_x(x) or line.is_in_range_x(x)):
-            return None
-        return Point(x, y)
+        if self.is_in_range_x(x) and line.is_in_range_x(x):
+            return Point(x, y)
+        return None
+        
 
     def set_slope_from_angle(self, angle):
         """ Trouve le coefficient directeur de la droite en fonction d'un angle """
@@ -74,12 +72,12 @@ class Line:
             self.go_right = True # En bas considéré à droite
         else:
             self.go_right = False # En haut considéré à gauche
-        
+
         match angle:
             case angle if 0 < angle < 90 or 180 < angle < 270:
-                self.slope = 1 / tan(angle / 57.2958)
+                self.slope = 1 / tan(radians(angle))
             case angle if 90 < angle < 180 or 270 < angle < 360:
-                self.slope = tan(angle / 57.2958)
+                self.slope = 1 / tan(radians(angle))
             case 90 | 270:
                 self.slope = 0
             case 0:
@@ -98,11 +96,16 @@ class Line:
         # Si is_ray est vrai, change start en point
         if is_ray:
             self.start = point
+            
 
     def set_equation_from_points(self, point1: Point, point2: Point, is_segment = False):
         """ Trouve l'équation de droite en fonction de la position de 2 points lui appartenant """
-        self.slope = (point2.y - point1.y) / (point2.x - point1.x) # m = (y2 - y1) / (x2 - x1)
-        self.y_intercept = point1.y - (self.slope * point1.x)
+        if point1.x == point2.x: # Droite verticale
+            self.slope = None
+            self.y_intercept = point1.x
+        else:
+            self.slope = (point2.y - point1.y) / (point2.x - point1.x) # m = (y2 - y1) / (x2 - x1)
+            self.y_intercept = point1.y - (self.slope * point1.x)
 
         if point1.x < point2.x:
             self.go_right = True
