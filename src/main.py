@@ -4,14 +4,6 @@ from objects.block import Block
 from objects.sound import Sound
 from objects.laser import Laser
 
-def test(bloc: Block):
-    laser_list.append(Laser((bloc.pointa.x, bloc.pointa.y), (-bloc.angle + 135) % 360))
-    laser_list.append(Laser((bloc.pointb.x, bloc.pointb.y), (-bloc.angle + 45) % 360))
-    laser_list.append(Laser((bloc.pointc.x, bloc.pointc.y), (-bloc.angle + 315) % 360))
-    laser_list.append(Laser((bloc.pointd.x, bloc.pointd.y), (-bloc.angle + 225) % 360))
-    #laser_list.append(Laser((bloc.drawing_point.x, bloc.drawing_point.y), (10) % 360))
-
-
 # Initialisation
 pygame.init()
 
