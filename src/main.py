@@ -1,27 +1,28 @@
 """ Jeu NSI """
 import pygame
-from objects.grid import Grid
 from objects.block import Block
 from objects.sound import Sound
+from objects.laser import Laser
+from objects.miror import Miror
+from objects.plain_block import PlainBlock
 
 # Initialisation
 pygame.init()
 
-music1 = Sound("assets\\sounds\\music.mp3") # Rickroll
-music2 = Sound("assets\\sounds\\music2.mp3") # Truc Michael Jackson
+music1 = Sound("assets/sounds/music.mp3")
+music2 = Sound("assets/sounds/music2.mp3")
+laser_list = [Laser((350,70), 45)]
+block_list = [
+    Miror((500,500), 45), # Miroir
+    PlainBlock((800,500), 0),
+    Block((500,400), 248, "assets/textures/image.png", (200,40)),
+    ]
 
 # Horloge
 clock = pygame.time.Clock()
 
 # Boucle principale
 running = True
-
-# Pour ajouter un block: ajouter Block((coords),"chemindelimage") dans la liste Grid
-
-grid = Grid(25, 15, "assets\\textures\\fond.png",
-             [Block((0,0),"assets\\textures\\image.png"),
-              Block((4,2),"assets\\textures\\image.png"),
-              Block((5,2),"assets\\textures\\image.png"),])
 
 # Boucle principale
 while running:
@@ -30,7 +31,7 @@ while running:
 
     # Événements
     for event in pygame.event.get():
-        if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
+        if event.type == pygame.QUIT:
             running = False
 
         # Detections des touches de musique
@@ -44,11 +45,15 @@ while running:
             if event.key == pygame.K_4:
                 music2.stop()
 
+    # Application des collisions
+    for laser in laser_list:
+        laser.test_collision(block_list)
 
     # Rendu
-    grid.draw()
-    for cell in grid.content:
-        cell.draw()
+    for block in block_list:
+        block.draw()
+    for laser in laser_list:
+        laser.draw()
     pygame.display.flip()
 
 # Nettoyage

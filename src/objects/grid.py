@@ -18,4 +18,5 @@ class Grid:
         self.background_path = background_path
 
     def draw(self):
+        """Se dessine"""
         universal_drawing((0,0), (self.width * self.size, self.height * self.size), self.background_path)
