@@ -24,22 +24,36 @@ class Line:
         self.start = start
         self.end = end
 
-    def is_in_range_x(self, x):
+    def is_in_range(self, x, y):
         """ Vérifie que x soit bien sur la ligne """
         if self.start is None:  # Droite
             return True
+        
+        if self.slope is None: # Vertical
+            if self.end is None:    # Demi-droite
+                if self.go_right:
+                    if self.start.y < y:
+                        return True
+                else:
+                    if y < self.start.y:
+                        return True
 
-        if self.end is None:    # Demi-droite
-            if self.go_right:
-                if self.start.x < x:
-                    return True
-            else:
-                if x < self.start.x:
+            else:                   # Segment
+                if self.start.y < y < self.end.y:
                     return True
 
-        else:                   # Segment
-            if self.start.x < x < self.end.x:
-                return True
+        else:
+            if self.end is None:    # Demi-droite
+                if self.go_right:
+                    if self.start.x < x:
+                        return True
+                else:
+                    if x < self.start.x:
+                        return True
+
+            else:                   # Segment
+                if self.start.x < x < self.end.x:
+                    return True
 
         return False
 
@@ -61,7 +75,7 @@ class Line:
             x = (self.y_intercept - line.y_intercept) / (line.slope - self.slope)
             y = self.slope * x + self.y_intercept
 
-        if self.is_in_range_x(x) and line.is_in_range_x(x):
+        if self.is_in_range(x, y) and line.is_in_range(x, y):
             return Point(x, y)
         return None
         
