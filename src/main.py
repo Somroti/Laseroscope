@@ -18,6 +18,9 @@ block_list = [
     Block((500,400), 248, "assets/textures/image.png", (200,40)),
     ]
 
+left_pressed = False
+right_pressed = False
+
 # Horloge
 clock = pygame.time.Clock()
 
@@ -34,7 +37,7 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-        # Detections des touches de musique
+        # Détections des touches
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_1:
                 music1.play(10)
@@ -44,6 +47,19 @@ while running:
                 music2.play()
             if event.key == pygame.K_4:
                 music2.stop()
+
+        # Détection des clics
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == pygame.BUTTON_LEFT:
+                left_pressed = True
+            if event.button == pygame.BUTTON_RIGHT:
+                right_pressed = True
+
+        if event.type == pygame.MOUSEBUTTONUP:
+            if event.button == pygame.BUTTON_LEFT:
+                left_pressed = False
+            if event.button == pygame.BUTTON_RIGHT:
+                right_pressed = False
 
     # Application des collisions
     for laser in laser_list:

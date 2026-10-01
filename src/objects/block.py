@@ -64,7 +64,7 @@ class Block:
                 self.drawing_point = copy(point)
             if point.y == self.drawing_point.y and point.x < self.drawing_point.x:
                 self.drawing_point = copy(point)
-        self.drawing_point.x -= self.b * abs(sin(radians(self.angle)))       
+        self.drawing_point.x -= self.b * abs(sin(radians(self.angle)))
 
     def draw(self):
         """ Se dessine """
