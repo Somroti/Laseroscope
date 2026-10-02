@@ -1,7 +1,7 @@
-
+""" Block """
 from copy import copy
 from math import sqrt, sin, cos, atan, radians
-from objects.line import Point, Line
+from objects.line import Point, Side
 from objects.misc import U, universal_drawing
 
 # Bloc
@@ -45,10 +45,10 @@ class Block:
 
     def set_sides(self):
         """ Trouve les"""
-        self.sideab = Line(None, None, True)
-        self.sidebc = Line(None, None, True)
-        self.sidecd = Line(None, None, True)
-        self.sideda = Line(None, None, True)
+        self.sideab = Side(None, None, True)
+        self.sidebc = Side(None, None, True)
+        self.sidecd = Side(None, None, True)
+        self.sideda = Side(None, None, True)
         self.sideab.set_equation_from_points(self.pointa, self.pointb, True)
         self.sidebc.set_equation_from_points(self.pointb, self.pointc, True)
         self.sidecd.set_equation_from_points(self.pointc, self.pointd, True)

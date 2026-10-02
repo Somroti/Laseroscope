@@ -1,4 +1,4 @@
-from math import tan, radians
+from math import tan, atan, radians, degrees
 
 class Point:
     """ Point: 
@@ -23,6 +23,34 @@ class Line:
         self.go_right = go_right
         self.start = start
         self.end = end
+        self.angle = 0
+        self.update_angle()
+
+    def update_angle(self):
+        """ Met à jour l'angle de la ligne """
+        if self.slope is None: # Vertical
+            if self.go_right:
+                self.angle = 0
+            else:
+                self.angle = 180
+
+        elif self.slope == 0:  # Horizontal
+            if self.go_right:
+                self.angle = 90
+            else:
+                self.angle = 270
+
+        else:
+            if 0 < self.slope:
+                if self.go_right:
+                    self.angle = abs(degrees(atan(self.slope))) + 90
+                else:
+                    self.angle = abs(degrees(atan(self.slope))) + 270
+            else:
+                if self.go_right:
+                    self.angle = 90 - abs(degrees(atan(self.slope)))
+                else:
+                    self.angle = 270 - abs(degrees(atan(self.slope)))
 
     def is_in_range(self, x, y):
         """ Vérifie que x soit bien sur la ligne """
@@ -88,9 +116,7 @@ class Line:
             self.go_right = False # En haut considéré à gauche
 
         match angle:
-            case angle if 0 < angle < 90 or 180 < angle < 270:
-                self.slope = 1 / tan(radians(angle))
-            case angle if 90 < angle < 180 or 270 < angle < 360:
+            case angle if 0 < angle < 90 or 180 < angle < 270 or 90 < angle < 180 or 270 < angle < 360:
                 self.slope = 1 / tan(radians(angle))
             case 90 | 270:
                 self.slope = 0
@@ -102,6 +128,8 @@ class Line:
     def set_equation_from_angle_and_point(self, angle, point: Point, is_ray = False):
         """ Trouve l'équation de droite en fonction de la position d'un angle et d'un point lui appartenant """
         self.set_slope_from_angle(angle)
+        self.angle = angle
+
         if self.slope is not None:
             self.y_intercept = point.y - (self.slope * point.x)
         else:
@@ -110,7 +138,6 @@ class Line:
         # Si is_ray est vrai, change start en point
         if is_ray:
             self.start = point
-            
 
     def set_equation_from_points(self, point1: Point, point2: Point, is_segment = False):
         """ Trouve l'équation de droite en fonction de la position de 2 points lui appartenant """
@@ -142,3 +169,11 @@ class Line:
                 if is_segment: # Si is_segment est vrai, change start et end en point2 et point1
                     self.start = point2
                     self.end = point1
+
+        self.update_angle()
+
+class Side(Line):
+    def __init__(self, slope, y_intercept, go_right: bool, start=None, end=None):
+        super().__init__(slope, y_intercept, go_right, start, end)
+        self.reflective = False
+        self.refractive = False

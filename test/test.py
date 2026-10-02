@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 # ... pour pouvoir importer ceci.
 from objects.block import Block
 from objects.laser import Laser
-from objects.line import Point
+from objects.line import Point, Line
 
 block1 = Block((500,500), 45, None, (200,40))
 assert block1.pointa.x == 584.8528137423857
@@ -42,7 +42,7 @@ assert block3.pointd.y == 500.210517324997
 
 block_list = [block1, block2, block3]
 laser = Laser((0,0), 44)
-laser_collision_points = laser.get_collision_points_in_zone(block_list)
+laser_collision_points, _ = laser.get_collision_points_in_zone(block_list)
 assert laser_collision_points[0].x == 560.7488861768666
 assert laser_collision_points[0].y == 580.6724700604431
 assert laser_collision_points[1].x == 421.7960488949158
@@ -52,5 +52,22 @@ assert laser_collision_points[2].y == 400.75496864025774
 assert laser_collision_points[3].x == 413.82328024146614
 assert laser_collision_points[3].y == 428.52655124228824
 
+line1 = Line(None, 10, True)
+assert line1.angle == 0
+line2 = Line(0, 0, False)
+assert line2.angle == 270
+line3 = Line(-1, 0, True)
+assert line3.angle == 45
+line4 = Line(0.5, 0, False)
+assert line4.angle == 296.565051177078
+line5 = Line(-1000, 0, False)
+assert line5.angle == 180.0572957604145
+
+
+assert laser.angle == 44
+assert block1.sideab.angle == 225
+assert block1.sidebc.angle == 315
+assert block1.sidecd.angle == 45
+assert block1.sideda.angle == 135
 
 print("Test OK")

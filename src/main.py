@@ -1,4 +1,5 @@
 """ Jeu NSI """
+from copy import copy
 import pygame
 from objects.block import Block
 from objects.sound import Sound
@@ -11,11 +12,12 @@ pygame.init()
 
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
-laser_list = [Laser((350,70), 45)]
+laser_list = [Laser((350,70), 16)]
 block_list = [
-    Miror((500,500), 45), # Miroir
+    Miror((500,500), 0), # Miroir
+    Miror((600, 100), 220),
     PlainBlock((800,500), 0),
-    Block((500,400), 248, "assets/textures/image.png", (200,40)),
+    Block((900,400), 248, "assets/textures/image.png", (200,40)),
     ]
 
 left_pressed = False
@@ -62,8 +64,10 @@ while running:
                 right_pressed = False
 
     # Application des collisions
-    for laser in laser_list:
-        laser.test_collision(block_list)
+    for laser in laser_list.copy():
+        new_laser_list = laser.test_collision(block_list, laser_list) # Renvoie None si pas de changement
+        if new_laser_list is not None:
+            laser_list = new_laser_list # La liste change
 
     # Rendu
     for block in block_list:
