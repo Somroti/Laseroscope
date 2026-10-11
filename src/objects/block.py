@@ -23,10 +23,10 @@ class Block:
         self.set_drawing_point()
         self.set_sides()
 
-    def set_corners(self):
+    def set_corners(self) -> None:
         """ Trouve les coordonnées des 4 coins du rectangle """
         # Grosse formule, voir schéma de la mort.png
-        alpha = self.angle
+        alpha = (360 - self.angle) % 360
         L = sqrt((self.a / 2) ** 2 + (self.b / 2 ) ** 2)
         beta = radians(alpha) + atan((self.a/2)/(self.b/2))
         l1 = L * sin(beta)
@@ -34,17 +34,47 @@ class Block:
         
         xa = self.x + l1
         ya = self.y - l2
-        xb, yb = xa - (self.b * sin(radians(self.angle))), ya + (self.b * cos(radians(self.angle)))
-        xc, yc = xb - (self.a * cos(radians(self.angle))), yb - (self.a * sin(radians(self.angle)))
-        xd, yd = xc + (self.b * sin(radians(self.angle))), yc - (self.b * cos(radians(self.angle)))
+        match alpha:
+            case 0:
+                xb, yb = xa, ya + self.b
+                xc, yc = xb - self.a, yb
+                xd, yd = xc, yc - self.b
+            case 90:
+                xb, yb = xa - self.b, ya
+                xc, yc = xb, yb - self.a
+                xd, yd = xc + self.b, yc
+            case 180:
+                xb, yb = xa, ya - self.b
+                xc, yc = xb + self.a, yb
+                xd, yd = xc, yc + self.b
+            case 270:
+                xb, yb = xa + self.b, ya
+                xc, yc = xb, yb + self.a
+                xd, yd = xc - self.b, yc
+            case alpha if 0 < alpha < 90:
+                xb, yb = xa - (self.b * sin(radians(alpha % 90))), ya + (self.b * cos(radians(alpha % 90)))
+                xc, yc = xb - (self.a * cos(radians(alpha % 90))), yb - (self.a * sin(radians(alpha % 90)))
+                xd, yd = xc + (self.b * sin(radians(alpha % 90))), yc - (self.b * cos(radians(alpha % 90)))
+            case alpha if 90 < alpha < 180:
+                xb, yb = xa - (self.b * cos(radians(alpha % 90))), ya - (self.b * sin(radians(alpha % 90)))
+                xc, yc = xb + (self.a * sin(radians(alpha % 90))), yb - (self.a * cos(radians(alpha % 90)))
+                xd, yd = xc + (self.b * cos(radians(alpha % 90))), yc + (self.b * sin(radians(alpha % 90)))
+            case alpha if 180 < alpha < 270:
+                xb, yb = xa + (self.b * sin(radians(alpha % 90))), ya - (self.b * cos(radians(alpha % 90)))
+                xc, yc = xb + (self.a * cos(radians(alpha % 90))), yb + (self.a * sin(radians(alpha % 90)))
+                xd, yd = xc - (self.b * sin(radians(alpha % 90))), yc + (self.b * cos(radians(alpha % 90)))
+            case alpha if 270 < alpha < 360:
+                xb, yb = xa + (self.b * cos(radians(alpha % 90))), ya + (self.b * sin(radians(alpha % 90)))
+                xc, yc = xb - (self.a * sin(radians(alpha % 90))), yb + (self.a * cos(radians(alpha % 90)))
+                xd, yd = xc - (self.b * cos(radians(alpha % 90))), yc - (self.b * sin(radians(alpha % 90)))
 
         self.pointa = Point(xa, ya)
         self.pointb = Point(xb, yb)
         self.pointc = Point(xc, yc)
         self.pointd = Point(xd, yd)
 
-    def set_sides(self):
-        """ Trouve les"""
+    def set_sides(self) -> None:
+        """ Trouve les côtés du rectangle """
         self.sideab = Side(None, None, True)
         self.sidebc = Side(None, None, True)
         self.sidecd = Side(None, None, True)
@@ -55,7 +85,7 @@ class Block:
         self.sideda.set_equation_from_points(self.pointd, self.pointa, True)
         self.sides = [self.sideab, self.sidebc, self.sidecd, self.sideda]
 
-    def set_drawing_point(self):
+    def set_drawing_point(self) -> None:
         """ Trouve le point de dessin utilisé dans self.draw() """
         self.corners_to_test = [self.pointb, self.pointc, self.pointd]
         self.drawing_point = copy(self.pointa)
@@ -64,8 +94,11 @@ class Block:
                 self.drawing_point = copy(point)
             if point.y == self.drawing_point.y and point.x < self.drawing_point.x:
                 self.drawing_point = copy(point)
-        self.drawing_point.x -= self.b * abs(sin(radians(self.angle)))
+        if 0 < 360 - self.angle < 90 or 180 < 360 - self.angle < 270:
+            self.drawing_point.x -= self.b * abs(sin(radians(360 - self.angle)))
+        elif 90 < 360 - self.angle < 180 or 270 < 360 - self.angle < 360:
+            self.drawing_point.x -= self.a * abs(cos(radians(360 - self.angle)))
 
-    def draw(self):
+    def draw(self) -> None:
         """ Se dessine """
-        universal_drawing((self.drawing_point.x, self.drawing_point.y), (self.a, self.b), self.texture_path, self.angle)
+        universal_drawing((self.drawing_point.x, self.drawing_point.y), (self.a, self.b), self.texture_path, 360 - self.angle)

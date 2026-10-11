@@ -8,11 +8,11 @@ class Sound:
     def __init__(self, path):
         self.sound = pygame.mixer.Sound(relative_path(path))
 
-    def play(self, volume = 10):
+    def play(self, volume = 10) -> None:
         """Se lance. Définir un volume lors du lancement (par défaut 10)"""
         self.sound.set_volume(volume)
         self.sound.play()
 
-    def stop(self):
+    def stop(self) -> None:
         """S'arrête"""
         self.sound.stop()

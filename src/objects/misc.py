@@ -7,15 +7,15 @@ U = 75
 # Fenêtre
 WIDTH, HEIGHT = 854, 480 # La fenetre commence petite pour pas prendre tout l'ecran
 screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
-pygame.display.set_caption("Sheepism Studio")
+pygame.display.set_caption("Laser Arcade")
 
 # Chemin relatif
-def relative_path(path: str):
+def relative_path(path: str) -> str:
     """ Chemin relatif à partir de l'emplacement de main.py """
     return os.path.join(os.path.dirname(os.path.dirname(__file__)), path)
 
 # Dessin universel
-def universal_drawing(coord: tuple, size: tuple, path, angle = 0):
+def universal_drawing(coord: tuple, size: tuple, path, angle = 0) -> None:
     """ Dessin en fonction de la hauteur de l'écran:
     - pygame.transform.rotate(image, dir: int ou float) -> image        Tourne
     - pygame.transform.scale(image, size: tuple) -> image               Redimensionne
@@ -29,7 +29,7 @@ def universal_drawing(coord: tuple, size: tuple, path, angle = 0):
                 (coord[0] / 1000 * pygame.Surface.get_size(screen)[1],
                  coord[1] / 1000 * pygame.Surface.get_size(screen)[1]))
 
-def draw_line(color, start_pos: tuple, end_pos: tuple, width = 1):
+def draw_line(color, start_pos: tuple, end_pos: tuple, width = 1) -> None:
     """ Dessine un segment en fonction de la hauteur de l'écran """
     pygame.draw.line(screen,
                      color,

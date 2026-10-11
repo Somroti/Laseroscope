@@ -1,7 +1,10 @@
+""" Le laser, l'essence même du jeu """
+from copy import copy
+from math import sqrt
 from objects.block import Block
 from objects.line import Point, Line
 from objects.misc import draw_line
-from math import sqrt
+
 
 # Laser
 class Laser(Line):
@@ -11,15 +14,14 @@ class Laser(Line):
     - texture renseignée avec son chemin relatif
     - direction en degrés (0 = vers le bas)
     """
-    def __init__(self, coord: tuple, angle):
+    def __init__(self, coord: tuple, angle: int):
         self.angle = angle % 360
-        self.do_update_collision = True
 
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
         self.set_equation_from_angle_and_point(angle, Point(coord[0], coord[1]), True)
         self.end = None
 
-    def get_collision_points_in_zone(self, block_list: list) -> list:
+    def get_collision_points_in_zone(self, block_list: list) -> tuple:
         """ Trouve les points de la zone par lesquels le laser coupe les côtés des blocs de la zone """
         collision_point_list = []
         collision_side_list = []
@@ -32,39 +34,42 @@ class Laser(Line):
                         collision_side_list.append(side)
         return collision_point_list, collision_side_list
 
-    def get_closer_point(self, point_list: list, side_list: list):
+    def get_closer_point(self, point_list: list, side_list: list) -> tuple:
         """ Trouve le point le plus proche de l'origine du laser """
         if len(point_list) > 1:
-            selected_point = point_list[0]
-            selected_side = side_list[0]
+            selected_point = copy(point_list[0])
+            selected_side = copy(side_list[0])
             for point_nb in range(1, len(point_list)):
-                tested_point = point_list[point_nb]
+                tested_point = copy(point_list[point_nb])
                 tested_point_distance = sqrt((self.start.x - tested_point.x) ** 2 + (self.start.y - tested_point.y) ** 2)
                 selected_point_distance = sqrt((self.start.x - selected_point.x) ** 2 + (self.start.y - selected_point.y) ** 2)
                 if tested_point_distance < selected_point_distance:
-                    selected_point = tested_point
-                    selected_side = side_list[point_nb]
+                    selected_point = copy(tested_point)
+                    selected_side = copy(side_list[point_nb])
         elif len(point_list) == 1:
-            selected_point = point_list[0]
-            selected_side = side_list[0]
+            selected_point = copy(point_list[0])
+            selected_side = copy(side_list[0])
         else:
             return None, None
         return selected_point, selected_side
 
-    def test_collision(self, block_list: list, laser_list: list):
+    def test_collision(self, block_list: list, laser_list: list) -> list:
         """ Fait subir les collisions """
-        if self.do_update_collision:
-            self.do_update_collision = False
-            collision_point_list, collision_side_list = self.get_collision_points_in_zone(block_list)
-            end, side = self.get_closer_point(collision_point_list, collision_side_list)
-            if end is not None:
-                self.end = end
-                if side.reflective:
-                    angle =  side.angle - self.angle + 90
-                    laser_list.append(Laser((end.x, end.y), angle))
-                    return laser_list
+        collision_point_list, collision_side_list = self.get_collision_points_in_zone(block_list)
+        end, side = copy(self.get_closer_point(collision_point_list, collision_side_list))
+        if end is not None:
+            self.end = copy(end)
+            if side.reflective:
+                if self.angle % 90 == side.angle % 90:
+                    angle = self.angle + 180
+                elif self.angle % 90 < side.angle % 90:
+                    angle = side.angle + 90 + side.angle % 90 + 360 - self.angle % 90
+                else:
+                    angle = side.angle + 90 - self.angle % 90 - 360 + side.angle % 90
+                laser_list.append(Laser((end.x, end.y), angle % 360))
+                return laser_list
 
-    def draw(self):
+    def draw(self) -> None:
         """ Se dessine """
         # "Demi droite" = segment giga long (sinon impossible à dessiner)
         if self.end is None:
@@ -82,4 +87,3 @@ class Laser(Line):
         # Segment
         else:
             draw_line((255,0,0), (self.start.x, self.start.y), (self.end.x, self.end.y))
-

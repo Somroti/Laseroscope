@@ -26,7 +26,7 @@ class Line:
         self.angle = 0
         self.update_angle()
 
-    def update_angle(self):
+    def update_angle(self) -> None:
         """ Met à jour l'angle de la ligne """
         if self.slope is None: # Vertical
             if self.go_right:
@@ -43,20 +43,22 @@ class Line:
         else:
             if 0 < self.slope:
                 if self.go_right:
-                    self.angle = abs(degrees(atan(self.slope))) + 90
+                    self.angle = degrees(atan(1 / self.slope))
                 else:
-                    self.angle = abs(degrees(atan(self.slope))) + 270
+                    self.angle = degrees(atan(1 / self.slope)) + 180
             else:
                 if self.go_right:
-                    self.angle = 90 - abs(degrees(atan(self.slope)))
+                    self.angle = degrees(atan(-self.slope)) + 90
                 else:
-                    self.angle = 270 - abs(degrees(atan(self.slope)))
+                    self.angle = degrees(atan(-self.slope)) + 270
 
-    def is_in_range(self, x, y):
+        self.angle = self.angle % 360
+
+    def is_in_range(self, x, y) -> bool:
         """ Vérifie que x soit bien sur la ligne """
         if self.start is None:  # Droite
             return True
-        
+
         if self.slope is None: # Vertical
             if self.end is None:    # Demi-droite
                 if self.go_right:
@@ -80,12 +82,16 @@ class Line:
                         return True
 
             else:                   # Segment
-                if self.start.x < x < self.end.x:
-                    return True
+                if self.go_right:
+                    if self.start.x < x < self.end.x:
+                        return True
+                else:
+                    if self.end.x < x < self.start.x:
+                        return True
 
         return False
 
-    def get_collision_with_line(self, line):
+    def get_collision_with_line(self, line) -> Point:
         """ Trouve le point d'intersection entre 2 lignes s'il existe """
         if self.slope == line.slope: # Droites parallèles
             return None
@@ -99,36 +105,39 @@ class Line:
         else:
             #     m1x + p1 = m2x + p2
             # <=> p1 - p2 = m2*x - m1*x
-            # <=> (p1 - p2) / (m2 - m1) = x
+            # <=> p1 - p2 = (m2 - m1) * x
+            # <=> (p1 - p2) / (m2 - m1) = x      (m2-m1 différent de zéro grâce à la condition car m2 différent de m1)
             x = (self.y_intercept - line.y_intercept) / (line.slope - self.slope)
             y = self.slope * x + self.y_intercept
 
         if self.is_in_range(x, y) and line.is_in_range(x, y):
             return Point(x, y)
         return None
-        
 
-    def set_slope_from_angle(self, angle):
-        """ Trouve le coefficient directeur de la droite en fonction d'un angle """
+    def set_slope_from_angle(self, angle) -> None:
+        """ Trouve le coefficient directeur de la droite en fonction d'un angle
+        Précondition: angle >= 0 """
+        assert angle >= 0
+
         if 0 <= angle < 180:
             self.go_right = True # En bas considéré à droite
         else:
             self.go_right = False # En haut considéré à gauche
 
         match angle:
-            case angle if 0 < angle < 90 or 180 < angle < 270 or 90 < angle < 180 or 270 < angle < 360:
-                self.slope = 1 / tan(radians(angle))
+            case angle if 0 < angle < 90 or 180 < angle < 270:
+                self.slope = 1 / tan(radians(angle % 90))
+            case angle if 90 < angle < 180 or 270 < angle < 360:
+                self.slope = -tan(radians(angle % 90))
             case 90 | 270:
                 self.slope = 0
-            case 0:
-                self.slope = None
-            case 180:
+            case 0 | 180:
                 self.slope = None
 
-    def set_equation_from_angle_and_point(self, angle, point: Point, is_ray = False):
+    def set_equation_from_angle_and_point(self, angle, point: Point, is_ray = False) -> None:
         """ Trouve l'équation de droite en fonction de la position d'un angle et d'un point lui appartenant """
         self.set_slope_from_angle(angle)
-        self.angle = angle
+        self.angle = angle % 360
 
         if self.slope is not None:
             self.y_intercept = point.y - (self.slope * point.x)
@@ -139,7 +148,7 @@ class Line:
         if is_ray:
             self.start = point
 
-    def set_equation_from_points(self, point1: Point, point2: Point, is_segment = False):
+    def set_equation_from_points(self, point1: Point, point2: Point, is_segment = False) -> None:
         """ Trouve l'équation de droite en fonction de la position de 2 points lui appartenant """
         if point1.x == point2.x: # Droite verticale
             self.slope = None
@@ -150,25 +159,17 @@ class Line:
 
         if point1.x < point2.x:
             self.go_right = True
-            if is_segment: # Si is_segment est vrai, change start et end en point1 et point2
-                self.start = point1
-                self.end = point2
         elif point2.x < point1.x:
             self.go_right = False
-            if is_segment: # Si is_segment est vrai, change start et end en point2 et point1
-                self.start = point2
-                self.end = point1
         else: # Droite verticale
             if point1.y < point2.y:
                 self.go_right = True # En bas considéré à droite
-                if is_segment: # Si is_segment est vrai, change start et end en point1 et point2
-                    self.start = point1
-                    self.end = point2
             else:
                 self.go_right = False # En haut considéré à gauche
-                if is_segment: # Si is_segment est vrai, change start et end en point2 et point1
-                    self.start = point2
-                    self.end = point1
+        
+        if is_segment: # Si is_segment est vrai, change start et end en point1 et point2
+            self.start = point1
+            self.end = point2
 
         self.update_angle()
 
