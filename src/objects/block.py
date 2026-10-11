@@ -28,7 +28,7 @@ class Block:
         # Grosse formule, voir schéma de la mort.png
         alpha = (360 - self.angle) % 360
         L = sqrt((self.a / 2) ** 2 + (self.b / 2 ) ** 2)
-        beta = radians(alpha) + atan((self.a/2)/(self.b/2))
+        beta = radians(alpha) + atan((self.a / 2) / (self.b / 2))
         l1 = L * sin(beta)
         l2 = L * cos(beta)
         

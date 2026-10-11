@@ -88,7 +88,7 @@ while running:
                     screen.get_real_mouse_pos()):  # Check d'abord si left pressed: evite les maths inutiles
                 selected_block = block
 
-        # Appliquer le drag
+    # Appliquer le drag
     if selected_block is not None:
         if left_pressed:
             selected_block.change_position(screen.get_real_mouse_pos())

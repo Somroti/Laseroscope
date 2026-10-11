@@ -24,24 +24,26 @@ class Screen:
         - pygame.transform.scale(image, size: tuple) -> image               Redimensionne
         - pygame.image.load(path).convert_alpha() -> image                  Charge l'image
         """
-        self.window.blit(pygame.transform.rotate(
-                                            pygame.transform.scale(
-                                                pygame.image.load(relative_path(path)).convert_alpha(),
-                                                    (size[0] / 1000 * pygame.Surface.get_size(self.window)[1],
-                                                        size[1] / 1000 * pygame.Surface.get_size(self.window)[1])),
-                                            -angle),
-                    (coord[0] / 1000 * pygame.Surface.get_size(self.window)[1],
-                    coord[1] / 1000 * pygame.Surface.get_size(self.window)[1]))
+        self.window.blit(
+            pygame.transform.rotate(
+                pygame.transform.scale(
+                    pygame.image.load(relative_path(path)).convert_alpha(),
+                    (size[0] / 1000 * pygame.Surface.get_size(self.window)[1],
+                    size[1] / 1000 * pygame.Surface.get_size(self.window)[1])),
+                angle),
+            (coord[0] / 1000 * pygame.Surface.get_size(self.window)[1],
+             coord[1] / 1000 * pygame.Surface.get_size(self.window)[1]))
 
     def draw_line(self, color, start_pos: tuple, end_pos: tuple, width = 1):
         """ Dessine un segment en fonction de la hauteur de l'écran """
-        pygame.draw.line(self.window,
-                        color,
-                        (start_pos[0] / 1000 * pygame.Surface.get_size(self.window)[1],
-                        start_pos[1] / 1000 * pygame.Surface.get_size(self.window)[1]),
-                        (end_pos[0] / 1000 * pygame.Surface.get_size(self.window)[1],
-                        end_pos[1] / 1000 * pygame.Surface.get_size(self.window)[1]),
-                        int(width))
+        pygame.draw.line(
+            self.window,
+            color,
+            (start_pos[0] / 1000 * pygame.Surface.get_size(self.window)[1],
+             start_pos[1] / 1000 * pygame.Surface.get_size(self.window)[1]),
+            (end_pos[0] / 1000 * pygame.Surface.get_size(self.window)[1],
+             end_pos[1] / 1000 * pygame.Surface.get_size(self.window)[1]),
+            int(width))
 
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """
