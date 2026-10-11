@@ -2,7 +2,7 @@
 from copy import copy
 from math import sqrt, sin, cos, atan, radians
 from objects.line import Point, Side
-from objects.misc import U, universal_drawing
+from objects.misc import screen
 
 # Bloc
 class Block:
@@ -99,6 +99,48 @@ class Block:
         elif 90 < 360 - self.angle < 180 or 270 < 360 - self.angle < 360:
             self.drawing_point.x -= self.a * abs(cos(radians(360 - self.angle)))
 
+    def barycentric_formula(self, pa: Point, pb: Point, pc: Point, pd: Point):
+        try:
+            denominator = ((pb.y - pc.y) * (pa.x - pc.x) +
+                           (pc.x - pb.x) * (pa.y - pc.y))
+
+            a = ((pb.y - pc.y) * (pd.x - pc.x) +
+                 (pc.x - pb.x) * (pd.y - pc.y)) / denominator
+            b = ((pc.y - pa.y) * (pd.x - pc.x) +
+                 (pa.x - pc.x) * (pd.y - pc.y)) / denominator
+            c = 1 - a - b
+            return [a, b, c]
+        except ZeroDivisionError:
+            return [-1, -1, -1]  # return false
+
+    def is_point_in_block(self, mouse_coords: tuple):
+        point_mouse_coords = Point(mouse_coords[0], mouse_coords[1])
+        """ Premier Triangle ABC """
+
+        a, b, c = self.barycentric_formula(self.pointa, self.pointb, self.pointc, point_mouse_coords)
+
+        """ Deuxieme triangle ACD """
+
+        a2, b2, c2 = self.barycentric_formula(self.pointa, self.pointd, self.pointc, point_mouse_coords)
+
+        if (a >= 0 and b >= 0 and c >= 0) or (a2 >= 0 and b2 >= 0 and c2 >= 0):
+            return True
+        return False
+
+    def change_position(self, new_coords: tuple):
+        self.x = new_coords[0]
+        self.y = new_coords[1]
+        self.set_corners()
+        self.set_drawing_point()
+        self.set_sides()
+
+    def change_angle(self, new_angle: float):
+        self.angle = new_angle % 360
+        self.set_corners()
+        self.set_drawing_point()
+        self.set_sides()
+
     def draw(self) -> None:
         """ Se dessine """
-        universal_drawing((self.drawing_point.x, self.drawing_point.y), (self.a, self.b), self.texture_path, 360 - self.angle)
+        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y),
+                                 (self.a, self.b), self.texture_path, self.angle)

@@ -10,7 +10,7 @@ from math import isclose
 from objects.block import Block
 from objects.laser import Laser
 from objects.line import Line
-from objects.miror import Miror
+from objects.block_types import *
 
 # Coins des blocs corrects
 block1 = Block((500,500), 0, None, (200,40))
@@ -97,7 +97,7 @@ assert isclose(1, line6.slope)
 
 # Réflexion correcte
 laser_list = [Laser((350,70), 16)]
-block_list2 = [Miror((500,500), 45)]
+block_list2 = [Mirror((500,500), 45)]
 new_laser_list = laser_list[0].test_collision(block_list2, laser_list)
 assert new_laser_list[-1].angle == 254
 

@@ -3,7 +3,7 @@ from copy import copy
 from math import sqrt
 from objects.block import Block
 from objects.line import Point, Line
-from objects.misc import draw_line
+from objects.misc import screen
 
 
 # Laser
@@ -81,9 +81,9 @@ class Laser(Line):
 
             # Dessin différent si droite verticale (pas de mx + p)
             if self.slope is not None:
-                draw_line((255,0,0), (self.start.x, self.start.y), (infinite_value, self.slope * infinite_value + self.y_intercept))
+                screen.draw_line((255,0,0), (self.start.x, self.start.y), (infinite_value, self.slope * infinite_value + self.y_intercept))
             else:
-                draw_line((255,0,0), (self.start.x, self.start.y), (self.start.x, infinite_value))
+                screen.draw_line((255,0,0), (self.start.x, self.start.y), (self.start.x, infinite_value))
         # Segment
         else:
-            draw_line((255,0,0), (self.start.x, self.start.y), (self.end.x, self.end.y))
+            screen.draw_line((255,0,0), (self.start.x, self.start.y), (self.end.x, self.end.y))
