@@ -18,6 +18,11 @@ class Screen:
         self.window = pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE)
         pygame.display.set_caption("Laser Arcade")
 
+    def update_size(self):
+        """ Actualise la taille de la fenêtre """
+        self.width = pygame.Surface.get_size(self.window)[0]
+        self.height = pygame.Surface.get_size(self.window)[1]
+
     def universal_drawing(self, coord: tuple, size: tuple, path, angle = 0):
         """ Dessin en fonction de la hauteur de l'écran:
         - pygame.transform.rotate(image, dir: int ou float) -> image        Tourne
@@ -28,31 +33,31 @@ class Screen:
             pygame.transform.rotate(
                 pygame.transform.scale(
                     pygame.image.load(relative_path(path)).convert_alpha(),
-                    (size[0] / 1000 * pygame.Surface.get_size(self.window)[1],
-                    size[1] / 1000 * pygame.Surface.get_size(self.window)[1])),
+                    (size[0] / 1000 * self.height,
+                    size[1] / 1000 * self.height)),
                 angle),
-            (coord[0] / 1000 * pygame.Surface.get_size(self.window)[1],
-             coord[1] / 1000 * pygame.Surface.get_size(self.window)[1]))
+            (coord[0] / 1000 * self.height + ((self.width - self.height) / 2),
+             coord[1] / 1000 * self.height))
 
     def draw_line(self, color, start_pos: tuple, end_pos: tuple, width = 1):
         """ Dessine un segment en fonction de la hauteur de l'écran """
         pygame.draw.line(
             self.window,
             color,
-            (start_pos[0] / 1000 * pygame.Surface.get_size(self.window)[1],
-             start_pos[1] / 1000 * pygame.Surface.get_size(self.window)[1]),
-            (end_pos[0] / 1000 * pygame.Surface.get_size(self.window)[1],
-             end_pos[1] / 1000 * pygame.Surface.get_size(self.window)[1]),
+            (start_pos[0] / 1000 * self.height + ((self.width - self.height) / 2),
+             start_pos[1] / 1000 * self.height),
+            (end_pos[0] / 1000 * self.height + ((self.width - self.height) / 2),
+             end_pos[1] / 1000 * self.height),
             int(width))
 
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """
-        return (pygame.mouse.get_pos()[0] * 1000 / pygame.Surface.get_size(self.window)[1],
-                pygame.mouse.get_pos()[1] * 1000 / pygame.Surface.get_size(self.window)[1])
+        return ((pygame.mouse.get_pos()[0] - ((self.width - self.height) / 2)) * 1000 / self.height,
+                pygame.mouse.get_pos()[1] * 1000 / self.height)
 
     def draw(self):
         """ Se dessine (le fond) """
-        self.universal_drawing((0, 0), (1800,1000), self.background_path)
+        self.universal_drawing((0, 0), (1000, 1000), self.background_path)
 
 # Fenêtre
 # La fenetre commence petite pour pas prendre tout l'ecran
