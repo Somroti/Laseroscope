@@ -15,6 +15,7 @@ block_list = [
     Mirror((500,500), 0), # Miroir
     Mirror((500,300), 180),
     Mirror((200,100), 15),
+    BifacialMirror((150, 100), 0),
     PlainBlock((800, 500), 0),
     LaserGenerator((500, 400), 0),
     LaserGenerator((200, 500), 35)
@@ -96,10 +97,10 @@ while running:
                 do_object_moved = True
 
             if event.key == pygame.K_a and control_selected_block is not None:
-                control_selected_block.set_angle((control_selected_block.angle - 45))
+                control_selected_block.set_angle((control_selected_block.angle + 45))
                 do_object_moved = True
             if event.key == pygame.K_e and control_selected_block is not None:
-                control_selected_block.set_angle((control_selected_block.angle + 45))
+                control_selected_block.set_angle((control_selected_block.angle - 45))
                 do_object_moved = True
             if event.key == pygame.K_c and control_selected_block is not None:
                 control_selected_block.set_angle(0)
