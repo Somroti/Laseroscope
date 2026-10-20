@@ -1,6 +1,7 @@
 """ Divers """
 import os
 import pygame
+from objects.line import Point
 
 # Unité de mesure des blocs
 U = 75
@@ -9,6 +10,20 @@ U = 75
 def relative_path(path: str) -> str:
     """ Chemin relatif à partir de l'emplacement de main.py """
     return os.path.join(os.path.dirname(os.path.dirname(__file__)), path)
+
+def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
+    """ Applique la formule et renvoie a, b, c"""
+    try:
+        denominator = ((pb.y - pc.y) * (pa.x - pc.x) +
+                       (pc.x - pb.x) * (pa.y - pc.y))
+        a = ((pb.y - pc.y) * (pd.x - pc.x) +
+             (pc.x - pb.x) * (pd.y - pc.y)) / denominator
+        b = ((pc.y - pa.y) * (pd.x - pc.x) +
+             (pa.x - pc.x) * (pd.y - pc.y)) / denominator
+        c = 1 - a - b
+        return [a, b, c]
+    except ZeroDivisionError:
+        return [-1, -1, -1]  # return false
 
 class Screen:
     """ L'écran, tout simplement """

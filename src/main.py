@@ -24,7 +24,12 @@ block_list = [
     LaserGenerator((200, 500), 35)
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     ]
-selected_block = None
+
+# Variables pour le drag et tout
+control_selected_block = None
+drag_selected_block = None
+mode = 0 # Control : 0, Drag : 1, Build : 2
+
 do_object_moved = True
 
 left_pressed = False
@@ -79,36 +84,46 @@ while running:
                 music2.stop()
 
             # Bouger un bloc (insatble)
-            if event.key == pygame.K_d and selected_block is not None:
-                selected_block.change_position((selected_block.x + 75, selected_block.y))
+            if event.key == pygame.K_d and control_selected_block is not None:
+                control_selected_block.set_position((control_selected_block.x + 75, control_selected_block.y))
                 do_object_moved = True
-            if event.key == pygame.K_q and selected_block is not None:
-                selected_block.change_position((selected_block.x - 75, selected_block.y))
+            if event.key == pygame.K_q and control_selected_block is not None:
+                control_selected_block.set_position((control_selected_block.x - 75, control_selected_block.y))
                 do_object_moved = True
-            if event.key == pygame.K_z and selected_block is not None:
-                selected_block.change_position((selected_block.x, selected_block.y - 75))
+            if event.key == pygame.K_z and control_selected_block is not None:
+                control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 75))
                 do_object_moved = True
                 # Le + monte vers le bas :(
-            if event.key == pygame.K_s and selected_block is not None:
-                selected_block.change_position((selected_block.x, selected_block.y + 75))
+            if event.key == pygame.K_s and control_selected_block is not None:
+                control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 75))
                 do_object_moved = True
 
-            if event.key == pygame.K_a and selected_block is not None:
-                selected_block.change_angle((selected_block.angle - 45))
+            if event.key == pygame.K_a and control_selected_block is not None:
+                control_selected_block.set_angle((control_selected_block.angle - 90))
                 do_object_moved = True
-            if event.key == pygame.K_e and selected_block is not None:
-                selected_block.change_angle((selected_block.angle + 45))
+            if event.key == pygame.K_e and control_selected_block is not None:
+                control_selected_block.set_angle((control_selected_block.angle + 90))
                 do_object_moved = True
-            if event.key == pygame.K_c and selected_block is not None:
-                selected_block.change_angle(0)
+            if event.key == pygame.K_c and control_selected_block is not None:
+                control_selected_block.set_angle(0)
                 do_object_moved = True
+
+            if event.key == pygame.K_o:
+                mode += 1
+                if mode == 3:
+                    mode = 0
+                print("Mode:", mode)
+                if mode != 0:
+                    control_selected_block = None
 
         # Détection des clics
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == pygame.BUTTON_LEFT:
                 left_pressed = True
+                drag_selected_block = None
             if event.button == pygame.BUTTON_RIGHT:
                 right_pressed = True
+                drag_selected_block = None
 
         if event.type == pygame.MOUSEBUTTONUP:
             if event.button == pygame.BUTTON_LEFT:
@@ -116,19 +131,26 @@ while running:
             if event.button == pygame.BUTTON_RIGHT:
                 right_pressed = False
 
+    # Selection d'un bloc
     for block in block_list:
-        if left_pressed:
+        if left_pressed or right_pressed:
             if block.is_point_in_block(
-                    screen.get_real_mouse_pos()):  # Check d'abord si left pressed: evite les maths inutiles
-                selected_block = block
+                    screen.get_real_mouse_pos()):
+                if mode == 1 and drag_selected_block is None:
+                    drag_selected_block = block
+                elif mode == 0:
+                    control_selected_block = block
+                    break
+            elif mode == 0:
+                control_selected_block = None
 
     # Appliquer le drag
-    if selected_block is not None:
+    if drag_selected_block is not None:
         if left_pressed:
-            selected_block.change_position(screen.get_real_mouse_pos())
+            drag_selected_block.set_position(screen.get_real_mouse_pos())
             do_object_moved = True
         if right_pressed:
-            selected_block.change_angle(selected_block.angle + 5)
+            drag_selected_block.set_angle(drag_selected_block.angle + 5)
             do_object_moved = True
 
     # Si un bloc bouge
