@@ -34,31 +34,36 @@ class Screen:
             pygame.transform.rotate(
                 pygame.transform.scale(
                     pygame.image.load(relative_path(path)).convert_alpha(),
-                    (size[0] / 1000 * self.height,
+                    (size[0] / 1618 * (self.height * 1.618),
                     size[1] / 1000 * self.height)),
                 angle),
-            (coord[0] / 1000 * self.height + ((self.width - self.height) / 2),
+            (coord[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              coord[1] / 1000 * self.height))
 
-    def draw_line(self, color, start_pos: tuple, end_pos: tuple, width = 1):
+    def draw_line(self, color, start_pos: tuple, end_pos: tuple, width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
         pygame.draw.line(
             self.window,
             color,
-            (start_pos[0] / 1000 * self.height + ((self.width - self.height) / 2),
+            (start_pos[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              start_pos[1] / 1000 * self.height),
-            (end_pos[0] / 1000 * self.height + ((self.width - self.height) / 2),
+            (end_pos[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              end_pos[1] / 1000 * self.height),
             int(width))
 
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """
-        return ((pygame.mouse.get_pos()[0] - ((self.width - self.height) / 2)) * 1000 / self.height,
+        return ((pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618),
                 pygame.mouse.get_pos()[1] * 1000 / self.height)
 
     def draw(self):
         """ Se dessine (le fond) """
-        self.universal_drawing((0, 0), (1000, 1000), self.background_path)
+        self.universal_drawing((0, 0), (1618, 1000), self.background_path)
+
+    def draw_borders(self):
+        """ Colore les bordures en noir pour forcer le format "rectangle d'or" """
+        pygame.draw.rect(self.window, (0,0,0), pygame.Rect((0, 0), (((self.width - (self.height * 1.618)) / 2), self.height)))
+        pygame.draw.rect(self.window, (0,0,0), pygame.Rect((self.width - ((self.width - (self.height * 1.618)) / 2) - 0.001 * self.height, 0), (((self.width - (self.height * 1.618)) / 2) + 0.002 * self.height, self.height)))
 
 # Fenêtre
 # La fenetre commence petite pour pas prendre tout l'ecran

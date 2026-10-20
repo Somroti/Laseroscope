@@ -151,6 +151,7 @@ while running:
         block.draw()
     for laser in laser_list:
         laser.draw()
+    screen.draw_borders()
     pygame.display.flip()
 
 # Nettoyage
