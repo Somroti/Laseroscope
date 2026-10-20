@@ -97,10 +97,13 @@ class Block:
                 self.drawing_point = copy(point)
             if point.y == self.drawing_point.y and point.x < self.drawing_point.x:
                 self.drawing_point = copy(point)
-        if 0 < 360 - self.angle < 90 or 180 < 360 - self.angle < 270:
-            self.drawing_point.x -= self.b * abs(sin(radians(360 - self.angle)))
-        elif 90 < 360 - self.angle < 180 or 270 < 360 - self.angle < 360:
-            self.drawing_point.x -= self.a * abs(cos(radians(360 - self.angle)))
+        match self.angle:
+            case 0:
+                self.drawing_point = copy(self.pointd)
+            case self.angle if 0 < 360 - self.angle < 90 or 180 < 360 - self.angle < 270:
+                self.drawing_point.x -= self.b * abs(sin(radians(360 - self.angle)))
+            case self.angle if 90 < 360 - self.angle < 180 or 270 < 360 - self.angle < 360:
+                self.drawing_point.x -= self.a * abs(cos(radians(360 - self.angle)))
 
     def is_point_in_block(self, mouse_coords: tuple) -> bool:
         """ Permet de calculer si un point est dans le bloc
