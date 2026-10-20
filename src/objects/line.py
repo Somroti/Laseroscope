@@ -1,3 +1,4 @@
+""" L'aspect purement géométrique: les points et les lignes """
 from math import tan, atan, radians, degrees
 
 class Point:
@@ -7,6 +8,12 @@ class Point:
     def __init__(self, x, y):
         self.x = x
         self.y = y
+
+    def __eq__(self, other):
+        if isinstance(other, Point):
+            return (self.x == other.x
+                    and self.y == other.y)
+        return False
 
 class Line:
     """ Droite, demi-droite ou segment:
@@ -25,6 +32,15 @@ class Line:
         self.end = end
         self.angle = 0
         self.update_angle()
+
+    def __eq__(self, other):
+            if isinstance(other, Line):
+                return (self.start == other.start
+                        and self.end == other.end
+                        and self.angle == other.angle
+                        and self.slope == other.slope
+                        and self.y_intercept == other.y_intercept)
+            return False
 
     def update_angle(self) -> None:
         """ Met à jour l'angle de la ligne """
@@ -69,8 +85,12 @@ class Line:
                         return True
 
             else:                   # Segment
-                if self.start.y < y < self.end.y:
-                    return True
+                if self.go_right:
+                    if self.start.y < y < self.end.y:
+                        return True
+                else:
+                    if  self.end.y < y < self.start.y:
+                        return True
 
         else:
             if self.end is None:    # Demi-droite
@@ -174,6 +194,7 @@ class Line:
         self.update_angle()
 
 class Side(Line):
+    """ Côté, réfléchissant ou non """
     def __init__(self, slope, y_intercept, go_right: bool, start=None, end=None):
         super().__init__(slope, y_intercept, go_right, start, end)
         self.reflective = False

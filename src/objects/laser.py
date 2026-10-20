@@ -8,7 +8,7 @@ from objects.misc import screen
 
 # Laser
 class Laser(Line):
-    """Laser (droite):
+    """ Laser (ligne):
     - coordonnées
     - taille en fonction de la grille
     - texture renseignée avec son chemin relatif
@@ -20,6 +20,16 @@ class Laser(Line):
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
         self.set_equation_from_angle_and_point(angle, Point(coord[0], coord[1]), True)
         self.end = None
+        self.has_summonned = False
+
+    def __eq__(self, other):
+        if isinstance(other, Laser):
+            return super().__eq__(other)
+        return False
+
+    def set_summon_variable(self, has_summoned: bool) -> None:
+        """ Test """
+        self.has_summonned = has_summoned
 
     def get_collision_points_in_zone(self, block_list: list) -> tuple:
         """ Trouve les points de la zone par lesquels le laser coupe les côtés des blocs de la zone """
@@ -60,14 +70,14 @@ class Laser(Line):
         if end is not None:
             self.end = copy(end)
             if side.reflective:
-                if self.angle % 90 == side.angle % 90:
-                    angle = self.angle + 180
-                elif self.angle % 90 < side.angle % 90:
-                    angle = side.angle + 90 + side.angle % 90 + 360 - self.angle % 90
-                else:
-                    angle = side.angle + 90 - self.angle % 90 - 360 + side.angle % 90
+                #    (side.angle + 180) - (self.angle + 180) + side.angle
+                # =  2 * side.angle - self.angle
+                # Et (side.angle + 90) - (self.angle + 180) + side.angle + 90
+                # =  2 * side.angle - self.angle
+                angle = 2 * side.angle - self.angle
                 laser_list.append(Laser((end.x, end.y), angle % 360))
                 return laser_list
+        return None
 
     def draw(self) -> None:
         """ Se dessine """
@@ -84,6 +94,7 @@ class Laser(Line):
                 screen.draw_line((255,0,0), (self.start.x, self.start.y), (infinite_value, self.slope * infinite_value + self.y_intercept))
             else:
                 screen.draw_line((255,0,0), (self.start.x, self.start.y), (self.start.x, infinite_value))
+
         # Segment
         else:
             screen.draw_line((255,0,0), (self.start.x, self.start.y), (self.end.x, self.end.y))

@@ -1,4 +1,4 @@
-""" Block """
+""" Bloc de base """
 from copy import copy
 from math import sqrt, sin, cos, atan, radians
 from objects.line import Point, Side
@@ -19,6 +19,7 @@ class Block:
         self.a = size[0]
         self.b = size[1]
         self.texture_path = texture_path
+        self.sides = None
         self.set_corners()
         self.set_drawing_point()
         self.set_sides()
@@ -75,10 +76,12 @@ class Block:
 
     def set_sides(self) -> None:
         """ Trouve les côtés du rectangle """
-        self.sideab = Side(None, None, True)
-        self.sidebc = Side(None, None, True)
-        self.sidecd = Side(None, None, True)
-        self.sideda = Side(None, None, True)
+        if self.sides is None:
+            self.sideab = Side(None, None, True)
+            self.sidebc = Side(None, None, True)
+            self.sidecd = Side(None, None, True)
+            self.sideda = Side(None, None, True)
+            
         self.sideab.set_equation_from_points(self.pointa, self.pointb, True)
         self.sidebc.set_equation_from_points(self.pointb, self.pointc, True)
         self.sidecd.set_equation_from_points(self.pointc, self.pointd, True)

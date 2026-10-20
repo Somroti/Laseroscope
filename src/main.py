@@ -11,15 +11,18 @@ pygame.init()
 
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
-laser_list = [Laser((350,70), 16)]
+laser_list = []
 block_list = [
-    Mirror((500,500), 45), # Miroir
+    Mirror((500,500), 90), # Miroir
     Mirror((100, 350), 250),
-    Mirror((200,100), 225),
-    PlainBlock((800, 500), 0)
+    Mirror((200,100), 15),
+    PlainBlock((800, 500), 0),
+    LaserGenerator((100, 500), 20),
+    LaserGenerator((200, 500), 35)
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     ]
 selected_block = None
+do_object_moved = True
 
 left_pressed = False
 right_pressed = False
@@ -57,20 +60,27 @@ while running:
             # Bouger un bloc (insatble)
             if event.key == pygame.K_d and selected_block is not None:
                 selected_block.change_position((selected_block.x + 75, selected_block.y))
+                do_object_moved = True
             if event.key == pygame.K_q and selected_block is not None:
                 selected_block.change_position((selected_block.x - 75, selected_block.y))
+                do_object_moved = True
             if event.key == pygame.K_z and selected_block is not None:
                 selected_block.change_position((selected_block.x, selected_block.y - 75))
+                do_object_moved = True
                 # Le + monte vers le bas :(
             if event.key == pygame.K_s and selected_block is not None:
                 selected_block.change_position((selected_block.x, selected_block.y + 75))
+                do_object_moved = True
 
             if event.key == pygame.K_a and selected_block is not None:
-                selected_block.change_angle((selected_block.angle - 90))
+                selected_block.change_angle((selected_block.angle - 45))
+                do_object_moved = True
             if event.key == pygame.K_e and selected_block is not None:
-                selected_block.change_angle((selected_block.angle + 90))
+                selected_block.change_angle((selected_block.angle + 45))
+                do_object_moved = True
             if event.key == pygame.K_c and selected_block is not None:
                 selected_block.change_angle(0)
+                do_object_moved = True
 
         # Détection des clics
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -95,14 +105,48 @@ while running:
     if selected_block is not None:
         if left_pressed:
             selected_block.change_position(screen.get_real_mouse_pos())
+            do_object_moved = True
         if right_pressed:
             selected_block.change_angle(selected_block.angle + 5)
+            do_object_moved = True
 
-    # Application des collisions
-    for laser in copy(laser_list):
-        new_laser_list = laser.test_collision(block_list, laser_list) # Renvoie None si pas de changement
-        if new_laser_list is not None:
-            laser_list = new_laser_list # La liste change
+    # Si un bloc bouge
+    if do_object_moved:
+        laser_list = []
+
+        # Générateur laser
+        for block in block_list:
+            if isinstance(block, LaserGenerator):
+                laser_list.append(Laser((block.pointb.x, block.pointb.y), block.angle))
+    
+        # Application des collisions
+        redo_laser_collision = True
+
+        # Tant que des lasers sont créés, on recommence à vérifier les collisions
+        while redo_laser_collision:
+            redo_laser_collision = False
+
+            for laser in copy(laser_list):
+                # Les lasers qui ont déjà reflété / réfracté sont oubliés
+                if not laser.has_summonned:
+                    new_laser_list = laser.test_collision(block_list, laser_list) # Renvoie None si pas de changement
+                    if new_laser_list is not None:
+
+                        # Si le nouveau laser est le doublon d'un existant,
+                        # on l'oublie (pour éviter les crashs)
+                        do_same_laser_exist = False
+                        # for laser2 in copy(laser_list):                 Ceci, quand il est activé, crée des bugs de collision de laser
+                        #     if laser2 == new_laser_list[-1]:
+                        #         do_same_laser_exist = True
+
+                        # On change la liste ou pas
+                        if not do_same_laser_exist:
+                            laser_list = new_laser_list # La liste change
+                            redo_laser_collision = True
+                            laser.set_summon_variable(True)
+
+
+        do_object_moved = False
 
     # Rendu
     screen.draw()
@@ -110,6 +154,7 @@ while running:
         block.draw()
     for laser in laser_list:
         laser.draw()
+        laser.set_summon_variable(False)
     pygame.display.flip()
 
 # Nettoyage

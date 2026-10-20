@@ -1,3 +1,4 @@
+""" Divers """
 import os
 import pygame
 
