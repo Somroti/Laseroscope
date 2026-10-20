@@ -35,11 +35,9 @@ class Line:
 
     def __eq__(self, other):
             if isinstance(other, Line):
-                return (self.start == other.start
-                        and self.end == other.end
-                        and self.angle == other.angle
-                        and self.slope == other.slope
-                        and self.y_intercept == other.y_intercept)
+                return (self.slope == other.slope
+                        and self.y_intercept == other.y_intercept
+                        and self.go_right == other.go_right)
             return False
 
     def update_angle(self) -> None:

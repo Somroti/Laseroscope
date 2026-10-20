@@ -1,10 +1,13 @@
 """ Jeu NSI """
-from copy import copy
+import sys
 import pygame
+from copy import copy
 from objects.block_types import *
 from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import screen
+
+sys.setrecursionlimit(10000)
 
 # Initialisation
 pygame.init()
@@ -13,11 +16,11 @@ music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
 block_list = [
-    Mirror((500,500), 90), # Miroir
-    Mirror((100, 350), 250),
+    Mirror((500,500), 0), # Miroir
+    Mirror((500,300), 180),
     Mirror((200,100), 15),
     PlainBlock((800, 500), 0),
-    LaserGenerator((100, 500), 20),
+    LaserGenerator((500, 400), 0),
     LaserGenerator((200, 500), 35)
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     ]
@@ -32,6 +35,24 @@ clock = pygame.time.Clock()
 
 # Boucle principale
 running = True
+
+# Collision laser
+def add_laser(laser: Laser) -> None:
+    """ Test """
+    added_laser = laser.test_collision(block_list) # Renvoie None si pas de changement
+    if added_laser is not None:
+
+        # Si le nouveau laser est le doublon d'un existant,
+        # on l'oublie (pour éviter les crashs)
+        do_same_laser_exist = False
+        for laser2 in laser_list:
+            if laser2 == added_laser:
+                do_same_laser_exist = True
+
+        # On change la liste ou pas
+        if not do_same_laser_exist:
+            laser_list.append(added_laser) # La liste change
+            add_laser(added_laser)
 
 # Boucle principale
 while running:
@@ -118,33 +139,9 @@ while running:
         for block in block_list:
             if isinstance(block, LaserGenerator):
                 laser_list.append(Laser((block.pointb.x, block.pointb.y), block.angle))
-    
-        # Application des collisions
-        redo_laser_collision = True
 
-        # Tant que des lasers sont créés, on recommence à vérifier les collisions
-        while redo_laser_collision:
-            redo_laser_collision = False
-
-            for laser in copy(laser_list):
-                # Les lasers qui ont déjà reflété / réfracté sont oubliés
-                if not laser.has_summonned:
-                    new_laser_list = laser.test_collision(block_list, laser_list) # Renvoie None si pas de changement
-                    if new_laser_list is not None:
-
-                        # Si le nouveau laser est le doublon d'un existant,
-                        # on l'oublie (pour éviter les crashs)
-                        do_same_laser_exist = False
-                        # for laser2 in copy(laser_list):                 Ceci, quand il est activé, crée des bugs de collision de laser
-                        #     if laser2 == new_laser_list[-1]:
-                        #         do_same_laser_exist = True
-
-                        # On change la liste ou pas
-                        if not do_same_laser_exist:
-                            laser_list = new_laser_list # La liste change
-                            redo_laser_collision = True
-                            laser.set_summon_variable(True)
-
+        for laser in copy(laser_list):
+            add_laser(laser)
 
         do_object_moved = False
 
@@ -154,7 +151,6 @@ while running:
         block.draw()
     for laser in laser_list:
         laser.draw()
-        laser.set_summon_variable(False)
     pygame.display.flip()
 
 # Nettoyage

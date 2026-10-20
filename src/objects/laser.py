@@ -2,7 +2,7 @@
 from copy import copy
 from math import sqrt
 from objects.block import Block
-from objects.line import Point, Line
+from objects.line import *
 from objects.misc import screen
 
 
@@ -20,18 +20,13 @@ class Laser(Line):
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
         self.set_equation_from_angle_and_point(angle, Point(coord[0], coord[1]), True)
         self.end = None
-        self.has_summonned = False
 
     def __eq__(self, other):
         if isinstance(other, Laser):
             return super().__eq__(other)
         return False
 
-    def set_summon_variable(self, has_summoned: bool) -> None:
-        """ Test """
-        self.has_summonned = has_summoned
-
-    def get_collision_points_in_zone(self, block_list: list) -> tuple:
+    def get_collision_points_in_zone(self, block_list: list[Block]) -> tuple[list[Point], list[Side]]:
         """ Trouve les points de la zone par lesquels le laser coupe les côtés des blocs de la zone """
         collision_point_list = []
         collision_side_list = []
@@ -44,7 +39,7 @@ class Laser(Line):
                         collision_side_list.append(side)
         return collision_point_list, collision_side_list
 
-    def get_closer_point(self, point_list: list, side_list: list) -> tuple:
+    def get_closest_point(self, point_list: list[Point], side_list: list[Side]) -> tuple[Point, Side]:
         """ Trouve le point le plus proche de l'origine du laser """
         if len(point_list) > 1:
             selected_point = copy(point_list[0])
@@ -63,10 +58,10 @@ class Laser(Line):
             return None, None
         return selected_point, selected_side
 
-    def test_collision(self, block_list: list, laser_list: list) -> list:
+    def test_collision(self, block_list: list[Block]):
         """ Fait subir les collisions """
         collision_point_list, collision_side_list = self.get_collision_points_in_zone(block_list)
-        end, side = copy(self.get_closer_point(collision_point_list, collision_side_list))
+        end, side = copy(self.get_closest_point(collision_point_list, collision_side_list))
         if end is not None:
             self.end = copy(end)
             if side.reflective:
@@ -75,8 +70,8 @@ class Laser(Line):
                 # Et (side.angle + 90) - (self.angle + 180) + side.angle + 90
                 # =  2 * side.angle - self.angle
                 angle = 2 * side.angle - self.angle
-                laser_list.append(Laser((end.x, end.y), angle % 360))
-                return laser_list
+                added_laser = Laser((end.x, end.y), angle % 360)
+                return added_laser
         return None
 
     def draw(self) -> None:

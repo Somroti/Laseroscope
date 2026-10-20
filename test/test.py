@@ -98,17 +98,17 @@ assert isclose(1, line6.slope)
 # Réflexion correcte
 laser_list = [Laser((350,70), 16)]
 block_list = [Mirror((500,500), 45)]
-new_laser_list = laser_list[0].test_collision(block_list, laser_list)
-assert new_laser_list[-1].angle == 254
+new_laser = laser_list[0].test_collision(block_list)
+assert new_laser.angle == 254
 
 laser_list = [Laser((0,0), 20)]
 block_list = [Mirror((200,500), 15)]
-new_laser_list = laser_list[0].test_collision(block_list, laser_list)
-assert new_laser_list[-1].angle == 190
+new_laser = laser_list[0].test_collision(block_list)
+assert new_laser.angle == 190
 
 laser_list = [Laser((0,0), 80)]
 block_list = [Mirror((550,100), 90)]
-new_laser_list = laser_list[0].test_collision(block_list, laser_list)
-assert new_laser_list[-1].angle == 280
+new_laser = laser_list[0].test_collision(block_list)
+assert new_laser.angle == 280
 
 print("Test OK")
