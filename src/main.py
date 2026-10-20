@@ -1,13 +1,9 @@
 """ Jeu NSI """
-import sys
 import pygame
-from copy import copy
 from objects.block_types import *
 from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import screen
-
-sys.setrecursionlimit(10000)
 
 # Initialisation
 pygame.init()
@@ -24,6 +20,7 @@ block_list = [
     LaserGenerator((200, 500), 35)
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     ]
+overlay = Overlay((0,0), 0, (1,1))
 
 # Variables pour le drag et tout
 control_selected_block = None
@@ -42,9 +39,9 @@ clock = pygame.time.Clock()
 running = True
 
 # Collision laser
-def add_laser(laser: Laser) -> None:
+def add_laser(laser1: Laser) -> None:
     """ Test """
-    added_laser = laser.test_collision(block_list) # Renvoie None si pas de changement
+    added_laser = laser1.test_collision(block_list) # Renvoie None si pas de changement
     if added_laser is not None:
 
         # Si le nouveau laser est le doublon d'un existant,
@@ -99,10 +96,10 @@ while running:
                 do_object_moved = True
 
             if event.key == pygame.K_a and control_selected_block is not None:
-                control_selected_block.set_angle((control_selected_block.angle - 90))
+                control_selected_block.set_angle((control_selected_block.angle - 45))
                 do_object_moved = True
             if event.key == pygame.K_e and control_selected_block is not None:
-                control_selected_block.set_angle((control_selected_block.angle + 90))
+                control_selected_block.set_angle((control_selected_block.angle + 45))
                 do_object_moved = True
             if event.key == pygame.K_c and control_selected_block is not None:
                 control_selected_block.set_angle(0)
@@ -130,6 +127,15 @@ while running:
                 left_pressed = False
             if event.button == pygame.BUTTON_RIGHT:
                 right_pressed = False
+
+    # Surbrillance control_selected_block
+    if control_selected_block is not None:
+        overlay = Overlay((control_selected_block.x, control_selected_block.y),
+                          control_selected_block.angle,
+                          (control_selected_block.a, control_selected_block.b)
+                          )
+    else:
+        overlay = Overlay((0,0), 0, (1,1))
 
     # Selection d'un bloc
     for block in block_list:
@@ -162,7 +168,7 @@ while running:
             if isinstance(block, LaserGenerator):
                 laser_list.append(Laser((block.pointb.x, block.pointb.y), block.angle))
 
-        for laser in copy(laser_list):
+        for laser in laser_list:
             add_laser(laser)
 
         do_object_moved = False
@@ -173,6 +179,7 @@ while running:
         block.draw()
     for laser in laser_list:
         laser.draw()
+    overlay.draw()
     screen.draw_borders()
     pygame.display.flip()
 

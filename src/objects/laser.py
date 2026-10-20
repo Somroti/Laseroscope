@@ -1,5 +1,4 @@
 """ Le laser, l'essence même du jeu """
-from copy import copy
 from math import sqrt
 from objects.block import Block
 from objects.line import *
@@ -42,18 +41,18 @@ class Laser(Line):
     def get_closest_point(self, point_list: list[Point], side_list: list[Side]) -> tuple[Point, Side]:
         """ Trouve le point le plus proche de l'origine du laser """
         if len(point_list) > 1:
-            selected_point = copy(point_list[0])
-            selected_side = copy(side_list[0])
+            selected_point = point_list[0]
+            selected_side = side_list[0]
             for point_nb in range(1, len(point_list)):
-                tested_point = copy(point_list[point_nb])
+                tested_point = point_list[point_nb]
                 tested_point_distance = sqrt((self.start.x - tested_point.x) ** 2 + (self.start.y - tested_point.y) ** 2)
                 selected_point_distance = sqrt((self.start.x - selected_point.x) ** 2 + (self.start.y - selected_point.y) ** 2)
                 if tested_point_distance < selected_point_distance:
-                    selected_point = copy(tested_point)
-                    selected_side = copy(side_list[point_nb])
+                    selected_point = tested_point
+                    selected_side = side_list[point_nb]
         elif len(point_list) == 1:
-            selected_point = copy(point_list[0])
-            selected_side = copy(side_list[0])
+            selected_point = point_list[0]
+            selected_side = side_list[0]
         else:
             return None, None
         return selected_point, selected_side
@@ -61,9 +60,9 @@ class Laser(Line):
     def test_collision(self, block_list: list[Block]):
         """ Fait subir les collisions """
         collision_point_list, collision_side_list = self.get_collision_points_in_zone(block_list)
-        end, side = copy(self.get_closest_point(collision_point_list, collision_side_list))
+        end, side = self.get_closest_point(collision_point_list, collision_side_list)
         if end is not None:
-            self.end = copy(end)
+            self.end = end
             if side.reflective:
                 #    (side.angle + 180) - (self.angle + 180) + side.angle
                 # =  2 * side.angle - self.angle

@@ -19,3 +19,9 @@ class LaserGenerator(Block):
     """ Pointeur laser """
     def __init__(self, coord: tuple, angle):
         super().__init__(coord, angle, "assets/textures/image.png", (40,40))
+
+# Overlay
+class Overlay(Block):
+    """ Surbrillance """
+    def __init__(self, coord: tuple, angle, size: tuple):
+        super().__init__(coord, angle, "assets/textures/overlay.png", size)

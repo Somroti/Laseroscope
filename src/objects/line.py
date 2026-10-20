@@ -15,6 +15,9 @@ class Point:
                     and self.y == other.y)
         return False
 
+    def copy(self):
+        return Point(self.x, self.y)
+
 class Line:
     """ Droite, demi-droite ou segment:
     - coefficient directeur de la droite (m de y = mx+p). Si None, droite verticale

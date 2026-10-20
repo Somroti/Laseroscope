@@ -1,5 +1,4 @@
 """ Bloc de base """
-from copy import copy
 from math import sqrt, sin, cos, atan, radians
 from objects.line import Point, Side
 from objects.misc import screen, barycentric_formula
@@ -91,15 +90,15 @@ class Block:
     def set_drawing_point(self) -> None:
         """ Trouve le point de dessin utilisé dans self.draw() """
         self.corners_to_test = [self.pointb, self.pointc, self.pointd]
-        self.drawing_point = copy(self.pointa)
+        self.drawing_point = self.pointa.copy()
         for point in self.corners_to_test:
-            if point.y < self.drawing_point.y:
-                self.drawing_point = copy(point)
-            if point.y == self.drawing_point.y and point.x < self.drawing_point.x:
-                self.drawing_point = copy(point)
+            if point.y < self.drawing_point.y \
+                or (point.y == self.drawing_point.y and point.x < self.drawing_point.x):
+                self.drawing_point = point.copy()
+
         match self.angle:
             case 0:
-                self.drawing_point = copy(self.pointd)
+                self.drawing_point = self.pointd
             case self.angle if 0 < 360 - self.angle < 90 or 180 < 360 - self.angle < 270:
                 self.drawing_point.x -= self.b * abs(sin(radians(360 - self.angle)))
             case self.angle if 90 < 360 - self.angle < 180 or 270 < 360 - self.angle < 360:

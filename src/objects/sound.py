@@ -1,3 +1,4 @@
+""" Les musiques et sfx"""
 import pygame
 from objects.misc import relative_path
 
