@@ -39,24 +39,6 @@ clock = pygame.time.Clock()
 # Boucle principale
 running = True
 
-# Collision laser
-def add_laser(laser1: Laser) -> None:
-    """ Test """
-    added_laser = laser1.test_collision(block_list) # Renvoie None si pas de changement
-    if added_laser is not None:
-
-        # Si le nouveau laser est le doublon d'un existant,
-        # on l'oublie (pour éviter les crashs)
-        do_same_laser_exist = False
-        for laser2 in laser_list:
-            if laser2 == added_laser:
-                do_same_laser_exist = True
-
-        # On change la liste ou pas
-        if not do_same_laser_exist:
-            laser_list.append(added_laser) # La liste change
-            add_laser(added_laser)
-
 # Boucle principale
 while running:
     # Delta time en secondes (aled c de la physique)
@@ -170,7 +152,27 @@ while running:
                 laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle))
 
         for laser in laser_list:
-            add_laser(laser)
+            previous_laser = laser
+            redo = True
+            
+            while redo:
+                redo = False
+
+                added_laser = previous_laser.test_collision(block_list) # Renvoie None si pas de changement
+                if added_laser is not None:
+            
+                    # Si le nouveau laser est le doublon d'un existant,
+                    # on l'oublie (pour éviter les crashs)
+                    do_same_laser_exist = False
+                    for laser2 in laser_list:
+                        if laser2 == added_laser:
+                            do_same_laser_exist = True
+            
+                    # On change la liste ou pas
+                    if not do_same_laser_exist:
+                        laser_list.append(added_laser) # La liste change
+                        redo = True
+                        previous_laser = added_laser
 
         do_object_moved = False
 
@@ -178,8 +180,8 @@ while running:
     screen.draw()
     for block in block_list:
         block.draw()
-    for laser in laser_list:
-        laser.draw()
+    for previous_laser in laser_list:
+        previous_laser.draw()
     overlay.draw()
     screen.draw_borders()
     pygame.display.flip()
