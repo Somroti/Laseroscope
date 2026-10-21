@@ -70,7 +70,7 @@ while running:
             if event.key == pygame.K_4:
                 music2.stop()
 
-            # Bouger un bloc (insatble)
+            # Bouger un bloc (instable)
             if event.key == pygame.K_d and control_selected_block is not None:
                 control_selected_block.set_position((control_selected_block.x + 75, control_selected_block.y))
                 do_object_moved = True
