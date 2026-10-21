@@ -166,7 +166,7 @@ while running:
         # Générateur laser
         for block in block_list:
             if isinstance(block, LaserGenerator):
-                laser_list.append(Laser((block.pointb.x, block.pointb.y), block.angle))
+                laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle))
 
         for laser in laser_list:
             add_laser(laser)

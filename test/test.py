@@ -1,4 +1,5 @@
 """ Teste le bon fonctionnement du jeu """
+from math import isclose
 import sys
 import os
 
@@ -6,7 +7,7 @@ import os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src/"))
 
 # ... pour pouvoir importer ceci.
-from math import isclose
+
 from objects.block import Block
 from objects.laser import Laser
 from objects.line import Line

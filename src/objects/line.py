@@ -200,3 +200,4 @@ class Side(Line):
         super().__init__(slope, y_intercept, go_right, start, end)
         self.reflective = False
         self.refractive = False
+        self.ignore = False
