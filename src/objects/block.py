@@ -11,7 +11,7 @@ class Block:
     - texture renseignée avec son chemin relatif
     - taille a et b
     """
-    def __init__(self, coord: tuple, angle, texture_path: str, size: tuple):
+    def __init__(self, coord: tuple, angle, texture_path: str, size: tuple) -> None:
         self.x = coord[0]
         self.y = coord[1]
         self.angle = angle % 360

@@ -1,4 +1,6 @@
 """ Jeu NSI """
+
+# Imports
 import pygame
 from objects.block_types import *
 from objects.button import *
@@ -6,9 +8,10 @@ from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import screen
 
-# Initialisation
+# Initialisation pygame
 pygame.init()
 
+# Initialisation objets
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
@@ -29,13 +32,13 @@ button_list = [
     ]
 overlay = Overlay((0,0), 0, (1,1))
 
-# Variables pour le drag et tout
+# Initialistation variables
 control_selected_block = None
 drag_selected_block = None
 mode = 0 # Control : 0, Drag : 1, Build : 2
 text_entry_selected = None
 
-do_object_moved = True
+did_object_moved = True
 
 left_pressed = False
 right_pressed = False
@@ -46,12 +49,12 @@ clock = pygame.time.Clock()
 # Boucle principale
 running = True
 
-# Boucle principale
+# ---------- Boucle principale ----------
 while running:
     # Delta time en secondes (aled c de la physique)
     dt = clock.tick(60) / 1000.0
 
-    # Événements
+    # ********** ÉVÉNEMENTS **********
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
@@ -59,7 +62,8 @@ while running:
         if event.type == pygame.VIDEORESIZE:
             screen.update_size()
 
-        # Détections des touches
+
+        # ---------- Détections des touches ----------
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_1:
                 music1.play(10)
@@ -70,31 +74,33 @@ while running:
             if event.key == pygame.K_4:
                 music2.stop()
 
-            # Bouger un bloc (instable)
+            # Translater un bloc (control)
             if event.key == pygame.K_d and control_selected_block is not None:
                 control_selected_block.set_position((control_selected_block.x + 75, control_selected_block.y))
-                do_object_moved = True
+                did_object_moved = True
             if event.key == pygame.K_q and control_selected_block is not None:
                 control_selected_block.set_position((control_selected_block.x - 75, control_selected_block.y))
-                do_object_moved = True
+                did_object_moved = True
             if event.key == pygame.K_z and control_selected_block is not None:
                 control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 75))
-                do_object_moved = True
-                # Le + monte vers le bas :(
+                did_object_moved = True
             if event.key == pygame.K_s and control_selected_block is not None:
                 control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 75))
-                do_object_moved = True
+                did_object_moved = True
 
+            # Tourner un bloc (control)
             if event.key == pygame.K_a and control_selected_block is not None:
                 control_selected_block.set_angle((control_selected_block.angle + 45))
-                do_object_moved = True
+                did_object_moved = True
             if event.key == pygame.K_e and control_selected_block is not None:
                 control_selected_block.set_angle((control_selected_block.angle - 45))
-                do_object_moved = True
+                did_object_moved = True
             if event.key == pygame.K_c and control_selected_block is not None:
                 control_selected_block.set_angle(0)
-                do_object_moved = True
+                did_object_moved = True
 
+            # Changer de mode
+            # Control : 0, Drag : 1, Build : 2
             if event.key == pygame.K_o:
                 mode += 1
                 if mode == 3:
@@ -103,22 +109,8 @@ while running:
                 if mode != 0:
                     control_selected_block = None
 
-        # Détection des clics
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == pygame.BUTTON_LEFT:
-                left_pressed = True
-                drag_selected_block = None
-            if event.button == pygame.BUTTON_RIGHT:
-                right_pressed = True
-                drag_selected_block = None
 
-        if event.type == pygame.MOUSEBUTTONUP:
-            if event.button == pygame.BUTTON_LEFT:
-                left_pressed = False
-            if event.button == pygame.BUTTON_RIGHT:
-                right_pressed = False
-
-        # Entrée texte de TextEntryButton
+        # ---------- Entrée texte de TextEntryButton ----------
         if text_entry_selected is not None:
             if not text_entry_selected.selected:
                 text_entry_selected = None
@@ -129,6 +121,28 @@ while running:
                     text_entry_selected.click_changed(None) # Désélectionne
                 else:
                     text_entry_selected.add_character(event.unicode)
+
+
+        # ---------- Détection des clics ----------
+
+        # Clic tenu
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == pygame.BUTTON_LEFT:
+                left_pressed = True
+                drag_selected_block = None
+            if event.button == pygame.BUTTON_RIGHT:
+                right_pressed = True
+                drag_selected_block = None
+
+        # Clic relâché
+        if event.type == pygame.MOUSEBUTTONUP:
+            if event.button == pygame.BUTTON_LEFT:
+                left_pressed = False
+            if event.button == pygame.BUTTON_RIGHT:
+                right_pressed = False
+
+
+    # ---------- Contrôles de blocs ----------
 
     # Surbrillance control_selected_block
     if control_selected_block is not None:
@@ -152,6 +166,18 @@ while running:
             elif mode == 0:
                 control_selected_block = None
 
+    # Appliquer le drag
+    if drag_selected_block is not None:
+        if left_pressed:
+            drag_selected_block.set_position(screen.get_real_mouse_pos())
+            did_object_moved = True
+        if right_pressed:
+            drag_selected_block.set_angle(drag_selected_block.angle + 5)
+            did_object_moved = True
+
+
+    # ---------- Boutons ----------
+
     # Clic bouton
     for button in button_list:
         if left_pressed:
@@ -170,17 +196,9 @@ while running:
             elif button.selected:
                 text_entry_selected = button
 
-    # Appliquer le drag
-    if drag_selected_block is not None:
-        if left_pressed:
-            drag_selected_block.set_position(screen.get_real_mouse_pos())
-            do_object_moved = True
-        if right_pressed:
-            drag_selected_block.set_angle(drag_selected_block.angle + 5)
-            do_object_moved = True
+    # ---------- Mise à jour des lasers ----------
 
-    # Si un bloc bouge
-    if do_object_moved:
+    if did_object_moved:
         laser_list = []
 
         # Générateur laser
@@ -191,38 +209,49 @@ while running:
         for laser in laser_list:
             previous_laser = laser
             redo = True
-            
+
             while redo:
                 redo = False
 
                 added_laser = previous_laser.test_collision(block_list) # Renvoie None si pas de changement
                 if added_laser is not None:
-            
+
                     # Si le nouveau laser est le doublon d'un existant,
-                    # on l'oublie (pour éviter les crashs)
+                    # on l'oublie (pour éviter les crashs ^^)
                     do_same_laser_exist = False
                     for laser2 in laser_list:
                         if laser2 == added_laser:
                             do_same_laser_exist = True
-            
+
                     # On change la liste ou pas
                     if not do_same_laser_exist:
                         laser_list.append(added_laser) # La liste change
                         redo = True
                         previous_laser = added_laser
 
-        do_object_moved = False
+        did_object_moved = False
 
-    # Rendu
+
+    # ---------- Rendu ----------
+
+    # Fond
     screen.draw()
-    for block in block_list:
-        block.draw()
+
+    # Lasers et blocs
     for laser in laser_list:
         laser.draw()
+    for block in block_list:
+        block.draw()
+
+    # Overlay par-dessus
     overlay.draw()
+
+    # Boutons puis fond
     for button in button_list:
         button.draw()
     screen.draw_borders()
+
+    # Fenêtre actualisée
     pygame.display.flip()
 
 # Nettoyage

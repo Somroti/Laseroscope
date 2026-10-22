@@ -11,13 +11,13 @@ class PlainBlock(Block):
 # Miroir
 class Mirror(Block):
     """ Miroir """
-    def __init__(self, coord: tuple, angle):
+    def __init__(self, coord: tuple, angle) -> None:
         super().__init__(coord, angle, "assets/textures/mirror.png", (200,40))
         self.sideda.reflective = True
 
 class BifacialMirror(Block):
     """ Miroir Bifacial """
-    def __init__(self, coord: tuple, angle):
+    def __init__(self, coord: tuple, angle) -> None:
         super().__init__(coord, angle, "assets/textures/bifacial_mirror.png", (200, 40))
         self.sideda.reflective = True
         self.sidebc.reflective = True
@@ -25,7 +25,7 @@ class BifacialMirror(Block):
 # Générateur laser
 class LaserGenerator(Block):
     """ Pointeur laser """
-    def __init__(self, coord: tuple, angle):
+    def __init__(self, coord: tuple, angle) -> None:
         super().__init__(coord, angle, "assets/textures/laser_generator.png", (42,147))
         self.sidebc.ignore = True
         self.set_corners()
@@ -38,5 +38,5 @@ class LaserGenerator(Block):
 # Overlay
 class Overlay(Block):
     """ Surbrillance """
-    def __init__(self, coord: tuple, angle, size: tuple):
+    def __init__(self, coord: tuple, angle, size: tuple) -> None:
         super().__init__(coord, angle, "assets/textures/overlay.png", size)

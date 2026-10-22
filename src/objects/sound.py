@@ -6,7 +6,7 @@ class Sound:
     """ Son qui se joue sur commande:
     - son renseigné avec son chemin relatif
     """
-    def __init__(self, path):
+    def __init__(self, path) -> None:
         self.sound = pygame.mixer.Sound(relative_path(path))
 
     def play(self, volume = 10) -> None:
