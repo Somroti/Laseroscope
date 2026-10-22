@@ -1,0 +1,59 @@
+""" Types de boutons """
+from objects.block import Block
+
+class Button(Block):
+    """ Bouton """
+    def __init__(self, coord: tuple, texture_path: str, size: tuple):
+        super().__init__(coord, 0, texture_path, size)
+        self.sideab.ignore = True
+        self.sidebc.ignore = True
+        self.sidecd.ignore = True
+        self.sideda.ignore = True
+
+        self.value = False
+
+    def click_changed(self, left_pressed: bool) -> None:
+        """ Clic changé """
+        self.value = left_pressed
+
+class ToggleButton(Button):
+    """ Bouton poussoir """
+    def __init__(self, coord: tuple, texture_path: str, size: tuple):
+        super().__init__(coord, texture_path, size)
+
+        self.was_clicked = False
+
+    def click_changed(self, left_pressed: bool) -> None:
+        """ Clic changé """
+        if self.was_clicked and not left_pressed:
+            self.value = not self.value
+
+        self.was_clicked = left_pressed
+
+class TextEntryButton(Button):
+    """ Entrée texte """
+    def __init__(self, coord: tuple, texture_path: str, size: tuple):
+        super().__init__(coord, texture_path, size)
+
+        self.was_clicked = False
+        self.selected = False
+        self.value = ""
+
+    def click_changed(self, left_pressed: bool) -> None:
+        """ Clic changé """
+        if left_pressed is None:
+            self.selected = False
+
+        elif self.was_clicked and not left_pressed:
+            self.selected = True
+
+        self.was_clicked = left_pressed
+
+    def add_character(self, char: str) -> None:
+        """ Entrée du texte """
+        if char == 1:
+            if len(self.value) >= 1:
+                self.value = self.value[:-1]
+
+        else:
+            self.value += char

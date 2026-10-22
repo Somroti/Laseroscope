@@ -26,7 +26,7 @@ class BifacialMirror(Block):
 class LaserGenerator(Block):
     """ Pointeur laser """
     def __init__(self, coord: tuple, angle):
-        super().__init__(coord, angle, "assets/textures/laser_generator.png", (35,128))
+        super().__init__(coord, angle, "assets/textures/laser_generator.png", (42,147))
         self.sidebc.ignore = True
         self.set_corners()
 

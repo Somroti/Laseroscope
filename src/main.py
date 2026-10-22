@@ -1,6 +1,7 @@
 """ Jeu NSI """
 import pygame
 from objects.block_types import *
+from objects.button import *
 from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import screen
@@ -21,12 +22,18 @@ block_list = [
     LaserGenerator((200, 500), 35)
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     ]
+button_list = [
+    Button((0,0), "assets/textures/image.png", (20, 20)),
+    ToggleButton((1000,0), "assets/textures/image.png", (20, 20)),
+    TextEntryButton((0,1000), "assets/textures/image.png", (20, 20))
+    ]
 overlay = Overlay((0,0), 0, (1,1))
 
 # Variables pour le drag et tout
 control_selected_block = None
 drag_selected_block = None
 mode = 0 # Control : 0, Drag : 1, Build : 2
+text_entry_selected = None
 
 do_object_moved = True
 
@@ -111,6 +118,18 @@ while running:
             if event.button == pygame.BUTTON_RIGHT:
                 right_pressed = False
 
+        # Entrée texte de TextEntryButton
+        if text_entry_selected is not None:
+            if not text_entry_selected.selected:
+                text_entry_selected = None
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_BACKSPACE:
+                    text_entry_selected.add_character(1)
+                elif event.key == pygame.K_RETURN:
+                    text_entry_selected.click_changed(None) # Désélectionne
+                else:
+                    text_entry_selected.add_character(event.unicode)
+
     # Surbrillance control_selected_block
     if control_selected_block is not None:
         overlay = Overlay((control_selected_block.x, control_selected_block.y),
@@ -132,6 +151,24 @@ while running:
                     break
             elif mode == 0:
                 control_selected_block = None
+
+    # Clic bouton
+    for button in button_list:
+        if left_pressed:
+            if button.is_point_in_block(
+                    screen.get_real_mouse_pos()):
+                button.click_changed(True)
+        else:
+            button.click_changed(False)
+        print(type(button), button.value)
+
+        if isinstance(button, TextEntryButton):
+            if left_pressed and not button.is_point_in_block(
+                    screen.get_real_mouse_pos()):
+                text_entry_selected = None
+                button.click_changed(None)
+            elif button.selected:
+                text_entry_selected = button
 
     # Appliquer le drag
     if drag_selected_block is not None:
@@ -180,9 +217,11 @@ while running:
     screen.draw()
     for block in block_list:
         block.draw()
-    for previous_laser in laser_list:
-        previous_laser.draw()
+    for laser in laser_list:
+        laser.draw()
     overlay.draw()
+    for button in button_list:
+        button.draw()
     screen.draw_borders()
     pygame.display.flip()
 
