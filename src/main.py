@@ -2,6 +2,7 @@
 
 # Imports
 import pygame
+from objects.rich_presence import RPC
 from objects.block_types import *
 from objects.button import *
 from objects.sound import Sound
@@ -10,6 +11,7 @@ from objects.misc import screen
 
 # Initialisation pygame
 pygame.init()
+drpc = RPC()
 
 # Initialisation objets
 music1 = Sound("assets/sounds/music.mp3")
@@ -186,7 +188,7 @@ while running:
                 button.click_changed(True)
         else:
             button.click_changed(False)
-        print(type(button), button.value)
+        # print(type(button), button.value)
 
         if isinstance(button, TextEntryButton):
             if left_pressed and not button.is_point_in_block(
@@ -256,3 +258,4 @@ while running:
 
 # Nettoyage
 pygame.quit()
+drpc.close()
