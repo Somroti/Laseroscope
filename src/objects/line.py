@@ -5,17 +5,18 @@ class Point:
     """ Point: 
     - coordonnées x et y
     """
-    def __init__(self, x, y):
+    def __init__(self, x, y) -> None:
         self.x = x
         self.y = y
 
-    def __eq__(self, other):
+    def __eq__(self, other) -> bool:
         if isinstance(other, Point):
             return (self.x == other.x
                     and self.y == other.y)
         return False
 
     def copy(self):
+        """ Se copie """
         return Point(self.x, self.y)
 
 class Line:
@@ -27,7 +28,7 @@ class Line:
     - le point d'arrivée, si segment (x,y)
     """
 
-    def __init__(self, slope, y_intercept, go_right: bool, start = None, end = None):
+    def __init__(self, slope, y_intercept, go_right: bool, start = None, end = None) -> None:
         self.slope = slope
         self.y_intercept = y_intercept
         self.go_right = go_right
@@ -36,7 +37,7 @@ class Line:
         self.angle = 0
         self.update_angle()
 
-    def __eq__(self, other):
+    def __eq__(self, other) -> bool:
             if isinstance(other, Line):
                 return (self.slope == other.slope
                         and self.y_intercept == other.y_intercept
@@ -196,7 +197,7 @@ class Line:
 
 class Side(Line):
     """ Côté, réfléchissant ou non """
-    def __init__(self, slope, y_intercept, go_right: bool, start=None, end=None):
+    def __init__(self, slope, y_intercept, go_right: bool, start=None, end=None) -> None:
         super().__init__(slope, y_intercept, go_right, start, end)
         self.reflective = False
         self.refractive = False

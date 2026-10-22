@@ -27,7 +27,7 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
 
 class Screen:
     """ L'écran, tout simplement """
-    def __init__(self, width, height, background_path):
+    def __init__(self, width, height, background_path) -> None:
         self.width = width
         self.height = height
         self.background_path = background_path
