@@ -27,18 +27,14 @@ block_list = [
     Mirror((500,500), 0), # Miroir
     Mirror((500,300), 180),
     Mirror((200,100), 15),
-    Mirror((200,100), 15),
-    Mirror((200,100), 15),
-    Mirror((200,100), 15),
-    Mirror((200,100), 15),
-    Mirror((200,100), 15),
-    Mirror((200,100), 15),
-    Mirror((200,100), 15),
-    Mirror((200,100), 15),
     BifacialMirror((150, 100), 0),
     PlainBlock((800, 500), 0),
     LaserGenerator((500, 400), 0, Color.RED),
     LaserGenerator((200, 500), 35, Color.GREEN),
+    Sensor((900,800), 45, 1),
+    Sensor((900,800), 45, 2),
+    DisappearingBlock((200,900), 86, 1),
+    MovingBlock((630,984),(845,320),0,2),
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     Mirror((942.3333333333334, 722.9166666666666), 250),
     Mirror((1209.0, 681.25), 55),
@@ -49,6 +45,7 @@ button_list = [
     ToggleButton((1000,0), "assets/textures/image.png", (20, 20)),
     TextEntryButton((0,1000), "assets/textures/image.png", (20, 20))
     ]
+activated_trigger_list = []
 overlay = Overlay((0,0), 0, (1,1))
 
 # Initialisation des variables
@@ -205,7 +202,7 @@ while running:
                 button.click_changed(True)
         else:
             button.click_changed(False)
-        print(type(button), button.value)
+        # print(type(button), button.value)
 
         if isinstance(button, TextEntryButton):
             if left_pressed and not button.is_point_in_block(
@@ -218,7 +215,10 @@ while running:
     # ---------- Mise à jour des lasers ----------
 
     if did_object_moved:
+        did_object_moved = False
+
         laser_list = []
+        activated_trigger_list = []
 
         # Générateur laser
         for block in block_list:
@@ -248,8 +248,25 @@ while running:
                         redo = True
                         previous_laser = added_laser
 
-        did_object_moved = False
+    # ---------- Mise à jour des capteurs et blocs activables ----------
 
+        # Capteur
+        for block in block_list:
+            if isinstance(block, Sensor):
+                block.activated = False
+                
+                for side in block.sides:
+                    for laser in laser_list:
+                        if side.get_collision_with_line(laser) is not None:
+                            block.activated = True
+
+                if block.activated:
+                    if not block.trigger_id in activated_trigger_list:
+                        activated_trigger_list.append(block.trigger_id)
+
+            # Bloc activable
+            if isinstance(block, TriggerableBlock):
+                block.activate(activated_trigger_list)
 
     # ---------- Rendu ----------
 

@@ -36,7 +36,67 @@ class LaserGenerator(Block):
     def set_corners(self) -> None:
         """ Trouve les coordonnées des 4 coins du rectangle et du point de génération de laser """
         super().set_corners()
-        self.generator_point = Point((self.pointb.x + self.pointc.x) / 2, (self.pointb.y + self.pointc.y) / 2)
+        self.generator_point = Point(
+            (self.pointb.x + self.pointc.x) / 2,
+            (self.pointb.y + self.pointc.y) / 2
+            )
+
+# Capteur
+class Sensor(Block):
+    """ Capteur """
+    def __init__(self, coord: tuple[int | float, int | float], angle: int | float, trigger_id: int) -> None:
+        super().__init__(coord, angle, "assets/textures/image.png", (64,64))
+        self.sideab.ignore = True
+        self.sidebc.ignore = True
+        self.sidecd.ignore = True
+        self.sideda.ignore = True
+
+        self.activated = False
+        self.trigger_id = trigger_id
+
+# Blocs activables
+class TriggerableBlock(Block):
+    """ Bloc activable par trigger """
+    def __init__(self, coord: tuple[int | float, int | float], angle: int | float, texture_path: str, size: tuple, trigger_id) -> None:
+        super().__init__(coord, angle, texture_path, size)
+
+        self.trigger_id = trigger_id
+
+    def activate(self, activated_trigger_list: list):
+        """ S'active """
+
+class DisappearingBlock(TriggerableBlock):
+    """ Bloc qui devient traversable """
+    def __init__(self, coord: tuple[int | float, int | float], angle: int | float, trigger_id) -> None:
+        super().__init__(coord, angle, "assets/textures/plain_block.png", (128,128) ,trigger_id)
+
+    def activate(self, activated_trigger_list: list):
+        """ S'active """
+        if self.trigger_id in activated_trigger_list:
+            self.sideab.ignore = True
+            self.sidebc.ignore = True
+            self.sidecd.ignore = True
+            self.sideda.ignore = True
+        else:
+            self.sideab.ignore = False
+            self.sidebc.ignore = False
+            self.sidecd.ignore = False
+            self.sideda.ignore = False
+
+class MovingBlock(TriggerableBlock):
+    """ Block qui bouge quand activé """
+    def __init__(self, coord1: tuple[int | float, int | float], coord2: tuple[int | float, int | float], angle: int | float, trigger_id) -> None:
+        super().__init__(coord1, angle, "assets/textures/laser_generator.png", (128,128), trigger_id)
+
+        self.coord1 = coord1
+        self.coord2 = coord2
+
+    def activate(self, activated_trigger_list: list):
+        """ S'active """
+        if self.trigger_id in activated_trigger_list:
+            self.set_position(self.coord2)
+        else:
+            self.set_position(self.coord1)
 
 # Overlay
 class Overlay(Block):
