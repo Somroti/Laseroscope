@@ -13,12 +13,13 @@ class Laser(Line):
     - texture renseignée avec son chemin relatif
     - direction en degrés (0 = vers le bas)
     """
-    def __init__(self, coord: tuple, angle: int) -> None:
+    def __init__(self, coord: tuple, angle: int, source: Side) -> None:
         self.angle = angle % 360
 
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
         self.set_equation_from_angle_and_point(angle, Point(coord[0], coord[1]), True)
         self.end = None
+        self.source = source
 
     def __eq__(self, other) -> bool:
         if isinstance(other, Laser):
@@ -32,7 +33,7 @@ class Laser(Line):
         for element in block_list:
             if isinstance(element, Block):
                 for side in element.sides:
-                    if not side.ignore:
+                    if not side.ignore and side != self.source:
                         collision_point = self.get_collision_with_line(side)
                         if collision_point is not None:
                             collision_point_list.append(collision_point)
@@ -70,7 +71,7 @@ class Laser(Line):
                 # Et (side.angle + 90) - (self.angle + 180) + side.angle + 90
                 # =  2 * side.angle - self.angle
                 angle = 2 * side.angle - self.angle
-                added_laser = Laser((end.x, end.y), angle % 360)
+                added_laser = Laser((end.x, end.y), angle % 360, side)
                 return added_laser
         return None
 

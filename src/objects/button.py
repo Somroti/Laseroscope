@@ -12,7 +12,7 @@ class Button(Block):
 
         self.value = False
 
-    def click_changed(self, left_pressed: bool) -> None:
+    def click_changed(self, left_pressed: bool | None) -> None:
         """ Clic changé """
         self.value = left_pressed
 
@@ -23,7 +23,7 @@ class ToggleButton(Button):
 
         self.was_clicked = False
 
-    def click_changed(self, left_pressed: bool) -> None:
+    def click_changed(self, left_pressed: bool | None) -> None:
         """ Clic changé """
         if self.was_clicked and not left_pressed:
             self.value = not self.value
@@ -39,7 +39,7 @@ class TextEntryButton(Button):
         self.selected = False
         self.value = ""
 
-    def click_changed(self, left_pressed: bool) -> None:
+    def click_changed(self, left_pressed: bool | None) -> None:
         """ Clic changé """
         if left_pressed is None:
             self.selected = False
@@ -51,7 +51,7 @@ class TextEntryButton(Button):
 
     def add_character(self, char: str) -> None:
         """ Entrée du texte """
-        if char == 1:
+        if char == "":
             if len(self.value) >= 1:
                 self.value = self.value[:-1]
 

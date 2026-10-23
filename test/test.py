@@ -112,4 +112,51 @@ block_list = [Mirror((550,100), 90)]
 new_laser = laser_list[0].test_collision(block_list)
 assert new_laser.angle == 280
 
+# Réflexion 2 miroirs correcte
+
+# Générateur laser
+def laser_collision(block_list):
+    """ Teste les collisions laser """
+    laser_list = []
+
+    for block in block_list:
+        if isinstance(block, LaserGenerator):
+            laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle))
+
+    for laser in laser_list:
+        previous_laser = laser
+        redo = True
+
+        while redo:
+            redo = False
+
+            added_laser = previous_laser.test_collision(block_list) # Renvoie None si pas de changement
+            if added_laser is not None:
+
+                # Si le nouveau laser est le doublon d'un existant,
+                # on l'oublie (pour éviter les crashs ^^)
+                do_same_laser_exist = False
+                for laser2 in laser_list:
+                    if laser2 == added_laser:
+                        do_same_laser_exist = True
+
+                # On change la liste ou pas
+                if not do_same_laser_exist:
+                    laser_list.append(added_laser) # La liste change
+                    redo = True
+                    previous_laser = added_laser
+
+    return laser_list
+
+block_list = [Mirror((942.3333333333334, 722.9166666666666), 250),
+              Mirror((1209.0, 681.25), 55),
+              LaserGenerator((1094.4166666666667, 495.8333333333333), 20)
+              ]
+laser_list = laser_collision(block_list)
+
+assert laser_list[0].angle == 20
+assert laser_list[1].angle == 270
+assert laser_list[2].angle == 50
+
+
 print("Test OK")

@@ -24,8 +24,11 @@ block_list = [
     BifacialMirror((150, 100), 0),
     PlainBlock((800, 500), 0),
     LaserGenerator((500, 400), 0),
-    LaserGenerator((200, 500), 35)
+    LaserGenerator((200, 500), 35),
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
+    Mirror((942.3333333333334, 722.9166666666666), 250),
+    Mirror((1209.0, 681.25), 55),
+    LaserGenerator((1094.4166666666667, 495.8333333333333), 20)
     ]
 button_list = [
     Button((0,0), "assets/textures/image.png", (20, 20)),
@@ -118,7 +121,7 @@ while running:
                 text_entry_selected = None
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_BACKSPACE:
-                    text_entry_selected.add_character(1)
+                    text_entry_selected.add_character("")
                 elif event.key == pygame.K_RETURN:
                     text_entry_selected.click_changed(None) # Désélectionne
                 else:
@@ -188,7 +191,7 @@ while running:
                 button.click_changed(True)
         else:
             button.click_changed(False)
-        # print(type(button), button.value)
+        print(type(button), button.value)
 
         if isinstance(button, TextEntryButton):
             if left_pressed and not button.is_point_in_block(
@@ -206,7 +209,7 @@ while running:
         # Générateur laser
         for block in block_list:
             if isinstance(block, LaserGenerator):
-                laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle))
+                laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.sidebc))
 
         for laser in laser_list:
             previous_laser = laser
@@ -240,10 +243,10 @@ while running:
     screen.draw()
 
     # Lasers et blocs
-    for laser in laser_list:
-        laser.draw()
     for block in block_list:
         block.draw()
+    for laser in laser_list:
+        laser.draw()
 
     # Overlay par-dessus
     overlay.draw()
