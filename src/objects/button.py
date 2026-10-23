@@ -3,7 +3,7 @@ from objects.block import Block
 
 class Button(Block):
     """ Bouton """
-    def __init__(self, coord: tuple, texture_path: str, size: tuple) -> None:
+    def __init__(self, coord: tuple[int|float,int|float], texture_path: str, size: tuple) -> None:
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
         self.sidebc.ignore = True
@@ -18,7 +18,7 @@ class Button(Block):
 
 class ToggleButton(Button):
     """ Bouton poussoir """
-    def __init__(self, coord: tuple, texture_path: str, size: tuple) -> None:
+    def __init__(self, coord: tuple[int|float,int|float], texture_path: str, size: tuple) -> None:
         super().__init__(coord, texture_path, size)
 
         self.was_clicked = False
@@ -32,7 +32,7 @@ class ToggleButton(Button):
 
 class TextEntryButton(Button):
     """ Entrée texte """
-    def __init__(self, coord: tuple, texture_path: str, size: tuple) -> None:
+    def __init__(self, coord: tuple[int|float,int|float], texture_path: str, size: tuple) -> None:
         super().__init__(coord, texture_path, size)
 
         self.was_clicked = False

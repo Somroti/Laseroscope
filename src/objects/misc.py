@@ -25,6 +25,19 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
     except ZeroDivisionError:
         return [-1, -1, -1]  # return false
 
+class Color():
+    """ Couleur prédéfinie """
+    BLACK = (0,0,0)
+    WHITE = (255,255,255)
+
+    RED = (255,0,0)
+    GREEN = (0,255,0)
+    BLUE = (0,0,255)
+
+    YELLOW = (255,255,0)
+    CYAN = (0,255,255)
+    MAGENTA = (255,0,255)
+
 class Screen:
     """ L'écran, tout simplement """
     def __init__(self, width, height, background_path) -> None:
@@ -39,7 +52,7 @@ class Screen:
         self.width = pygame.Surface.get_size(self.window)[0]
         self.height = pygame.Surface.get_size(self.window)[1]
 
-    def universal_drawing(self, coord: tuple, size: tuple, path, angle = 0):
+    def universal_drawing(self, coord: tuple[int|float,int|float], size: tuple, path, angle: int|float = 0):
         """ Dessin en fonction de la hauteur de l'écran:
         - pygame.transform.rotate(image, dir: int ou float) -> image        Tourne
         - pygame.transform.scale(image, size: tuple) -> image               Redimensionne
@@ -55,7 +68,7 @@ class Screen:
             (coord[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              coord[1] / 1000 * self.height))
 
-    def draw_line(self, color, start_pos: tuple, end_pos: tuple, width = 2):
+    def draw_line(self, color: tuple[int,int,int], start_pos: tuple[int|float,int|float], end_pos: tuple[int|float,int|float], width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
         pygame.draw.line(
             self.window,

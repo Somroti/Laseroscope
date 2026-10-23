@@ -7,7 +7,7 @@ from objects.block_types import *
 from objects.button import *
 from objects.sound import Sound
 from objects.laser import Laser
-from objects.misc import screen
+from objects.misc import Color, screen
 
 # Initialisation pygame
 pygame.init()
@@ -37,12 +37,12 @@ block_list = [
     Mirror((200,100), 15),
     BifacialMirror((150, 100), 0),
     PlainBlock((800, 500), 0),
-    LaserGenerator((500, 400), 0, (255,0,0)),
-    LaserGenerator((200, 500), 35, (0,255,0)),
+    LaserGenerator((500, 400), 0, Color.RED),
+    LaserGenerator((200, 500), 35, Color.GREEN),
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     Mirror((942.3333333333334, 722.9166666666666), 250),
     Mirror((1209.0, 681.25), 55),
-    LaserGenerator((1094.4166666666667, 495.8333333333333), 20, (0,0,255))
+    LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.MAGENTA)
     ]
 button_list = [
     Button((0,0), "assets/textures/image.png", (20, 20)),
@@ -205,7 +205,7 @@ while running:
                 button.click_changed(True)
         else:
             button.click_changed(False)
-        # print(type(button), button.value)
+        print(type(button), button.value)
 
         if isinstance(button, TextEntryButton):
             if left_pressed and not button.is_point_in_block(

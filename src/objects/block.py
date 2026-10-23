@@ -11,7 +11,7 @@ class Block:
     - texture renseignée avec son chemin relatif
     - taille a et b
     """
-    def __init__(self, coord: tuple, angle, texture_path: str, size: tuple) -> None:
+    def __init__(self, coord: tuple[int|float,int|float], angle: int|float, texture_path: str, size: tuple) -> None:
         self.x = coord[0]
         self.y = coord[1]
         self.angle = angle % 360
@@ -104,7 +104,7 @@ class Block:
             case self.angle if 90 < 360 - self.angle < 180 or 270 < 360 - self.angle < 360:
                 self.drawing_point.x -= self.a * abs(cos(radians(360 - self.angle)))
 
-    def is_point_in_block(self, mouse_coords: tuple) -> bool:
+    def is_point_in_block(self, mouse_coords: tuple[int|float,int|float]) -> bool:
         """ Permet de calculer si un point est dans le bloc
         plus généralement les coordonnées de la souris et renvoie True ou False"""
         point_mouse_coords = Point(mouse_coords[0], mouse_coords[1])
@@ -116,7 +116,7 @@ class Block:
             return True
         return False
 
-    def set_position(self, new_coords: tuple) -> None:
+    def set_position(self, new_coords: tuple[int|float,int|float]) -> None:
         """ Permet de changer la position d'un bloc"""
         self.x = new_coords[0]
         self.y = new_coords[1]

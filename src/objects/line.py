@@ -5,7 +5,7 @@ class Point:
     """ Point: 
     - coordonnées x et y
     """
-    def __init__(self, x, y) -> None:
+    def __init__(self, x: int|float, y: int|float) -> None:
         self.x = x
         self.y = y
 
@@ -72,7 +72,7 @@ class Line:
 
         self.angle = self.angle % 360
 
-    def is_in_range(self, x, y) -> bool:
+    def is_in_range(self, x: int|float, y: int|float) -> bool:
         """ Vérifie que x soit bien sur la ligne """
         if self.start is None:  # Droite
             return True
@@ -113,7 +113,7 @@ class Line:
 
         return False
 
-    def get_collision_with_line(self, line) -> Point | None:
+    def get_collision_with_line(self, line: "Line") -> Point | None:
         """ Trouve le point d'intersection entre 2 lignes s'il existe """
         if self.slope == line.slope: # Droites parallèles
             return None
@@ -136,7 +136,7 @@ class Line:
             return Point(x, y)
         return None
 
-    def set_slope_from_angle(self, angle) -> None:
+    def set_slope_from_angle(self, angle: int|float) -> None:
         """ Trouve le coefficient directeur de la droite en fonction d'un angle
         Précondition: angle >= 0 """
         assert angle >= 0
@@ -156,7 +156,7 @@ class Line:
             case 0 | 180:
                 self.slope = None
 
-    def set_equation_from_angle_and_point(self, angle, point: Point, is_ray = False) -> None:
+    def set_equation_from_angle_and_point(self, angle: int|float, point: Point, is_ray = False) -> None:
         """ Trouve l'équation de droite en fonction de la position d'un angle et d'un point lui appartenant """
         self.set_slope_from_angle(angle)
         self.angle = angle % 360
@@ -197,7 +197,7 @@ class Line:
 
 class Side(Line):
     """ Côté, réfléchissant ou non """
-    def __init__(self, slope, y_intercept, go_right: bool, start=None, end=None) -> None:
+    def __init__(self, slope: int|float, y_intercept: int|float, go_right: bool, start=None, end=None) -> None:
         super().__init__(slope, y_intercept, go_right, start, end)
         self.reflective = False
         self.refractive = False
