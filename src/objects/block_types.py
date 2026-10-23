@@ -25,8 +25,12 @@ class BifacialMirror(Block):
 # Générateur laser
 class LaserGenerator(Block):
     """ Pointeur laser """
-    def __init__(self, coord: tuple, angle) -> None:
+    def __init__(self, coord: tuple, angle, color: tuple[int,int,int]) -> None:
         super().__init__(coord, angle, "assets/textures/laser_generator.png", (42,147))
+
+        # Couleur du laser qui sort
+        self.color = color
+
         self.set_corners()
 
     def set_corners(self) -> None:

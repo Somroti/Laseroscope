@@ -13,13 +13,18 @@ class Laser(Line):
     - texture renseignée avec son chemin relatif
     - direction en degrés (0 = vers le bas)
     """
-    def __init__(self, coord: tuple, angle: int, source: Side) -> None:
+    def __init__(self, coord: tuple, angle: int, color: tuple[int,int,int], source: Side) -> None:
         self.angle = angle % 360
 
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
         self.set_equation_from_angle_and_point(angle, Point(coord[0], coord[1]), True)
         self.end = None
+
+        # Côté source, ignoré pour éviter les bugs à cause de l'imprécision des flottants
         self.source = source
+
+        # Couleur laser
+        self.color = color
 
     def __eq__(self, other) -> bool:
         if isinstance(other, Laser):
@@ -71,7 +76,7 @@ class Laser(Line):
                 # Et (side.angle + 90) - (self.angle + 180) + side.angle + 90
                 # =  2 * side.angle - self.angle
                 angle = 2 * side.angle - self.angle
-                added_laser = Laser((end.x, end.y), angle % 360, side)
+                added_laser = Laser((end.x, end.y), angle % 360, self.color, side)
                 return added_laser
         return None
 
@@ -87,10 +92,10 @@ class Laser(Line):
 
             # Dessin différent si droite verticale (pas de mx + p)
             if self.slope is not None:
-                screen.draw_line((255,0,0), (self.start.x, self.start.y), (infinite_value, self.slope * infinite_value + self.y_intercept))
+                screen.draw_line(self.color, (self.start.x, self.start.y), (infinite_value, self.slope * infinite_value + self.y_intercept))
             else:
-                screen.draw_line((255,0,0), (self.start.x, self.start.y), (self.start.x, infinite_value))
+                screen.draw_line(self.color, (self.start.x, self.start.y), (self.start.x, infinite_value))
 
         # Segment
         else:
-            screen.draw_line((255,0,0), (self.start.x, self.start.y), (self.end.x, self.end.y))
+            screen.draw_line(self.color, (self.start.x, self.start.y), (self.end.x, self.end.y))

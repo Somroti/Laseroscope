@@ -27,14 +27,22 @@ block_list = [
     Mirror((500,500), 0), # Miroir
     Mirror((500,300), 180),
     Mirror((200,100), 15),
+    Mirror((200,100), 15),
+    Mirror((200,100), 15),
+    Mirror((200,100), 15),
+    Mirror((200,100), 15),
+    Mirror((200,100), 15),
+    Mirror((200,100), 15),
+    Mirror((200,100), 15),
+    Mirror((200,100), 15),
     BifacialMirror((150, 100), 0),
     PlainBlock((800, 500), 0),
-    LaserGenerator((500, 400), 0),
-    LaserGenerator((200, 500), 35),
+    LaserGenerator((500, 400), 0, (255,0,0)),
+    LaserGenerator((200, 500), 35, (0,255,0)),
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     Mirror((942.3333333333334, 722.9166666666666), 250),
     Mirror((1209.0, 681.25), 55),
-    LaserGenerator((1094.4166666666667, 495.8333333333333), 20)
+    LaserGenerator((1094.4166666666667, 495.8333333333333), 20, (0,0,255))
     ]
 button_list = [
     Button((0,0), "assets/textures/image.png", (20, 20)),
@@ -215,7 +223,7 @@ while running:
         # Générateur laser
         for block in block_list:
             if isinstance(block, LaserGenerator):
-                laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.sidebc))
+                laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc))
 
         for laser in laser_list:
             previous_laser = laser
