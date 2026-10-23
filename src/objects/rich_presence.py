@@ -12,7 +12,7 @@ class RPC:
 
         self.details = "Joue à Laser Arcade en Dev !"
         self.state = "Dans l'éditeur"
-        self.buttons = [{"label": "Rejoint le Discord !", "url": "https://discord.gg/qg3JYXRdvQ"}]
+        self.buttons = [{"label": "Rejoins le Discord !", "url": "https://discord.gg/qg3JYXRdvQ"}]
 
         try:
             self.rpc.connect()
@@ -41,5 +41,5 @@ class RPC:
                     state=self.state,
                     buttons=self.buttons
                 )
-            except Exception:
+            except:
                 pass

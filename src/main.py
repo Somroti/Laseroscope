@@ -2,7 +2,6 @@
 
 # Imports
 import pygame
-from objects.rich_presence import RPC
 from objects.block_types import *
 from objects.button import *
 from objects.sound import Sound
@@ -11,7 +10,13 @@ from objects.misc import screen
 
 # Initialisation pygame
 pygame.init()
-drpc = RPC()
+
+# Initialisation Discord RPC
+try:
+    from objects.rich_presence import RPC
+    drpc = RPC()
+except:
+    drpc = None
 
 # Initialisation objets
 music1 = Sound("assets/sounds/music.mp3")
@@ -37,7 +42,7 @@ button_list = [
     ]
 overlay = Overlay((0,0), 0, (1,1))
 
-# Initialistation variables
+# Initialisation des variables
 control_selected_block = None
 drag_selected_block = None
 mode = 0 # Control : 0, Drag : 1, Build : 2
@@ -115,7 +120,7 @@ while running:
                     control_selected_block = None
 
 
-        # ---------- Entrée texte de TextEntryButton ----------
+        # ---------- Entrée de texte de TextEntryButton ----------
         if text_entry_selected is not None:
             if not text_entry_selected.selected:
                 text_entry_selected = None
@@ -191,7 +196,7 @@ while running:
                 button.click_changed(True)
         else:
             button.click_changed(False)
-        print(type(button), button.value)
+        # print(type(button), button.value)
 
         if isinstance(button, TextEntryButton):
             if left_pressed and not button.is_point_in_block(
@@ -261,4 +266,5 @@ while running:
 
 # Nettoyage
 pygame.quit()
-drpc.close()
+if drpc is not None:
+    drpc.close()
