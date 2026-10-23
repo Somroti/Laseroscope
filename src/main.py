@@ -15,7 +15,7 @@ pygame.init()
 try:
     from objects.rich_presence import RPC
     drpc = RPC()
-except:
+except ModuleNotFoundError:
     drpc = None
 
 # Initialisation objets

@@ -1,4 +1,4 @@
-from pypresence import Presence
+from pypresence import Presence, PyPresenceException
 
 class RPC:
     """ Discord RPC
@@ -23,8 +23,7 @@ class RPC:
                 buttons=self.buttons
             )
             self.is_connected = True
-        except Exception as e:
-            print(e)
+        except PyPresenceException:
             self.is_connected = False
 
     def close(self):
@@ -41,5 +40,5 @@ class RPC:
                     state=self.state,
                     buttons=self.buttons
                 )
-            except:
+            except PyPresenceException:
                 pass
