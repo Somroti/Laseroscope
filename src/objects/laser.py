@@ -40,7 +40,7 @@ class Laser(Line):
                             collision_side_list.append(side)
         return collision_point_list, collision_side_list
 
-    def get_closest_point(self, point_list: list[Point], side_list: list[Side]) -> tuple[Point, Side]:
+    def get_closest_point(self, point_list: list[Point], side_list: list[Side]) -> tuple[Point, Side] | tuple[None, None]:
         """ Trouve le point le plus proche de l'origine du laser """
         if len(point_list) > 1:
             selected_point = point_list[0]

@@ -113,7 +113,7 @@ class Line:
 
         return False
 
-    def get_collision_with_line(self, line) -> Point:
+    def get_collision_with_line(self, line) -> Point | None:
         """ Trouve le point d'intersection entre 2 lignes s'il existe """
         if self.slope == line.slope: # Droites parallèles
             return None

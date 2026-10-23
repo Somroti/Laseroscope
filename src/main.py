@@ -2,6 +2,7 @@
 
 # Imports
 import pygame
+from importlib import util
 from objects.block_types import *
 from objects.button import *
 from objects.sound import Sound
@@ -12,10 +13,10 @@ from objects.misc import screen
 pygame.init()
 
 # Initialisation Discord RPC
-try:
+if util.find_spec("pypresence", package=None):
     from objects.rich_presence import RPC
     drpc = RPC()
-except ModuleNotFoundError:
+else:
     drpc = None
 
 # Initialisation objets
