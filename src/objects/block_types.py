@@ -22,6 +22,15 @@ class BifacialMirror(Block):
         self.sideda.reflective = True
         self.sidebc.reflective = True
 
+class MirrorCube(Block):
+    """ Cube Miroir """
+    def __init__(self, coord: tuple[int | float, int | float], angle: int | float) -> None:
+        super().__init__(coord, angle, "assets/textures/mirror_cube.png", (64,64))
+        self.sideab.reflective = True
+        self.sidebc.reflective = True
+        self.sidecd.reflective = True
+        self.sideda.reflective = True
+
 # Capteur
 class Sensor(Block):
     """ Capteur """

@@ -28,6 +28,7 @@ block_list = [
     Mirror((500,300), 180),
     Mirror((200,100), 15),
     BifacialMirror((150, 100), 0),
+    MirrorCube((1500, 900), 60),
     PlainBlock((800, 500), 0),
     LaserGenerator((500, 400), 0, Color.RED, 2),
     LaserGenerator((200, 500), 35, Color.GREEN, 1),
