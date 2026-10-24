@@ -29,23 +29,23 @@ block_list = [
     Mirror((200,100), 15),
     BifacialMirror((150, 100), 0),
     PlainBlock((800, 500), 0),
-    LaserGenerator((500, 400), 0, Color.RED),
-    LaserGenerator((200, 500), 35, Color.GREEN),
-    Sensor((900,800), 45, 1),
+    LaserGenerator((500, 400), 0, Color.RED, 2),
+    LaserGenerator((200, 500), 35, Color.GREEN, 1),
+    Sensor((900,200), 45, 1),
     Sensor((900,800), 45, 2),
     DisappearingBlock((200,900), 86, 1),
     MovingBlock((630,984),(845,320),0,2),
     # Block((900,400), 248, "assets/textures/image.png", (200,40)),
     Mirror((942.3333333333334, 722.9166666666666), 250),
     Mirror((1209.0, 681.25), 55),
-    LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.MAGENTA)
+    LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.MAGENTA, 0)
     ]
 button_list = [
     Button((0,0), "assets/textures/image.png", (20, 20)),
     ToggleButton((1000,0), "assets/textures/image.png", (20, 20)),
     TextEntryButton((0,1000), "assets/textures/image.png", (20, 20))
     ]
-activated_trigger_list = []
+activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
 
 # Initialisation des variables
@@ -212,18 +212,20 @@ while running:
             elif button.selected:
                 text_entry_selected = button
 
-    # ---------- Mise à jour des lasers ----------
 
+    # ********** MISES À JOUR **********
     if did_object_moved:
         did_object_moved = False
 
-        laser_list = []
-        activated_trigger_list = []
+        # ---------- Mise à jour des lasers ----------
 
-        # Générateur laser
+        laser_list = [] # Liste réinitialisée
+
+        # Pointeur laser
         for block in block_list:
             if isinstance(block, LaserGenerator):
-                laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc))
+                if block.trigger_id in activated_trigger_list:
+                    laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc))
 
         for laser in laser_list:
             previous_laser = laser
@@ -248,13 +250,15 @@ while running:
                         redo = True
                         previous_laser = added_laser
 
-    # ---------- Mise à jour des capteurs et blocs activables ----------
+        # ---------- Mise à jour des capteurs et blocs activables ----------
 
-        # Capteur
+        activated_trigger_list = [0] # Liste réinitialisée
+
         for block in block_list:
+            # Capteur
             if isinstance(block, Sensor):
                 block.activated = False
-                
+
                 for side in block.sides:
                     for laser in laser_list:
                         if side.get_collision_with_line(laser) is not None:
@@ -262,7 +266,7 @@ while running:
 
                 if block.activated:
                     if not block.trigger_id in activated_trigger_list:
-                        activated_trigger_list.append(block.trigger_id)
+                        activated_trigger_list.append(block.trigger_id)            
 
             # Bloc activable
             if isinstance(block, TriggerableBlock):
@@ -274,10 +278,10 @@ while running:
     screen.draw()
 
     # Lasers et blocs
-    for block in block_list:
-        block.draw()
     for laser in laser_list:
         laser.draw()
+    for block in block_list:
+        block.draw()
 
     # Overlay par-dessus
     overlay.draw()
