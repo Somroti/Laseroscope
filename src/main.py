@@ -8,6 +8,7 @@ from objects.button import *
 from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import Color, screen
+from objects.level import Level
 
 # Initialisation pygame
 pygame.init()
@@ -23,8 +24,10 @@ else:
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
-block_list = [
-    Mirror((500,500), 0), # Miroir
+main_1 = Level("assets/main_levels/main_1.json")
+main_1.load()
+main_1.block_list = [
+    Mirror((500,500), 0),
     Mirror((500,300), 180),
     Mirror((200,100), 15),
     BifacialMirror((150, 100), 0),
@@ -33,14 +36,14 @@ block_list = [
     LaserGenerator((500, 400), 0, Color.RED, 2),
     LaserGenerator((200, 500), 35, Color.GREEN, 1),
     Sensor((900,200), 45, 1),
-    Sensor((900,800), 45, 2),
+    # Sensor((900,800), 45, 2),
     DisappearingBlock((200,900), 86, 1),
-    MovingBlock((630,984),(845,320),0,2),
-    # Block((900,400), 248, "assets/textures/image.png", (200,40)),
+    # MovingBlock((630,984),(845,320),0,2),
     Mirror((942.3333333333334, 722.9166666666666), 250),
     Mirror((1209.0, 681.25), 55),
     LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.MAGENTA, 0)
     ]
+block_list = main_1.block_list
 button_list = [
     Button((0,0), "assets/textures/image.png", (20, 20)),
     ToggleButton((1000,0), "assets/textures/image.png", (20, 20)),
@@ -296,6 +299,7 @@ while running:
     pygame.display.flip()
 
 # Nettoyage
+main_1.save()
 pygame.quit()
 if drpc is not None:
     drpc.close()

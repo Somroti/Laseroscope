@@ -1,0 +1,108 @@
+{
+    "name": "Bjr",
+    "block_list": [
+        {
+            "x": 500,
+            "y": 500,
+            "angle": 0,
+            "type": "Mirror"
+        },
+        {
+            "x": 500,
+            "y": 300,
+            "angle": 180,
+            "type": "Mirror"
+        },
+        {
+            "x": 200,
+            "y": 100,
+            "angle": 15,
+            "type": "Mirror"
+        },
+        {
+            "x": 150,
+            "y": 100,
+            "angle": 0,
+            "type": "BifacialMirror"
+        },
+        {
+            "x": 1500,
+            "y": 900,
+            "angle": 60,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 800,
+            "y": 500,
+            "angle": 0,
+            "type": "PlainBlock"
+        },
+        {
+            "x": 500,
+            "y": 400,
+            "angle": 0,
+            "type": "LaserGenerator",
+            "color": [
+                255,
+                0,
+                0
+            ],
+            "trigger_id": 2
+        },
+        {
+            "x": 200,
+            "y": 500,
+            "angle": 35,
+            "type": "LaserGenerator",
+            "color": [
+                0,
+                255,
+                0
+            ],
+            "trigger_id": 1
+        },
+        {
+            "x": 900,
+            "y": 200,
+            "angle": 45,
+            "type": "Sensor",
+            "trigger_id": 1
+        },
+        {
+            "x": 200,
+            "y": 900,
+            "angle": 86,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 942.3333333333334,
+            "y": 722.9166666666666,
+            "angle": 250,
+            "type": "Mirror"
+        },
+        {
+            "x": 1209.0,
+            "y": 681.25,
+            "angle": 55,
+            "type": "Mirror"
+        },
+        {
+            "x": 1094.4166666666667,
+            "y": 495.8333333333333,
+            "angle": 20,
+            "type": "LaserGenerator",
+            "color": [
+                255,
+                0,
+                255
+            ],
+            "trigger_id": 0
+        }
+    ],
+    "background_color": [
+        255,
+        255,
+        255
+    ]
+}

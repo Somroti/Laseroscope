@@ -5,36 +5,40 @@ from objects.line import Point
 # Bloc Plein
 class PlainBlock(Block):
     """ Bloc plein / mur simple """
-    def __init__(self, coord: tuple[int|float,int|float], angle: int|float):
+    def __init__(self, coord: tuple[float,float], angle: float):
         super().__init__(coord, angle,"assets/textures/plain_block.png", (128, 128))
+        self.type = "PlainBlock"
 
 # Miroir
 class Mirror(Block):
     """ Miroir """
-    def __init__(self, coord: tuple[int|float,int|float], angle: int|float) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float) -> None:
         super().__init__(coord, angle, "assets/textures/mirror.png", (200,40))
         self.sideda.reflective = True
+        self.type = "Mirror"
 
 class BifacialMirror(Block):
     """ Miroir Bifacial """
-    def __init__(self, coord: tuple[int|float,int|float], angle: int|float) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float) -> None:
         super().__init__(coord, angle, "assets/textures/bifacial_mirror.png", (200, 40))
         self.sideda.reflective = True
         self.sidebc.reflective = True
+        self.type = "BifacialMirror"
 
 class MirrorCube(Block):
     """ Cube Miroir """
-    def __init__(self, coord: tuple[int | float, int | float], angle: int | float) -> None:
+    def __init__(self, coord: tuple[float, float], angle: float) -> None:
         super().__init__(coord, angle, "assets/textures/mirror_cube.png", (64,64))
         self.sideab.reflective = True
         self.sidebc.reflective = True
         self.sidecd.reflective = True
         self.sideda.reflective = True
+        self.type = "MirrorCube"
 
 # Capteur
 class Sensor(Block):
     """ Capteur """
-    def __init__(self, coord: tuple[int | float, int | float], angle: int | float, trigger_id: int) -> None:
+    def __init__(self, coord: tuple[float, float], angle: float, trigger_id: int) -> None:
         super().__init__(coord, angle, "assets/textures/image.png", (64,64))
         self.sideab.ignore = True
         self.sidebc.ignore = True
@@ -44,13 +48,16 @@ class Sensor(Block):
         self.activated = False
         self.trigger_id = trigger_id
 
+        self.type = "Sensor"
+
 # Blocs activables
 class TriggerableBlock(Block):
     """ Bloc activable par trigger """
-    def __init__(self, coord: tuple[int | float, int | float], angle: int | float, texture_path: str, size: tuple, trigger_id: int) -> None:
+    def __init__(self, coord: tuple[float, float], angle: float, texture_path: str, size: tuple, trigger_id: int) -> None:
         super().__init__(coord, angle, texture_path, size)
 
         self.trigger_id = trigger_id
+        self.type = "TriggerableBlock"
 
     def activate(self, activated_trigger_list: list):
         """ S'active """
@@ -58,7 +65,7 @@ class TriggerableBlock(Block):
 # Générateur laser
 class LaserGenerator(Block):
     """ Pointeur laser """
-    def __init__(self, coord: tuple[int|float,int|float], angle: int|float, color: tuple[int,int,int], trigger_id: int) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float, color: tuple[int,int,int], trigger_id: int) -> None:
         super().__init__(coord, angle, "assets/textures/laser_generator.png", (42,147))
         self.trigger_id = trigger_id
 
@@ -66,6 +73,7 @@ class LaserGenerator(Block):
         self.color = color
 
         self.set_corners()
+        self.type = "LaserGenerator"
 
     def set_corners(self) -> None:
         """ Trouve les coordonnées des 4 coins du rectangle et du point de génération de laser """
@@ -77,8 +85,10 @@ class LaserGenerator(Block):
 
 class DisappearingBlock(TriggerableBlock):
     """ Bloc qui devient traversable """
-    def __init__(self, coord: tuple[int | float, int | float], angle: int | float, trigger_id: int) -> None:
+    def __init__(self, coord: tuple[float, float], angle: float, trigger_id: int) -> None:
         super().__init__(coord, angle, "assets/textures/plain_block.png", (128,128) ,trigger_id)
+
+        self.type = "DisappearingBlock"
 
     def activate(self, activated_trigger_list: list):
         """ S'active """
@@ -95,11 +105,13 @@ class DisappearingBlock(TriggerableBlock):
 
 class MovingBlock(TriggerableBlock):
     """ Block qui bouge quand activé """
-    def __init__(self, coord1: tuple[int | float, int | float], coord2: tuple[int | float, int | float], angle: int | float, trigger_id: int) -> None:
+    def __init__(self, coord1: tuple[float, float], coord2: tuple[float, float], angle: float, trigger_id: int) -> None:
         super().__init__(coord1, angle, "assets/textures/laser_generator.png", (128,128), trigger_id)
 
         self.coord1 = coord1
         self.coord2 = coord2
+
+        self.type = "MovingBlock"
 
     def activate(self, activated_trigger_list: list):
         """ S'active """
@@ -111,5 +123,5 @@ class MovingBlock(TriggerableBlock):
 # Overlay
 class Overlay(Block):
     """ Surbrillance """
-    def __init__(self, coord: tuple[int|float,int|float], angle: int|float, size: tuple) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float, size: tuple) -> None:
         super().__init__(coord, angle, "assets/textures/overlay.png", size)

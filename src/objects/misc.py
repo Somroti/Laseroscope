@@ -45,14 +45,14 @@ class Screen:
         self.height = height
         self.background_path = background_path
         self.window = pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE)
-        pygame.display.set_caption("Laser Arcade")
+        pygame.display.set_caption("Laseroscope")
 
     def update_size(self):
         """ Actualise la taille de la fenêtre """
         self.width = pygame.Surface.get_size(self.window)[0]
         self.height = pygame.Surface.get_size(self.window)[1]
 
-    def universal_drawing(self, coord: tuple[int|float,int|float], size: tuple, path, angle: int|float = 0):
+    def universal_drawing(self, coord: tuple[float,float], size: tuple, path, angle: float = 0):
         """ Dessin en fonction de la hauteur de l'écran:
         - pygame.transform.rotate(image, dir: int ou float) -> image        Tourne
         - pygame.transform.scale(image, size: tuple) -> image               Redimensionne
@@ -68,7 +68,7 @@ class Screen:
             (coord[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              coord[1] / 1000 * self.height))
 
-    def draw_line(self, color: tuple[int,int,int], start_pos: tuple[int|float,int|float], end_pos: tuple[int|float,int|float], width = 2):
+    def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float], end_pos: tuple[float,float], width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
         pygame.draw.line(
             self.window,
