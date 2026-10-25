@@ -11,6 +11,7 @@ class Level:
         self.background_color = (0, 0, 0)
 
     def load(self) -> None:
+        print("Level loading...")
         with open(self.path, "r") as w:
             f = json.load(w)
         self.name = f["name"]

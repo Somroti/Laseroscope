@@ -14,7 +14,7 @@ from objects.level import Level
 pygame.init()
 
 # Initialisation Discord RPC
-if util.find_spec("pypresence", package=None):
+if util.find_spec("pypresence", package=None) and False:
     from objects.rich_presence import RPC
     drpc = RPC()
 else:
@@ -25,7 +25,8 @@ music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
-main_1.load()
+current_level = main_1 # À modifier dynamiquement
+current_level.load()
 # main_1.block_list = [
 #     Mirror((500,500), 0),
 #     Mirror((500,300), 180),
@@ -43,11 +44,16 @@ main_1.load()
 #     Mirror((1209.0, 681.25), 55),
 #     LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.MAGENTA, 0)
 #     ]
-block_list = main_1.block_list
+block_list = current_level.block_list
 button_list = [
     Button((0,0), "assets/textures/image.png", (20, 20)),
     ToggleButton((1000,0), "assets/textures/image.png", (20, 20)),
-    TextEntryButton((0,1000), "assets/textures/image.png", (20, 20))
+    TextEntryButton((0,1000), "assets/textures/image.png", (20, 20)),
+
+    # Fond d'éditeur : n'a pas de comportement
+    Button((810, 900), "assets/textures/editor_background.png", (1620, 220)),
+    # Boutons pour créer des objets
+    ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140))
     ]
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
@@ -57,7 +63,7 @@ control_selected_block = None
 drag_selected_block = None
 mode = 0 # Control : 0, Drag : 1, Build : 2
 text_entry_selected = None
-
+placing_block = None
 did_object_moved = True
 
 left_pressed = False
@@ -129,6 +135,10 @@ while running:
                 if mode != 0:
                     control_selected_block = None
 
+            # Supprimer un bloc
+            if event.key == pygame.K_DELETE and control_selected_block is not None:
+                block_list.remove(control_selected_block)
+                control_selected_block = None
 
         # ---------- Entrée de texte de TextEntryButton ----------
         if text_entry_selected is not None:
@@ -216,6 +226,19 @@ while running:
             elif button.selected:
                 text_entry_selected = button
 
+    # ------- Placement des blocs dans l'éditeur -----
+
+    if left_pressed and mode == 2 and placing_block == "Mirror":
+        block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
+        left_pressed = False
+
+    # -------- Boutons dans l'éditeur --------
+
+    for button in button_list:
+        if isinstance(button, ToggleButton):
+            if button.was_clicked:
+                placing_block = "Mirror"
+                left_pressed = False
 
     # ********** MISES À JOUR **********
     if did_object_moved:
