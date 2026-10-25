@@ -53,7 +53,9 @@ button_list = [
     # Fond d'éditeur : n'a pas de comportement
     Button((810, 900), "assets/textures/editor_background.png", (1620, 220)),
     # Boutons pour créer des objets
-    ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140))
+    ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140)),
+
+    Button((1500, 900), "assets/textures/switch_mode.png", (140, 140))
     ]
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
@@ -232,12 +234,24 @@ while running:
         block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
         left_pressed = False
 
-    # -------- Boutons dans l'éditeur --------
+    # -------- Events Button --------
 
     for button in button_list:
         if isinstance(button, ToggleButton):
             if button.was_clicked:
                 placing_block = "Mirror"
+                left_pressed = False
+            else:
+                placing_block = None
+        # Changer de mode
+        if isinstance(button, Button):
+            if button.value:
+                mode += 1
+                if mode == 3:
+                    mode = 0
+                print("Mode:", mode)
+                if mode != 0:
+                    control_selected_block = None
                 left_pressed = False
 
     # ********** MISES À JOUR **********
