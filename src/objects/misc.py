@@ -27,16 +27,14 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
 
 class Color():
     """ Couleur prédéfinie """
-    BLACK = (0,0,0)
-    WHITE = (255,255,255)
 
-    RED = (255,0,0)
-    GREEN = (0,255,0)
-    BLUE = (0,0,255)
+    RED = {"rgb": (255,0,0),
+           "wavelength": 6.4e-7}
+    GREEN = {"rgb": (0,255,0),
+             "wavelength": 5.3e-7}
+    BLUE = {"rgb": (0,0,255),
+            "wavelength": 4.6e-7}
 
-    YELLOW = (255,255,0)
-    CYAN = (0,255,255)
-    MAGENTA = (255,0,255)
 
 class Screen:
     """ L'écran, tout simplement """

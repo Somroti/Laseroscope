@@ -42,23 +42,29 @@
             "y": 400,
             "angle": 0,
             "type": "LaserGenerator",
-            "color": [
-                255,
-                0,
-                0
-            ],
+            "color": {
+                "rgb": [
+                    255,
+                    0,
+                    0
+                ],
+                "wavelength": 6.4e-07
+            },
             "trigger_id": 2
         },
         {
-            "x": 200,
-            "y": 500,
-            "angle": 35,
+            "x": 1163.1666666666667,
+            "y": 439.5833333333333,
+            "angle": 15,
             "type": "LaserGenerator",
-            "color": [
-                0,
-                255,
-                0
-            ],
+            "color": {
+                "rgb": [
+                    0,
+                    255,
+                    0
+                ],
+                "wavelength": 5.3e-07
+            },
             "trigger_id": 1
         },
         {
@@ -88,15 +94,18 @@
             "type": "Mirror"
         },
         {
-            "x": 1094.4166666666667,
-            "y": 495.8333333333333,
-            "angle": 20,
+            "x": 996.5,
+            "y": 456.25,
+            "angle": 35,
             "type": "LaserGenerator",
-            "color": [
-                255,
-                0,
-                255
-            ],
+            "color": {
+                "rgb": [
+                    0,
+                    0,
+                    255
+                ],
+                "wavelength": 4.6e-07
+            },
             "trigger_id": 0
         }
     ],

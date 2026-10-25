@@ -41,7 +41,8 @@ main_1.block_list = [
     # MovingBlock((630,984),(845,320),0,2),
     Mirror((942.3333333333334, 722.9166666666666), 250),
     Mirror((1209.0, 681.25), 55),
-    LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.MAGENTA, 0)
+    LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.BLUE, 0),
+    DiamondMedium((500,960),30,"assets/textures/image.png",(100,100))
     ]
 block_list = main_1.block_list
 button_list = [
@@ -231,6 +232,7 @@ while running:
                 if block.trigger_id in activated_trigger_list:
                     laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc))
 
+        waiting_lasers = []
         for laser in laser_list:
             previous_laser = laser
             redo = True
@@ -238,21 +240,27 @@ while running:
             while redo:
                 redo = False
 
-                added_laser = previous_laser.test_collision(block_list) # Renvoie None si pas de changement
-                if added_laser is not None:
+                added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
+                for added_laser in added_lasers:
+                    waiting_lasers.append(added_laser)
+
+                if len(waiting_lasers) != 0:
 
                     # Si le nouveau laser est le doublon d'un existant,
                     # on l'oublie (pour éviter les crashs ^^)
                     do_same_laser_exist = False
                     for laser2 in laser_list:
-                        if laser2 == added_laser:
+                        if laser2 == waiting_lasers[0]:
                             do_same_laser_exist = True
 
                     # On change la liste ou pas
                     if not do_same_laser_exist:
-                        laser_list.append(added_laser) # La liste change
+                        laser_list.append(waiting_lasers[0]) # La liste change
                         redo = True
-                        previous_laser = added_laser
+                        previous_laser = waiting_lasers[0]
+                        waiting_lasers.pop(0)
+
+
 
         # ---------- Mise à jour des capteurs et blocs activables ----------
 
@@ -282,10 +290,11 @@ while running:
     screen.draw()
 
     # Lasers et blocs
+    for block in block_list:
+            block.draw()
     for laser in laser_list:
         laser.draw()
-    for block in block_list:
-        block.draw()
+    
 
     # Overlay par-dessus
     overlay.draw()
