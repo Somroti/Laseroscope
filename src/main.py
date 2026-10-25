@@ -135,6 +135,14 @@ while running:
                     mode = 0
                 if mode != 0:
                     control_selected_block = None
+                # Changer la texture
+                match mode:
+                    case 0:
+                        button.set_image("assets/textures/control_mode.png")
+                    case 1:
+                        button.set_image("assets/textures/drag_mode.png")
+                    case 2:
+                        button.set_image("assets/textures/build_mode.png")
 
             # Supprimer un bloc
             if event.key == pygame.K_DELETE and control_selected_block is not None:
