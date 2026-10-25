@@ -132,7 +132,7 @@ class Block:
         self.set_drawing_point()
         self.set_sides()
 
-    def set_angle(self, new_angle: float) -> None:
+    def set_angle(self, new_angle: int|float) -> None:
         """ Permet de changer l'angle d'un bloc"""
         self.angle = new_angle % 360
         self.set_corners()
