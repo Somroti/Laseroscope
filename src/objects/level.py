@@ -1,11 +1,11 @@
 """ Niveau """
 from objects.block_types import *
-from objects.misc import relative_path
+from objects.misc import to_absolute_path
 import json
 
 class Level:
     def __init__(self, path: str) -> None:
-        self.path = relative_path(path)
+        self.path = to_absolute_path(path)
         self.name = ""
         self.block_list = []
         self.background_color = (0, 0, 0)
