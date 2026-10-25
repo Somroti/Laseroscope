@@ -54,6 +54,7 @@ button_list = [
     Button((810, 900), "assets/textures/editor_background.png", (1620, 220)),
     # Boutons pour créer des objets
     ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
+    ToggleButton((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
@@ -148,6 +149,7 @@ while running:
             if event.key == pygame.K_DELETE and control_selected_block is not None:
                 block_list.remove(control_selected_block)
                 control_selected_block = None
+                did_object_moved = True
 
         # ---------- Entrée de texte de TextEntryButton ----------
         if text_entry_selected is not None:
@@ -240,6 +242,11 @@ while running:
     if left_pressed and mode == 2 and placing_block == "Mirror":
         block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
         left_pressed = False
+        did_object_moved = True
+    elif left_pressed and mode == 2 and placing_block == "Plain Block":
+        block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
+        left_pressed = False
+        did_object_moved = True
 
     # -------- Events Button --------
 
@@ -247,7 +254,9 @@ while running:
         if button.id == 1:
             if button.was_clicked:
                 placing_block = "Mirror"
-                # left_pressed = False
+        elif button.id == 3:
+            if button.was_clicked:
+                placing_block = "Plain Block"
 
         # Changer de mode
         if button.id == 2:
