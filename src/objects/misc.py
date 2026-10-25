@@ -7,8 +7,8 @@ from objects.line import Point
 U = 75
 
 # Chemin relatif
-def relative_path(path: str) -> str:
-    """ Chemin relatif à partir de l'emplacement de main.py """
+def to_absolute_path(path: str) -> str:
+    """ Convertit le chemin relatif à partir de l'emplacement de main.py en chemin absolu """
     return os.path.join(os.path.dirname(os.path.dirname(__file__)), path)
 
 def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
@@ -62,7 +62,7 @@ class Screen:
         self.window.blit(
             pygame.transform.rotate(
                 pygame.transform.scale(
-                    pygame.image.load(relative_path(path)).convert_alpha(),
+                    pygame.image.load(to_absolute_path(path)).convert_alpha(),
                     (size[0] / 1618 * (self.height * 1.618),
                     size[1] / 1000 * self.height)),
                 angle),
