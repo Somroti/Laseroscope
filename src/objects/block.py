@@ -11,7 +11,11 @@ class Block:
     - texture renseignée avec son chemin relatif
     - taille a et b
     """
-    def __init__(self, coord: tuple[float,float], angle: float, texture_path: str, size: tuple) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float, texture_path: str,
+                 size: tuple) -> None:
+        self.trigger_id = None
+        self.color = None
+        self.type = None
         self.x = coord[0]
         self.y = coord[1]
         self.angle = angle % 360
@@ -24,12 +28,15 @@ class Block:
         self.set_sides()
 
     def to_dict(self):
-        dict = {"x": self.x, "y": self.y, "angle": self.angle, "type": self.type}
+        dict_res = {"x": self.x, "y": self.y, "angle": self.angle, "type": self.type}
         if self.type == "LaserGenerator":
-            dict["color"] = self.color
-        if self.type == "Sensor" or self.type == "DisappearingBlock" or self.type == "LaserGenerator":
-            dict["trigger_id"] = self.trigger_id
-        return dict
+            dict_res["color"] = self.color
+        if (self.type == "Sensor" or self.type == "DisappearingBlock"
+                or self.type == "LaserGenerator" or self.type == "MovingBlock"):
+            dict_res["trigger_id"] = self.trigger_id
+        if self.type == "MovingBlock":
+            dict_res["coord2"] = self.coord2
+        return dict_res
 
     def set_corners(self) -> None:
         """ Trouve les coordonnées des 4 coins du rectangle """

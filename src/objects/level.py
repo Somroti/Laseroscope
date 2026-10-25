@@ -28,13 +28,19 @@ class Level:
                 case "Sensor":
                     new_block_list.append(Sensor((block["x"], block["y"]), block["angle"], block["trigger_id"]))
                 case "LaserGenerator":
-                    new_block_list.append(LaserGenerator((block["x"], block["y"]), block["angle"], block["color"], block["trigger_id"]))
+                    new_block_list.append(LaserGenerator((block["x"], block["y"]), block["angle"],
+                                                         block["color"], block["trigger_id"]))
                 case "DisappearingBlock":
-                    new_block_list.append(DisappearingBlock((block["x"], block["y"]), block["angle"], block["trigger_id"]))
-                # case "MovingBlock":
-                #     new_block_list.append(MovingBlock((block["x"], block["y"]), block["angle"], block["trigger_id"]))
+                    new_block_list.append(DisappearingBlock((block["x"], block["y"]),
+                                                            block["angle"], block["trigger_id"]))
+                case "MovingBlock":
+                    new_block_list.append(MovingBlock((block["x"], block["y"]), block["coord2"],
+                                                      block["angle"], block["trigger_id"]))
+        self.block_list = new_block_list[:]
 
         self.background_color = f["background_color"]
+
+        print(f"Level loaded from {self.path}!")
 
     def save(self) -> None:
         new_block_list = []
@@ -43,14 +49,11 @@ class Level:
 
         save = {"name": self.name, "block_list": new_block_list, "background_color": self.background_color}
 
-
         with open(self.path, "w") as f:
             json.dump(save, f, indent=4)
+
+        print(f"Level saved to {self.path}!")
 
     def create(self, name: str, background_color: tuple) -> None:
         self.name = name
         self.background_color = background_color
-
-        # save = {"name": name, "block_list": [], "background_color": (0, 0, 0)}
-        # with open(self.path, "w") as f:
-        #     json.dump(save, f, indent=4)
