@@ -3,12 +3,13 @@ from objects.block import Block
 
 class Button(Block):
     """ Bouton """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
         self.sidebc.ignore = True
         self.sidecd.ignore = True
         self.sideda.ignore = True
+        self.id = id
 
         self.value = False
 
@@ -16,10 +17,13 @@ class Button(Block):
         """ Clic changé """
         self.value = left_pressed
 
+    def set_image(self, new_image: str) -> None:
+        self.texture_path = new_image
+
 class ToggleButton(Button):
     """ Bouton poussoir """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple) -> None:
-        super().__init__(coord, texture_path, size)
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
+        super().__init__(coord, texture_path, size, id)
 
         self.was_clicked = False
 
@@ -32,8 +36,8 @@ class ToggleButton(Button):
 
 class TextEntryButton(Button):
     """ Entrée texte """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple) -> None:
-        super().__init__(coord, texture_path, size)
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
+        super().__init__(coord, texture_path, size, id)
 
         self.was_clicked = False
         self.selected = False

@@ -53,9 +53,9 @@ button_list = [
     # Fond d'éditeur : n'a pas de comportement
     Button((810, 900), "assets/textures/editor_background.png", (1620, 220)),
     # Boutons pour créer des objets
-    ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140)),
-
-    Button((1500, 900), "assets/textures/switch_mode.png", (140, 140))
+    ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
+    # Bouton pour switch de mode
+    Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
@@ -133,7 +133,6 @@ while running:
                 mode += 1
                 if mode == 3:
                     mode = 0
-                print("Mode:", mode)
                 if mode != 0:
                     control_selected_block = None
 
@@ -237,22 +236,31 @@ while running:
     # -------- Events Button --------
 
     for button in button_list:
-        if isinstance(button, ToggleButton):
+        if button.id == 1:
             if button.was_clicked:
                 placing_block = "Mirror"
-                left_pressed = False
-            else:
-                placing_block = None
+                # left_pressed = False
+
         # Changer de mode
-        if isinstance(button, Button):
+        if button.id == 2:
             if button.value:
                 mode += 1
                 if mode == 3:
                     mode = 0
-                print("Mode:", mode)
                 if mode != 0:
                     control_selected_block = None
+                elif mode != 2:
+                    placing_block = None
                 left_pressed = False
+
+                # Changer la texture
+                match mode:
+                    case 0:
+                        button.set_image("assets/textures/control_mode.png")
+                    case 1:
+                        button.set_image("assets/textures/drag_mode.png")
+                    case 2:
+                        button.set_image("assets/textures/build_mode.png")
 
     # ********** MISES À JOUR **********
     if did_object_moved:
