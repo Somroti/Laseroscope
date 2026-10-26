@@ -27,23 +27,6 @@ laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
 current_level = main_1 # À modifier dynamiquement
 current_level.load()
-# main_1.block_list = [
-#     Mirror((500,500), 0),
-#     Mirror((500,300), 180),
-#     Mirror((200,100), 15),
-#     BifacialMirror((150, 100), 0),
-#     MirrorCube((1500, 900), 60),
-#     PlainBlock((800, 500), 0),
-#     LaserGenerator((500, 400), 0, Color.RED, 2),
-#     LaserGenerator((200, 500), 35, Color.GREEN, 1),
-#     Sensor((900,200), 45, 1),
-#     Sensor((900,800), 45, 2),
-#     DisappearingBlock((200,900), 86, 1),
-#     MovingBlock((630,984),(845,320),0,2),
-#     Mirror((942.3333333333334, 722.9166666666666), 250),
-#     Mirror((1209.0, 681.25), 55),
-#     LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.MAGENTA, 0)
-#     ]
 block_list = current_level.block_list
 button_list = [
     # Fond d'éditeur : n'a pas de comportement
@@ -52,6 +35,7 @@ button_list = [
     ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
     ToggleButton((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
     ToggleButton((440, 900), "assets/textures/bifacial_mirror_item.png", (140, 140), id=4),
+    ToggleButton((600, 900), "assets/textures/laser_generator_item.png", (140, 140), id=5),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
@@ -244,21 +228,26 @@ while running:
                 block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
             case "Bifacial Mirror":
                 block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
+            case "Laser Generator":
+                lg_color = pygame.colordict.THECOLORS[input("Color?: ")]
+                t_id = int(input("Trigger ID?: "))
+                block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
         left_pressed = False
         did_object_moved = True
 
     # -------- Events Button --------
 
     for button in button_list:
-        if button.id == 1:
-            if button.was_clicked:
-                placing_block = "Mirror"
-        elif button.id == 3:
-            if button.was_clicked:
-                placing_block = "Plain Block"
-        elif button.id == 4:
-            if button.was_clicked:
-                placing_block = "Bifacial Mirror"
+        if isinstance(button, ToggleButton):
+            match button.id:
+                case 1:
+                    placing_block = "Mirror"
+                case 3:
+                    placing_block = "Plain Block"
+                case 4:
+                    placing_block = "Bifacial Mirror"
+                case 5:
+                    placing_block = "Laser Generator"
 
         # Changer de mode
         if button.id == 2:

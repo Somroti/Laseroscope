@@ -20,8 +20,8 @@
             "trigger_id": 2
         },
         {
-            "x": 125,
-            "y": 350,
+            "x": 275,
+            "y": 200,
             "angle": 35,
             "type": "LaserGenerator",
             "color": [
@@ -116,6 +116,45 @@
             "y": 614.5388076490439,
             "angle": 90,
             "type": "BifacialMirror"
+        },
+        {
+            "x": 613.1666666666666,
+            "y": 860.4166666666666,
+            "angle": 0,
+            "type": "LaserGenerator",
+            "color": [
+                255,
+                255,
+                255,
+                255
+            ],
+            "trigger_id": 0
+        },
+        {
+            "x": 279.83333333333337,
+            "y": 437.5,
+            "angle": 315,
+            "type": "LaserGenerator",
+            "color": [
+                0,
+                0,
+                0,
+                255
+            ],
+            "trigger_id": 0
+        },
+        {
+            "x": 248.58333333333326,
+            "y": 395.83333333333337,
+            "angle": 315,
+            "type": "LaserGenerator",
+            "color": [
+                0,
+                255,
+                0,
+                255
+            ],
+            "trigger_id": 0
         }
     ],
     "background_color": [
