@@ -61,7 +61,7 @@ class Level:
 
         print(f"Level saved to {self.path}!")
 
-    def create(self, name: str, background_color: tuple) -> None:
+    def create(self, name: str, background_color: tuple[int, int, int]) -> None:
         """ Créer un niveau dans le chemin """
         self.name = name
         self.background_color = background_color

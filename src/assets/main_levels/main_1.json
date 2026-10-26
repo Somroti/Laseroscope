@@ -110,6 +110,12 @@
             "y": 837.5,
             "angle": 0,
             "type": "PlainBlock"
+        },
+        {
+            "x": 1269.1237345331833,
+            "y": 614.5388076490439,
+            "angle": 90,
+            "type": "BifacialMirror"
         }
     ],
     "background_color": [

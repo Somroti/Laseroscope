@@ -51,6 +51,7 @@ button_list = [
     # Boutons pour créer des objets
     ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
     ToggleButton((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
+    ToggleButton((440, 900), "assets/textures/bifacial_mirror_item.png", (140, 140), id=4),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
@@ -235,12 +236,14 @@ while running:
 
     # ------- Placement des blocs dans l'éditeur -----
 
-    if left_pressed and mode == 2 and placing_block == "Mirror":
-        block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
-        left_pressed = False
-        did_object_moved = True
-    elif left_pressed and mode == 2 and placing_block == "Plain Block":
-        block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
+    if left_pressed and mode == 2:
+        match placing_block:
+            case "Mirror":
+                block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
+            case "Plain Block":
+                block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
+            case "Bifacial Mirror":
+                block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
         left_pressed = False
         did_object_moved = True
 
@@ -253,6 +256,9 @@ while running:
         elif button.id == 3:
             if button.was_clicked:
                 placing_block = "Plain Block"
+        elif button.id == 4:
+            if button.was_clicked:
+                placing_block = "Bifacial Mirror"
 
         # Changer de mode
         if button.id == 2:
