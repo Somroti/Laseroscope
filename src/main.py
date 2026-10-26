@@ -36,6 +36,7 @@ button_list = [
     ToggleButton((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
     ToggleButton((440, 900), "assets/textures/bifacial_mirror_item.png", (140, 140), id=4),
     ToggleButton((600, 900), "assets/textures/laser_generator_item.png", (140, 140), id=5),
+    ToggleButton((760, 900), "assets/textures/mirror_cube_item.png", (140, 140), id=6),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
@@ -232,6 +233,8 @@ while running:
                 lg_color = pygame.colordict.THECOLORS[input("Color?: ")]
                 t_id = int(input("Trigger ID?: "))
                 block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
+            case "Mirror Cube":
+                block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
         left_pressed = False
         did_object_moved = True
 
@@ -248,6 +251,8 @@ while running:
                     placing_block = "Bifacial Mirror"
                 case 5:
                     placing_block = "Laser Generator"
+                case 6:
+                    placing_block = "Mirror Cube"
 
         # Changer de mode
         if button.id == 2:
