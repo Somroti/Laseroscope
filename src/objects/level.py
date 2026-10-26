@@ -37,6 +37,9 @@ class Level:
                 case "MovingBlock":
                     new_block_list.append(MovingBlock((block["x"], block["y"]), block["coord2"],
                                                       block["angle"], block["trigger_id"]))
+                case "PlainBlock":
+                    new_block_list.append(PlainBlock((block["x"], block["y"]), block["angle"]))
+
         self.block_list = new_block_list[:]
 
         self.background_color = f["background_color"]
