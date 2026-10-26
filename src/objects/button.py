@@ -2,7 +2,8 @@
 from objects.block import Block
 
 class Button(Block):
-    """ Bouton """
+    """ N'importe quel élément d'interface utilisateur
+     Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
     def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
