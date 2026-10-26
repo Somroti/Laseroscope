@@ -11,12 +11,14 @@ class Level:
         self.background_color = (0, 0, 0)
 
     def load(self) -> None:
+        """ Charger un niveau à partir de son chemin """
         print("Level loading...")
         with open(self.path, "r") as w:
             f = json.load(w)
         self.name = f["name"]
         block_list = f["block_list"]
 
+        # Charger les blocs un par un
         new_block_list = []
         for block in block_list:
             match block["type"]:
@@ -47,6 +49,7 @@ class Level:
         print(f"Level loaded from {self.path}!")
 
     def save(self) -> None:
+        """ Sauvegarder le niveau en JSON dans le chemin """
         new_block_list = []
         for block in self.block_list:
             new_block_list.append(block.to_dict())
@@ -59,5 +62,6 @@ class Level:
         print(f"Level saved to {self.path}!")
 
     def create(self, name: str, background_color: tuple) -> None:
+        """ Créer un niveau dans le chemin """
         self.name = name
         self.background_color = background_color
