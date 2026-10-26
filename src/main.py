@@ -46,10 +46,6 @@ current_level.load()
 #     ]
 block_list = current_level.block_list
 button_list = [
-    Button((0,0), "assets/textures/image.png", (20, 20)),
-    ToggleButton((1000,0), "assets/textures/image.png", (20, 20)),
-    TextEntryButton((0,1000), "assets/textures/image.png", (20, 20)),
-
     # Fond d'éditeur : n'a pas de comportement
     Button((810, 900), "assets/textures/editor_background.png", (1620, 220)),
     # Boutons pour créer des objets
