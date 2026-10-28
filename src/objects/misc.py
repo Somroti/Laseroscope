@@ -25,7 +25,7 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
     except ZeroDivisionError:
         return [-1, -1, -1]  # return false
 
-class Color():
+class Color:
     """ Couleur prédéfinie """
     BLACK = (0,0,0)
     WHITE = (255,255,255)
@@ -37,6 +37,8 @@ class Color():
     YELLOW = (255,255,0)
     CYAN = (0,255,255)
     MAGENTA = (255,0,255)
+
+    dict = pygame.colordict.THECOLORS
 
 class Screen:
     """ L'écran, tout simplement """

@@ -13,13 +13,6 @@ from objects.level import Level
 # Initialisation pygame
 pygame.init()
 
-# Initialisation Discord RPC
-if util.find_spec("pypresence", package=None) and False:
-    from objects.rich_presence import RPC
-    drpc = RPC()
-else:
-    drpc = None
-
 # Initialisation objets
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
@@ -59,6 +52,13 @@ clock = pygame.time.Clock()
 
 # Boucle principale
 running = True
+
+# Initialisation Discord RPC
+if util.find_spec("pypresence", package=None):
+    from objects.rich_presence import RPC
+    drpc = RPC()
+else:
+    drpc = None
 
 # ---------- Boucle principale ----------
 while running:
@@ -171,8 +171,7 @@ while running:
     if control_selected_block is not None:
         overlay = Overlay((control_selected_block.x, control_selected_block.y),
                           control_selected_block.angle,
-                          (control_selected_block.a, control_selected_block.b)
-                          )
+                          (control_selected_block.a, control_selected_block.b))
     else:
         overlay = Overlay((0,0), 0, (1,1))
 
@@ -230,7 +229,7 @@ while running:
             case "Bifacial Mirror":
                 block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
             case "Laser Generator":
-                lg_color = pygame.colordict.THECOLORS[input("Color?: ")]
+                lg_color = Color.dict[input("Color?: ")]
                 t_id = int(input("Trigger ID?: "))
                 block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
             case "Mirror Cube":
@@ -241,7 +240,7 @@ while running:
     # -------- Events Button --------
 
     for button in button_list:
-        if isinstance(button, ToggleButton):
+        if isinstance(button, ToggleButton) and mode == 2:
             match button.id:
                 case 1:
                     placing_block = "Mirror"
@@ -253,6 +252,7 @@ while running:
                     placing_block = "Laser Generator"
                 case 6:
                     placing_block = "Mirror Cube"
+            left_pressed = False
 
         # Changer de mode
         if button.id == 2:
