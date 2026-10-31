@@ -1,6 +1,7 @@
 """ Le laser, l'essence même du jeu """
-from math import sqrt, sin, asin, radians, degrees
+from math import sqrt, cos, sin, asin, radians, degrees
 from objects.block import Block
+from objects.block_types import *
 from objects.line import *
 from objects.misc import screen
 
@@ -15,7 +16,7 @@ class Laser(Line):
     - côté source ignoré
     - milieu actuel (None: air)
     """
-    def __init__(self, coord: tuple[float,float], angle: float, color: dict, source: Side, actual_medium: str | None = None) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float, color: dict, source: Side, intensity: float, actual_medium: str | None = None) -> None:
         self.angle = angle % 360
 
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
@@ -29,6 +30,9 @@ class Laser(Line):
         self.color = color
         self.rgb = color["rgb"]
         self.wavelength = color["wavelength"]
+
+        # Intensité lumineuse en W/m²
+        self.intensity = intensity
 
         # Medium
         self.actual_medium = actual_medium
@@ -94,18 +98,50 @@ class Laser(Line):
                 # Et (side.angle + 90) - (self.angle + 180) + side.angle + 90
                 # =  2 * side.angle - self.angle
                 angle = 2 * side.angle - self.angle
-                added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side))
 
-            if side.refractive:
-                if self.actual_medium is None:
-                    i1 = side.angle + 90 - (self.angle + 180)
-                    n2 = block.get_refraction_index(self.wavelength)
+                # Miroir: réflexion TOTALE
+                if not isinstance(block, OpticalMedium):
+                    intensity = self.intensity
+                else:
+                    # Soit Ii et Ir les intensités lumineuses des rayons incident et réfléchit respectivement,
+                    # r le coefficient de réflexion en amplitude, n1 et n2 les indices de réfraction des 2 milieux
+                    # et i1 et i2 les angles de réflexion et réfracion respectivement
+
+                    if self.actual_medium is None: # None = air
+                        n1 = 1 # Approximation de l'air
+                        n2 = block.get_refraction_index(self.wavelength)
+                    else:
+                        n1 = block.get_refraction_index(self.wavelength)
+                        n2 = 1 # Approximation de l'air
+
+                    i1 = abs(self.angle + 180 - (side.angle + 90))
+
                     #     n1 * sin(i1) = n2 * sin(i2)
                     # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
                     # <=> i2 = arcsin(n1 * sin(i1) / n2)
-                    i2 = degrees(asin(1 * sin(radians(i1)) / n2))
+                    i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
+
+                    # On a Ir = r² * Ii
+                    # Le laser a une polarisation S donc r = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
+
+                    r = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
+                    intensity = r**2 * self.intensity
+
+                if intensity >= 10000:
+                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity))
+
+            if side.refractive:
+                if self.angle + 180 - (side.angle + 90) > 0:
                     angle = side.angle - 90 + i2
-                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side))
+                else:
+                    angle = side.angle - 90 - i2
+
+                # Soit It l'intensité lumineuse du rayons réfracté
+                # On a It = Ii - Ir
+                intensity = self.intensity - intensity
+
+                if intensity >= 10000:
+                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity))
 
         return added_lasers
 

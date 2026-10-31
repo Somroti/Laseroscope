@@ -42,7 +42,7 @@ main_1.block_list = [
     Mirror((942.3333333333334, 722.9166666666666), 250),
     Mirror((1209.0, 681.25), 55),
     LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.BLUE, 0),
-    DiamondMedium((500,960),30,"assets/textures/image.png",(100,100))
+    DiamondMedium((500,960),30,"assets/textures/image.png",(1000,1000))
     ]
 block_list = main_1.block_list
 button_list = [
@@ -230,7 +230,8 @@ while running:
         for block in block_list:
             if isinstance(block, LaserGenerator):
                 if block.trigger_id in activated_trigger_list:
-                    laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc))
+                    # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
+                    laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc, 20000))
 
         waiting_lasers = []
         for laser in laser_list:
@@ -291,7 +292,7 @@ while running:
 
     # Lasers et blocs
     for block in block_list:
-            block.draw()
+        block.draw()
     for laser in laser_list:
         laser.draw()
     

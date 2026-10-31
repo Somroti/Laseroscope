@@ -14,6 +14,7 @@ class OpticalMedium(Block):
     """ Milieu optique différent de l'air """
     def __init__(self, coord: tuple[float, float], angle: float, texture_path: str, size: tuple, cauchys_coefficients: tuple[float, float]) -> None:
         super().__init__(coord, angle, texture_path, size)
+
         # Coefficients A et B de la loi de Cauchy simplifiée
         self.cauchys_coefficients = cauchys_coefficients
 
