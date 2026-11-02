@@ -25,11 +25,11 @@ button_list = [
     # Fond d'éditeur : n'a pas de comportement
     Button((810, 900), "assets/textures/editor_background.png", (1620, 220)),
     # Boutons pour créer des objets
-    ToggleButton((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
-    ToggleButton((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
-    ToggleButton((440, 900), "assets/textures/bifacial_mirror_item.png", (140, 140), id=4),
-    ToggleButton((600, 900), "assets/textures/laser_generator_item.png", (140, 140), id=5),
-    ToggleButton((760, 900), "assets/textures/mirror_cube_item.png", (140, 140), id=6),
+    Button((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
+    Button((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
+    Button((440, 900), "assets/textures/bifacial_mirror_item.png", (140, 140), id=4),
+    Button((600, 900), "assets/textures/laser_generator_item.png", (140, 140), id=5),
+    Button((760, 900), "assets/textures/mirror_cube_item.png", (140, 140), id=6),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
@@ -240,40 +240,43 @@ while running:
     # -------- Events Button --------
 
     for button in button_list:
-        if isinstance(button, ToggleButton) and mode == 2:
-            match button.id:
-                case 1:
-                    placing_block = "Mirror"
-                case 3:
-                    placing_block = "Plain Block"
-                case 4:
-                    placing_block = "Bifacial Mirror"
-                case 5:
-                    placing_block = "Laser Generator"
-                case 6:
-                    placing_block = "Mirror Cube"
-            left_pressed = False
-
-        # Changer de mode
-        if button.id == 2:
+        if button.value:
             if button.value:
-                mode += 1
-                if mode == 3:
-                    mode = 0
-                if mode != 0:
-                    control_selected_block = None
-                elif mode != 2:
-                    placing_block = None
-                left_pressed = False
-
-                # Changer la texture
-                match mode:
-                    case 0:
-                        button.set_image("assets/textures/control_mode.png")
+                match button.id:
+                    # Placement de blocs
                     case 1:
-                        button.set_image("assets/textures/drag_mode.png")
+                        placing_block = "Mirror"
+                    case 3:
+                        placing_block = "Plain Block"
+                    case 4:
+                        placing_block = "Bifacial Mirror"
+                    case 5:
+                        placing_block = "Laser Generator"
+                    case 6:
+                        placing_block = "Mirror Cube"
+
+                    # Changer de mode
                     case 2:
-                        button.set_image("assets/textures/build_mode.png")
+                        mode += 1
+                        if mode == 3:
+                            mode = 0
+                        if mode != 0:
+                            control_selected_block = None
+                        elif mode != 2:
+                            placing_block = None
+
+                        # Changer la texture
+                        match mode:
+                            case 0:
+                                button.set_image("assets/textures/control_mode.png")
+                            case 1:
+                                button.set_image("assets/textures/drag_mode.png")
+                            case 2:
+                                button.set_image("assets/textures/build_mode.png")
+
+            left_pressed = False
+            print("Button Clicked")
+
 
     # ********** MISES À JOUR **********
     if did_object_moved:
@@ -351,7 +354,8 @@ while running:
 
     # Boutons puis fond
     for button in button_list:
-        button.draw()
+        if not button.hidden:
+            button.draw()
     screen.draw_borders()
 
     # Fenêtre actualisée

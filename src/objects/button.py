@@ -13,6 +13,7 @@ class Button(Block):
         self.id = id
 
         self.value = False
+        self.hidden = False
 
     def click_changed(self, left_pressed: bool | None) -> None:
         """ Clic changé """

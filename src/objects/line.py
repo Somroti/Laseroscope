@@ -2,8 +2,8 @@
 from math import tan, atan, radians, degrees
 
 class Point:
-    """ Point: 
-    - coordonnées x et y
+    """ Point :
+    — coordonnées x et y
     """
     def __init__(self, x: float, y: float) -> None:
         self.x = x
@@ -20,12 +20,12 @@ class Point:
         return Point(self.x, self.y)
 
 class Line:
-    """ Droite, demi-droite ou segment:
-    - coefficient directeur de la droite (m de y = mx+p). Si None, droite verticale
-    - ordonnée à l'origine (p de y = mx+p).  Si droite verticale, valeur de x (equation de droite: x = p)
-    - si la ligne va vers la droite ou non (en bas -> à droite et en haut -> pas à droite)
-    - le point de départ, si demi-droite ou segment (x,y)
-    - le point d'arrivée, si segment (x,y)
+    """ Droite, demi-droite ou segment :
+    — coefficient directeur de la droite (m de y = mx+p). Si None, droite verticale
+    — ordonnée à l'origine (p de y = mx+p). Si droite verticale, valeur de x (equation de droite: x = p)
+    — si la ligne va vers la droite ou non (en bas → à droite et en haut → pas à droite)
+    — le point de départ, si demi-droite ou segment (x, y)
+    — le point d'arrivée, si segment (x, y)
     """
 
     def __init__(self, slope, y_intercept, go_right: bool, start = None, end = None) -> None:
@@ -126,9 +126,9 @@ class Line:
             y = self.slope * x + self.y_intercept
         else:
             #     m1x + p1 = m2x + p2
-            # <=> p1 - p2 = m2*x - m1*x
-            # <=> p1 - p2 = (m2 - m1) * x
-            # <=> (p1 - p2) / (m2 - m1) = x      (m2-m1 différent de zéro grâce à la condition car m2 différent de m1)
+            # ↔ p1 — p2 = m2*x — m1*x
+            # ↔ p1 — p2 = (m2 — m1) * x
+            # ↔ (p1 — p2) / (m2 — m1) = x      (m2-m1 différent de zéro grâce à la condition car m2 différent de m1)
             x = (self.y_intercept - line.y_intercept) / (line.slope - self.slope)
             y = self.slope * x + self.y_intercept
 
