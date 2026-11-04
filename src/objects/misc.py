@@ -26,7 +26,7 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
         return [-1, -1, -1]  # return false
 
 class Color():
-    """ Couleur prédéfinie """
+    """ Couleurs prédéfinies """
 
     RED = {"rgb": (255,0,0),
            "wavelength": 6.4e-7}
@@ -66,16 +66,19 @@ class Screen:
             (coord[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              coord[1] / 1000 * self.height))
 
-    def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float], end_pos: tuple[float,float], width = 2):
+    def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float], end_pos: tuple[float,float], opacity: int = 255, width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
+        clear_surface = pygame.Surface((1618,1000), pygame.SRCALPHA)
         pygame.draw.line(
-            self.window,
+            clear_surface,
             color,
             (start_pos[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              start_pos[1] / 1000 * self.height),
             (end_pos[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              end_pos[1] / 1000 * self.height),
             int(width))
+        clear_surface.set_alpha(opacity)
+        self.window.blit(clear_surface, (0, 0))
 
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """

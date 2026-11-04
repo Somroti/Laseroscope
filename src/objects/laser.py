@@ -104,7 +104,7 @@ class Laser(Line):
                     intensity = self.intensity
                 else:
                     # Soit Ii et Ir les intensités lumineuses des rayons incident et réfléchit respectivement,
-                    # r le coefficient de réflexion en amplitude, n1 et n2 les indices de réfraction des 2 milieux
+                    # R le coefficient de réflexion en intensité, n1 et n2 les indices de réfraction des 2 milieux
                     # et i1 et i2 les angles de réflexion et réfracion respectivement
 
                     if self.actual_medium is None: # None = air
@@ -122,12 +122,17 @@ class Laser(Line):
                     i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
 
                     # On a Ir = r² * Ii
-                    # Le laser a une polarisation S donc r = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
+                    # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
+                    # rp = (n2 * cos(i1) - n1 * cos(i2)) / (n2 * cos(i1) + n1 * cos(i2))
+                    # R = (rs² + rp²) / 2
 
-                    r = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
-                    intensity = r**2 * self.intensity
+                    rs = (n1 * cos(radians(i1)) - n2 * cos(radians(i2))) / (n1 * cos(radians(i1)) + n2 * cos(radians(i2)))
+                    rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
+                    R = (rs ** 2 + rp ** 2) / 2
+                    intensity = R * self.intensity
 
-                if intensity >= 10000:
+                print(f"Réflexion {intensity}")
+                if intensity >= 1000: # Intensité < 10000: laser n'apparait pas (trop faible)
                     added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity))
 
             if side.refractive:
@@ -140,13 +145,22 @@ class Laser(Line):
                 # On a It = Ii - Ir
                 intensity = self.intensity - intensity
 
-                if intensity >= 10000:
+                print(f"Réfraction {intensity}")
+                if intensity >= 1000: # Intensité < 10000: laser n'apparait pas (trop faible)
                     added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity))
 
         return added_lasers
 
     def draw(self) -> None:
         """ Se dessine """
+        match self.intensity:
+            case self.intensity if self.intensity < 1000:
+                opacity = 0
+            case self.intensity if 1000 <= self.intensity <= 20000:
+                opacity = (self.intensity - 1000) * 255 // 19000
+            case self.intensity if 20000 < self.intensity:
+                opacity = 255
+
         # "Demi droite" = segment giga long (sinon impossible à dessiner)
         if self.end is None:
             # Valeur très grande
@@ -157,10 +171,10 @@ class Laser(Line):
 
             # Dessin différent si droite verticale (pas de mx + p)
             if self.slope is not None:
-                screen.draw_line(self.rgb, (self.start.x, self.start.y), (infinite_value, self.slope * infinite_value + self.y_intercept))
+                screen.draw_line(self.rgb, (self.start.x, self.start.y), (infinite_value, self.slope * infinite_value + self.y_intercept), opacity)
             else:
-                screen.draw_line(self.rgb, (self.start.x, self.start.y), (self.start.x, infinite_value))
+                screen.draw_line(self.rgb, (self.start.x, self.start.y), (self.start.x, infinite_value), opacity)
 
         # Segment
         else:
-            screen.draw_line(self.rgb, (self.start.x, self.start.y), (self.end.x, self.end.y))
+            screen.draw_line(self.rgb, (self.start.x, self.start.y), (self.end.x, self.end.y), opacity)
