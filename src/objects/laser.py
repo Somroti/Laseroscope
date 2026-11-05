@@ -86,9 +86,9 @@ class Laser(Line):
         if self.end is None:
             # Valeur très grande
             if self.go_right:
-                infinite_value = 1000000
+                infinite_value = 10000
             else:
-                infinite_value = -1000000
+                infinite_value = -10000
 
             # Dessin différent si droite verticale (pas de mx + p)
             if self.slope is not None:
