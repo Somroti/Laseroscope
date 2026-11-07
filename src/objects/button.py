@@ -34,7 +34,7 @@ class ToggleButton(Button):
         self.was_clicked = left_pressed
 
 class TextEntryButton(Button):
-    """ Entrée texte """
+    """ Entrée de texte """
     def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
         super().__init__(coord, texture_path, size, id)
 

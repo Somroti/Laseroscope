@@ -46,7 +46,8 @@ class Screen:
         self.width = width
         self.height = height
         self.background_path = background_path
-        self.window = pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE)
+        self.window = pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE | pygame.DOUBLEBUF)
+        self.window.set_alpha(None)
         self.image = pygame.image.load(to_absolute_path(self.background_path)).convert_alpha()
         pygame.display.set_caption("Laseroscope")
 
@@ -102,5 +103,5 @@ class Screen:
                                                             0.002 * self.height, self.height)))
 
 # Fenêtre
-# La fenetre commence petite pour pas prendre tout l'ecran
+# La fenêtre commence petite pour ne pas prendre tout l'écran
 screen = Screen(854, 480, "assets/textures/fond.png")
