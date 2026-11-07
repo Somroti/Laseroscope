@@ -42,7 +42,7 @@ main_1.block_list = [
     # Mirror((942.3333333333334, 722.9166666666666), 250),
     # Mirror((1209.0, 681.25), 55),
     LaserGenerator((500, 400), 45, Color.BLUE, 0),
-    DiamondMedium((1600,900),0,"assets/textures/image.png",(1000,1000))
+    DiamondMedium((1600,900),0,"assets/textures/image.png",(500,500))
     ]
 block_list = main_1.block_list
 button_list = [
@@ -262,7 +262,7 @@ while running:
                         redo = True
                         previous_laser = waiting_lasers.pop(0)
 
-                    input("Pass")
+                    # input("Pass") # Stopper pour les tests
 
 
         # ---------- Mise à jour des capteurs et blocs activables ----------

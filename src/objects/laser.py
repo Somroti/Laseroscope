@@ -16,7 +16,7 @@ class Laser(Line):
     - côté source ignoré
     - milieu actuel (None: air)
     """
-    def __init__(self, coord: tuple[float,float], angle: float, color: dict = Color.RED, source: Side = None, intensity: float = 20000, actual_medium: str | None = None) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float, color: dict = Color.RED, source: Side = None, intensity: float = 20000, actual_medium: Block | None = None) -> None:
         self.angle = angle % 360
 
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
@@ -89,22 +89,29 @@ class Laser(Line):
         end, side, block = self.get_closest_point(collision_point_list, collision_side_list, collision_block_list)
         
         added_lasers = []
-        if end is not None:
+        if end is not None and side is not None:
             self.end = end
 
+            do_refraction = False
+            # RÉFLEXION (si présente)
             if side.reflective:
                 #    (side.angle + 180) - (self.angle + 180) + side.angle
                 # =  2 * side.angle - self.angle
                 # Et (side.angle + 90) - (self.angle + 180) + side.angle + 90
                 # =  2 * side.angle - self.angle
+
+                # angle -> angle "ABSOLU" du laser (interprété par le programme pour l'affichage: direction)
+                # != i1 ou i2 etc -> angles "RELATIFS" (pour les maths: écartement)
                 angle = 2 * side.angle - self.angle
 
                 # Miroir: réflexion TOTALE
                 if not isinstance(block, OpticalMedium):
-                    intensity = self.intensity
+                    reflection_intensity = self.intensity
+
                 else:
+                    do_refraction = True
                     # Soit Ii et Ir les intensités lumineuses des rayons incident et réfléchit respectivement,
-                    # R le coefficient de réflexion en intensité, n1 et n2 les indices de réfraction des 2 milieux
+                    # R le coefficient de réflexion en intensité, n1 et n2 les indices de réfraction des 2 milieux,
                     # et i1 et i2 les angles de réflexion et réfracion respectivement
 
                     if self.actual_medium is None: # None = air
@@ -114,42 +121,79 @@ class Laser(Line):
                         n1 = block.get_refraction_index(self.wavelength)
                         n2 = 1 # Approximation de l'air
 
-                    i1 = abs(self.angle + 180 - (side.angle + 90))
+                    print(side.angle, self.angle + 180, side.angle + 180)
+                    if side.angle < self.angle + 180 < side.angle + 180:
+                        i1 = abs(((side.angle + 90) % 360 - (self.angle + 180) % 360) % 360)
+                    else:
+                        i1 = abs(((side.angle - 90) % 360 - (self.angle + 180) % 360) % 360)
 
-                    #     n1 * sin(i1) = n2 * sin(i2)
-                    # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
-                    # <=> i2 = arcsin(n1 * sin(i1) / n2)
-                    i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
+                    # Angle limite, par défaut inexistant
+                    ilim = 1000 # Valeur abusée (pas de ilim)
+                    if n2/n1 < 1: # Condition d'existence
+                        #     sin(ilim) = n2 / n1
+                        # <=> ilim = arcsin(n2/n1)
+                        ilim = degrees(asin(n2/n1))
 
-                    # On a Ir = R * Ii
-                    # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
-                    # rp = (n2 * cos(i1) - n1 * cos(i2)) / (n2 * cos(i1) + n1 * cos(i2))
-                    # R = (rs² + rp²) / 2
+                    if i1 > ilim:
+                        # Réflexion totale:
+                        reflection_intensity = self.intensity
 
-                    rs = (n1 * cos(radians(i1)) - n2 * cos(radians(i2))) / (n1 * cos(radians(i1)) + n2 * cos(radians(i2)))
-                    rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
-                    R = (rs ** 2 + rp ** 2) / 2
-                    print(n1, n2, cos(radians(i1)), cos(radians(i2)))
-                    intensity = R * self.intensity
+                        # Pas de réfraction
+                        do_refraction = False
 
-                print(f"Réflexion {intensity}")
-                if 1000 <= intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort))
-                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity))
+                    else:
+                        #     n1 * sin(i1) = n2 * sin(i2)
+                        # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
+                        # <=> i2 = arcsin(n1 * sin(i1) / n2)
+                        i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
 
-            if side.refractive:
-                if self.angle + 180 - (side.angle + 90) > 0:
-                    angle = side.angle - 90 + i2
+                        # On a Ir = R * Ii
+                        # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
+                        # rp = (n2 * cos(i1) - n1 * cos(i2)) / (n2 * cos(i1) + n1 * cos(i2))
+                        # R = (rs² + rp²) / 2
+
+                        rs = (n1 * cos(radians(i1)) - n2 * cos(radians(i2))) / (n1 * cos(radians(i1)) + n2 * cos(radians(i2)))
+                        rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
+                        R = (rs ** 2 + rp ** 2) / 2
+                        reflection_intensity = R * self.intensity
+
+                if self.actual_medium is None:
+                    medium = None
                 else:
-                    angle = side.angle - 90 - i2
+                    medium = block
 
-                # Soit It l'intensité lumineuse du rayons réfracté
-                # On a It = Ii - Ir
-                intensity = self.intensity - intensity
+                print(f"Réflexion {reflection_intensity}")
+                if 1000 <= reflection_intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort))
+                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, reflection_intensity, medium))
 
-                print(f"Réfraction {intensity}")
-                if 1000 <= intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort)
-                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity, block))
+                if side.refractive and do_refraction:
+                    # RÉFRACTION (si présente)
 
+                    if side.angle < self.angle + 180 < side.angle + 180:
+                        if self.angle + 180 - (side.angle - 90) > 0:
+                            angle = side.angle - 90 - i2
+                        else:
+                            angle = side.angle - 90 + i2
+                    else:
+                        if self.angle + 180 - (side.angle + 90) > 0:
+                            angle = side.angle + 90 - i2
+                        else:
+                            angle = side.angle + 90 - i2
+
+                    # Soit It l'intensité lumineuse du rayons réfracté
+                    # On a It = Ii - Ir
+                    refraction_intensity = self.intensity - reflection_intensity
+
+                    if self.actual_medium is None:
+                        medium = block
+                    else:
+                        medium = None
+
+                    print(f"Réfraction {refraction_intensity}")
+                    if 1000 <= refraction_intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort)
+                        added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, refraction_intensity, medium))
+
+                print(n1, n2, i1, ilim)
         return added_lasers
 
     def draw(self) -> None:
