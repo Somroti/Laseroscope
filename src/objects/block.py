@@ -1,7 +1,8 @@
 """ Bloc de base """
 from math import sqrt, sin, cos, atan, radians
 from objects.line import Point, Side
-from objects.misc import screen, barycentric_formula
+from objects.misc import screen, barycentric_formula, to_absolute_path
+from pygame.image import load
 
 # Bloc
 class Block:
@@ -26,6 +27,7 @@ class Block:
         self.set_corners()
         self.set_drawing_point()
         self.set_sides()
+        self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
 
     def to_dict(self):
         dict_res = {"x": self.x, "y": self.y, "angle": self.angle, "type": self.type}
@@ -149,4 +151,4 @@ class Block:
     def draw(self) -> None:
         """ Se dessine """
         screen.universal_drawing((self.drawing_point.x, self.drawing_point.y),
-                                 (self.a, self.b), self.texture_path, self.angle)
+                                 (self.a, self.b), self.image, self.angle)

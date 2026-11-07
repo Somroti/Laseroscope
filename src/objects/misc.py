@@ -47,6 +47,7 @@ class Screen:
         self.height = height
         self.background_path = background_path
         self.window = pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE)
+        self.image = pygame.image.load(to_absolute_path(self.background_path)).convert_alpha()
         pygame.display.set_caption("Laseroscope")
 
     def update_size(self):
@@ -64,7 +65,7 @@ class Screen:
         self.window.blit(
             pygame.transform.rotate(
                 pygame.transform.scale(
-                    pygame.image.load(to_absolute_path(path)).convert_alpha(),
+                    path,
                     (size[0] / 1618 * (self.height * 1.618),
                     size[1] / 1000 * self.height)),
                 angle),
@@ -90,7 +91,7 @@ class Screen:
 
     def draw(self):
         """ Se dessine (le fond) """
-        self.universal_drawing((0, 0), (1618, 1000), self.background_path)
+        self.universal_drawing((0, 0), (1618, 1000), self.image)
 
     def draw_borders(self):
         """ Colore les bordures en noir pour forcer le format "rectangle d'or" """
