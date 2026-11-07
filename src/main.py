@@ -9,6 +9,7 @@ from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import Color, screen
 from objects.level import Level
+from objects.text import Text
 
 # Initialisation pygame
 pygame.init()
@@ -33,6 +34,11 @@ button_list = [
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
+# Textes constants
+fps_text = Text((10, 10), "FPS : 0", 24, Color.BLACK)
+text_list = [
+    fps_text
+]
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
 
@@ -348,6 +354,8 @@ while running:
         laser.draw()
     for block in block_list:
         block.draw()
+    for text in text_list:
+        text.draw()
 
     # Overlay par-dessus
     overlay.draw()
@@ -360,7 +368,7 @@ while running:
 
     # Fenêtre actualisée
     pygame.display.flip()
-    # print(1 / dt, "FPS")
+    fps_text.update_text(new_text=f"FPS : {int(1 / dt)}")
 
 # Nettoyage
 main_1.save()
