@@ -3,7 +3,7 @@ from math import sqrt, cos, sin, asin, radians, degrees
 from objects.block import Block
 from objects.block_types import *
 from objects.line import *
-from objects.misc import screen
+from objects.misc import screen, Color
 
 
 # Laser
@@ -16,7 +16,7 @@ class Laser(Line):
     - côté source ignoré
     - milieu actuel (None: air)
     """
-    def __init__(self, coord: tuple[float,float], angle: float, color: dict, source: Side, intensity: float, actual_medium: str | None = None) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float, color: dict = Color.RED, source: Side = None, intensity: float = 20000, actual_medium: str | None = None) -> None:
         self.angle = angle % 360
 
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
@@ -121,7 +121,7 @@ class Laser(Line):
                     # <=> i2 = arcsin(n1 * sin(i1) / n2)
                     i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
 
-                    # On a Ir = r² * Ii
+                    # On a Ir = R * Ii
                     # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
                     # rp = (n2 * cos(i1) - n1 * cos(i2)) / (n2 * cos(i1) + n1 * cos(i2))
                     # R = (rs² + rp²) / 2
@@ -129,10 +129,11 @@ class Laser(Line):
                     rs = (n1 * cos(radians(i1)) - n2 * cos(radians(i2))) / (n1 * cos(radians(i1)) + n2 * cos(radians(i2)))
                     rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
                     R = (rs ** 2 + rp ** 2) / 2
+                    print(n1, n2, cos(radians(i1)), cos(radians(i2)))
                     intensity = R * self.intensity
 
                 print(f"Réflexion {intensity}")
-                if intensity >= 1000: # Intensité < 10000: laser n'apparait pas (trop faible)
+                if 1000 <= intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort))
                     added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity))
 
             if side.refractive:
@@ -146,8 +147,8 @@ class Laser(Line):
                 intensity = self.intensity - intensity
 
                 print(f"Réfraction {intensity}")
-                if intensity >= 1000: # Intensité < 10000: laser n'apparait pas (trop faible)
-                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity))
+                if 1000 <= intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort)
+                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, intensity, block))
 
         return added_lasers
 

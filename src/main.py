@@ -41,7 +41,7 @@ main_1.block_list = [
     # MovingBlock((630,984),(845,320),0,2),
     # Mirror((942.3333333333334, 722.9166666666666), 250),
     # Mirror((1209.0, 681.25), 55),
-    LaserGenerator((0, 495.8333333333333), 45, Color.BLUE, 0),
+    LaserGenerator((500, 400), 45, Color.BLUE, 0),
     DiamondMedium((1600,900),0,"assets/textures/image.png",(1000,1000))
     ]
 block_list = main_1.block_list
@@ -244,6 +244,7 @@ while running:
                 added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
                 for added_laser in added_lasers:
                     waiting_lasers.append(added_laser)
+                    print(added_laser.angle)
                 print(added_lasers)
 
                 if len(waiting_lasers) != 0:
@@ -261,7 +262,7 @@ while running:
                         redo = True
                         previous_laser = waiting_lasers.pop(0)
 
-                    a = input("Pass")
+                    input("Pass")
 
 
         # ---------- Mise à jour des capteurs et blocs activables ----------
