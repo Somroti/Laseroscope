@@ -148,6 +148,10 @@ class Block:
         self.set_drawing_point()
         self.set_sides()
 
+    def set_image(self, new_image: str) -> None:
+        self.texture_path = new_image
+        self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
+
     def draw(self) -> None:
         """ Se dessine """
         screen.universal_drawing((self.drawing_point.x, self.drawing_point.y),

@@ -56,16 +56,15 @@ class Screen:
         self.height = pygame.Surface.get_size(self.window)[1]
 
     def universal_drawing(self, coord: tuple[float,float], size: tuple,
-                          path, angle: float = 0):
+                          image, angle: float = 0):
         """ Dessin en fonction de la hauteur de l'écran:
         - pygame.transform.rotate(image, dir: int ou float) -> image        Tourne
         - pygame.transform.scale(image, size: tuple) -> image               Redimensionne
-        - pygame.image.load(path).convert_alpha() -> image                  Charge l'image
         """
         self.window.blit(
             pygame.transform.rotate(
                 pygame.transform.scale(
-                    path,
+                    image,
                     (size[0] / 1618 * (self.height * 1.618),
                     size[1] / 1000 * self.height)),
                 angle),

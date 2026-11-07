@@ -360,7 +360,7 @@ while running:
 
     # Fenêtre actualisée
     pygame.display.flip()
-    print(1 / dt, "FPS")
+    # print(1 / dt, "FPS")
 
 # Nettoyage
 main_1.save()

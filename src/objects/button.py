@@ -1,7 +1,5 @@
 """ Types de boutons """
 from objects.block import Block
-from objects.misc import to_absolute_path
-from pygame.image import load
 
 class Button(Block):
     """ N'importe quel élément d'interface utilisateur
@@ -20,10 +18,6 @@ class Button(Block):
     def click_changed(self, left_pressed: bool | None) -> None:
         """ Clic changé """
         self.value = left_pressed
-
-    def set_image(self, new_image: str) -> None:
-        self.texture_path = new_image
-        self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
 
 class ToggleButton(Button):
     """ Bouton poussoir """
