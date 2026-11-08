@@ -41,7 +41,9 @@ class Line:
             if isinstance(other, Line):
                 return (self.slope == other.slope
                         and self.y_intercept == other.y_intercept
-                        and self.go_right == other.go_right)
+                        and self.go_right == other.go_right
+                        and self.start == other.start
+                        and self.end == other.end)
             return False
 
     def update_angle(self) -> None:

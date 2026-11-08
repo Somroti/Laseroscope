@@ -3,7 +3,7 @@ from math import sqrt, cos, sin, asin, radians, degrees
 from objects.block import Block
 from objects.block_types import *
 from objects.line import *
-from objects.misc import screen, Color
+from objects.misc import screen, Color, is_direction_superior
 
 
 # Laser
@@ -121,11 +121,20 @@ class Laser(Line):
                         n1 = block.get_refraction_index(self.wavelength)
                         n2 = 1 # Approximation de l'air
 
-                    print(side.angle, self.angle + 180, side.angle + 180)
-                    if side.angle < self.angle + 180 < side.angle + 180:
-                        i1 = abs(((side.angle + 90) % 360 - (self.angle + 180) % 360) % 360)
+                    print(self.angle, side.angle)
+                    if (self.angle + 180) % 360 == (side.angle + 90) % 360 or (self.angle + 180) % 360 == (side.angle - 90) % 360:
+                        i1 = 0
+                    elif is_direction_superior((self.angle + 180) % 360, side.angle):
+                        if is_direction_superior((self.angle + 180) % 360, (side.angle + 90) % 360):
+                            i1 = ((self.angle + 180) % 360 - (side.angle + 90) % 360) % 360
+                        else:
+                            i1 = ((side.angle + 90) % 360 - (self.angle + 180) % 360) % 360
                     else:
-                        i1 = abs(((side.angle - 90) % 360 - (self.angle + 180) % 360) % 360)
+                        if is_direction_superior((self.angle + 180) % 360, (side.angle - 90) % 360):
+                            i1 = ((self.angle + 180) % 360 - (side.angle - 90) % 360) % 360
+                        else:
+                            i1 = ((side.angle - 90) % 360 - (self.angle + 180) % 360) % 360
+                    print(i1)
 
                     # Angle limite, par défaut inexistant
                     ilim = 1000 # Valeur abusée (pas de ilim)
@@ -142,20 +151,24 @@ class Laser(Line):
                         do_refraction = False
 
                     else:
-                        #     n1 * sin(i1) = n2 * sin(i2)
-                        # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
-                        # <=> i2 = arcsin(n1 * sin(i1) / n2)
-                        i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
+                        if i1 != 0:
+                            #     n1 * sin(i1) = n2 * sin(i2)
+                            # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
+                            # <=> i2 = arcsin(n1 * sin(i1) / n2)
+                            i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
+                            print(i2)
 
-                        # On a Ir = R * Ii
-                        # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
-                        # rp = (n2 * cos(i1) - n1 * cos(i2)) / (n2 * cos(i1) + n1 * cos(i2))
-                        # R = (rs² + rp²) / 2
+                            # On a Ir = R * Ii
+                            # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
+                            # rp = (n2 * cos(i1) - n1 * cos(i2)) / (n2 * cos(i1) + n1 * cos(i2))
+                            # R = (rs² + rp²) / 2
 
-                        rs = (n1 * cos(radians(i1)) - n2 * cos(radians(i2))) / (n1 * cos(radians(i1)) + n2 * cos(radians(i2)))
-                        rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
-                        R = (rs ** 2 + rp ** 2) / 2
-                        reflection_intensity = R * self.intensity
+                            rs = (n1 * cos(radians(i1)) - n2 * cos(radians(i2))) / (n1 * cos(radians(i1)) + n2 * cos(radians(i2)))
+                            rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
+                            R = (rs ** 2 + rp ** 2) / 2
+                            reflection_intensity = R * self.intensity
+                        else:
+                            reflection_intensity = 0
 
                 if self.actual_medium is None:
                     medium = None
@@ -168,21 +181,24 @@ class Laser(Line):
 
                 if side.refractive and do_refraction:
                     # RÉFRACTION (si présente)
+                    
+                    # Soit It l'intensité lumineuse du rayons réfracté
+                    # On a It = Ii - Ir
+                    refraction_intensity = self.intensity - reflection_intensity
 
-                    if side.angle < self.angle + 180 < side.angle + 180:
-                        if self.angle + 180 - (side.angle - 90) > 0:
+                    if i1 == 0:
+                        angle = self.angle
+                        refraction_intensity = self.intensity
+                    elif is_direction_superior((self.angle + 180) % 360, side.angle):
+                        if is_direction_superior((self.angle + 180) % 360, (side.angle - 90) % 360):
                             angle = side.angle - 90 - i2
                         else:
                             angle = side.angle - 90 + i2
                     else:
-                        if self.angle + 180 - (side.angle + 90) > 0:
+                        if is_direction_superior((self.angle + 180) % 360, (side.angle + 90) % 360):
                             angle = side.angle + 90 - i2
                         else:
-                            angle = side.angle + 90 - i2
-
-                    # Soit It l'intensité lumineuse du rayons réfracté
-                    # On a It = Ii - Ir
-                    refraction_intensity = self.intensity - reflection_intensity
+                            angle = side.angle + 90 + i2
 
                     if self.actual_medium is None:
                         medium = block

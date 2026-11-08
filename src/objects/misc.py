@@ -25,6 +25,24 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
     except ZeroDivisionError:
         return [-1, -1, -1]  # return false
 
+def is_direction_superior(dir1: float, dir2: float) -> bool:
+    """ Compare les directions de base 360 
+    Précondition: dir1 et dir2 entre 0 et 360 (0 inclu) """
+    assert 0 <= dir1 < 360
+    assert 0 <= dir2 < 360
+
+    if (dir1 + 180) % 360 > dir1:
+        if dir1 < dir2 < (dir1 + 180) % 360:
+            return False
+        else:
+            return True
+    else:
+        if dir1 < dir2 <= 360 or 0 <= dir2 < (dir1 + 180) % 360:
+            return False
+        else:
+            return True
+
+
 class Color():
     """ Couleurs prédéfinies """
 
@@ -68,7 +86,7 @@ class Screen:
 
     def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float], end_pos: tuple[float,float], opacity: int = 255, width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
-        clear_surface = pygame.Surface((1618,1000), pygame.SRCALPHA)
+        clear_surface = pygame.Surface(((self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2), self.height), pygame.SRCALPHA)
         pygame.draw.line(
             clear_surface,
             color,

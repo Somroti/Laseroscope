@@ -12,7 +12,12 @@ from objects.block import Block
 from objects.laser import Laser
 from objects.line import Line
 from objects.block_types import *
-from objects.misc import Color
+from objects.misc import Color, is_direction_superior
+
+# Test fonction is_direction_superior
+assert not is_direction_superior(10, 60)
+assert is_direction_superior(10, 350)
+assert not is_direction_superior(350, 3)
 
 # Coins des blocs corrects
 block1 = Block((500,500), 0, None, (200,40))
@@ -167,5 +172,15 @@ assert laser_list[0].angle == 20
 assert laser_list[1].angle == 270
 assert laser_list[2].angle == 50
 
+# Test réfraction
+block_list = [LaserGenerator((500, 400), 45, Color.BLUE, 0),
+              DiamondMedium((1600,900),0,"assets/textures/image.png",(1000,1000))
+              ]
+laser_list = laser_collision(block_list)
+
+assert laser_list[0].angle == 45
+assert laser_list[1].angle == 315
+print(laser_list[2].angle)
+assert laser_list[2].angle == 73.13463347005134
 
 print("Test OK")

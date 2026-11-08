@@ -33,16 +33,16 @@ main_1.block_list = [
     # BifacialMirror((150, 100), 0),
     # MirrorCube((1500, 900), 60),
     # PlainBlock((800, 500), 0),
-    #LaserGenerator((500, 400), 0, Color.RED, 2),
-    #LaserGenerator((200, 500), 35, Color.GREEN, 1),
+    # LaserGenerator((500, 400), 0, Color.RED, 2),
+    # LaserGenerator((200, 500), 35, Color.GREEN, 1),
     # Sensor((900,200), 45, 1),
     # Sensor((900,800), 45, 2),
     # DisappearingBlock((200,900), 86, 1),
     # MovingBlock((630,984),(845,320),0,2),
     # Mirror((942.3333333333334, 722.9166666666666), 250),
     # Mirror((1209.0, 681.25), 55),
-    LaserGenerator((500, 400), 45, Color.BLUE, 0),
-    DiamondMedium((1600,900),0,"assets/textures/image.png",(500,500))
+    LaserGenerator((500, 400), 0, Color.BLUE, 0),
+    DiamondMedium((500, 900),0,"assets/textures/image.png",(500,500))
     ]
 block_list = main_1.block_list
 button_list = [
