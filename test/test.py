@@ -142,8 +142,8 @@ def laser_collision(block_list: list[Block]) -> list[Laser]:
             added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
             for added_laser in added_lasers:
                 waiting_lasers.append(added_laser)
-                print(added_laser.angle)
-            print(added_lasers)
+                # print(added_laser.angle)
+            # print(added_lasers)
 
             if len(waiting_lasers) != 0:
 
@@ -180,7 +180,7 @@ laser_list = laser_collision(block_list)
 
 assert laser_list[0].angle == 45
 assert laser_list[1].angle == 315
-print(laser_list[2].angle)
+# print(laser_list[2].angle)
 assert laser_list[2].angle == 73.13463347005134
 
 print("Test OK")

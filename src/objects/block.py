@@ -33,10 +33,13 @@ class Block:
         dict_res = {"x": self.x, "y": self.y, "angle": self.angle, "type": self.type}
         if self.type == "LaserGenerator":
             dict_res["color"] = self.color["name"]
-        if self.type == "Sensor" or self.type == "DisappearingBlock" or self.type == "LaserGenerator":
+        if (self.type == "Sensor" or self.type == "DisappearingBlock" or self.type == "LaserGenerator"
+                or self.type == "MovingBlock"):
             dict_res["trigger_id"] = self.trigger_id
         if self.type == "DiamondMedium":
             dict_res["size"] = self.size
+        if self.type == "MovingBlock":
+            dict_res["coord2"] = self.coord2
         return dict_res
 
     def set_corners(self) -> None:

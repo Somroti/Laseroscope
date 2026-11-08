@@ -35,7 +35,7 @@ button_list = [
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
 # Textes constants
-fps_text = Text((10, 10), "FPS : 0", 34, Color.BLACK)
+fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
 text_list = [
     fps_text
 ]
@@ -330,8 +330,8 @@ while running:
                 added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
                 for added_laser in added_lasers:
                     waiting_lasers.append(added_laser)
-                    print(added_laser.angle)
-                print(added_lasers)
+                    # print(added_laser.angle)
+                # print(added_lasers)
 
                 if len(waiting_lasers) != 0:
 
@@ -379,12 +379,13 @@ while running:
     screen.draw()
 
     # Lasers et blocs
-    for laser in laser_list:
-        laser.draw()
     for block in block_list:
         block.draw()
+    for laser in laser_list:
+        laser.draw()
     for text in text_list:
         text.draw()
+    print(len(laser_list))
 
     # Overlay par-dessus
     overlay.draw()

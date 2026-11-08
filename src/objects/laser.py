@@ -121,7 +121,7 @@ class Laser(Line):
                         n1 = block.get_refraction_index(self.wavelength)
                         n2 = 1 # Approximation de l'air
 
-                    print(self.angle, side.angle)
+                    # print(self.angle, side.angle)
                     if (self.angle + 180) % 360 == (side.angle + 90) % 360 or (self.angle + 180) % 360 == (side.angle - 90) % 360:
                         i1 = 0
                     elif is_direction_superior((self.angle + 180) % 360, side.angle):
@@ -134,7 +134,7 @@ class Laser(Line):
                             i1 = ((self.angle + 180) % 360 - (side.angle - 90) % 360) % 360
                         else:
                             i1 = ((side.angle - 90) % 360 - (self.angle + 180) % 360) % 360
-                    print(i1)
+                    # print(i1)
 
                     # Angle limite, par défaut inexistant
                     ilim = 1000 # Valeur abusée (pas de ilim)
@@ -156,7 +156,7 @@ class Laser(Line):
                             # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
                             # <=> i2 = arcsin(n1 * sin(i1) / n2)
                             i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
-                            print(i2)
+                            # print(i2)
 
                             # On a Ir = R * Ii
                             # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
@@ -175,7 +175,7 @@ class Laser(Line):
                 else:
                     medium = block
 
-                print(f"Réflexion {reflection_intensity}")
+                # print(f"Réflexion {reflection_intensity}")
                 if 1000 <= reflection_intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort))
                     added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, reflection_intensity, medium))
 
@@ -205,11 +205,11 @@ class Laser(Line):
                     else:
                         medium = None
 
-                    print(f"Réfraction {refraction_intensity}")
+                    # print(f"Réfraction {refraction_intensity}")
                     if 1000 <= refraction_intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort)
                         added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, refraction_intensity, medium))
 
-                print(n1, n2, i1, ilim)
+                # print(n1, n2, i1, ilim)
         return added_lasers
 
     def draw(self) -> None:
