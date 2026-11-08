@@ -315,31 +315,41 @@ while running:
         for block in block_list:
             if isinstance(block, LaserGenerator):
                 if block.trigger_id in activated_trigger_list:
+                    # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
                     laser_list.append(Laser((block.generator_point.x, block.generator_point.y),
-                                            block.angle, block.color, block.sidebc))
+                                            block.angle, block.color, block.sidebc, 20000))
 
+        waiting_lasers = []
         for laser in laser_list:
             previous_laser = laser
-            redo = True
 
+            redo = True
             while redo:
                 redo = False
 
-                added_laser = previous_laser.test_collision(block_list) # Renvoie None si pas de changement
-                if added_laser is not None:
+                added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
+                for added_laser in added_lasers:
+                    waiting_lasers.append(added_laser)
+                    print(added_laser.angle)
+                print(added_lasers)
+
+                if len(waiting_lasers) != 0:
 
                     # Si le nouveau laser est le doublon d'un existant,
                     # on l'oublie (pour éviter les crashs ^^)
                     do_same_laser_exist = False
                     for laser2 in laser_list:
-                        if laser2 == added_laser:
+                        if laser2 == waiting_lasers[0]:
                             do_same_laser_exist = True
 
                     # On change la liste ou pas
                     if not do_same_laser_exist:
-                        laser_list.append(added_laser) # La liste change
+                        laser_list.append(waiting_lasers[0]) # La liste change
                         redo = True
-                        previous_laser = added_laser
+                        previous_laser = waiting_lasers.pop(0)
+
+                    # input("Pass") # Stopper pour les tests
+
 
         # ---------- Mise à jour des capteurs et blocs activables ----------
 

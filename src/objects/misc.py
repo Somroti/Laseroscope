@@ -25,18 +25,37 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
     except ZeroDivisionError:
         return [-1, -1, -1]  # return false
 
-class Color:
-    """ Couleur prédéfinie """
-    BLACK = (0,0,0)
-    WHITE = (255,255,255)
+def is_direction_superior(dir1: float, dir2: float) -> bool:
+    """ Compare les directions de base 360 
+    Précondition: dir1 et dir2 entre 0 et 360 (0 inclu) """
+    assert 0 <= dir1 < 360
+    assert 0 <= dir2 < 360
 
-    RED = (255,0,0)
-    GREEN = (0,255,0)
-    BLUE = (0,0,255)
+    if (dir1 + 180) % 360 > dir1:
+        if dir1 < dir2 < (dir1 + 180) % 360:
+            return False
+        else:
+            return True
+    else:
+        if dir1 < dir2 <= 360 or 0 <= dir2 < (dir1 + 180) % 360:
+            return False
+        else:
+            return True
 
-    YELLOW = (255,255,0)
-    CYAN = (0,255,255)
-    MAGENTA = (255,0,255)
+
+class Color():
+    """ Couleurs prédéfinies """
+
+    RED = {"rgb": (255,0,0),
+           "wavelength": 6.4e-7,
+           "name": "RED"}
+    GREEN = {"rgb": (0,255,0),
+             "wavelength": 5.3e-7,
+             "name": "GREEN"}
+    BLUE = {"rgb": (0,0,255),
+            "wavelength": 4.6e-7,
+            "name": "BLUE"}
+    COLORLIST = [RED, GREEN, BLUE]
 
     dict = pygame.colordict.THECOLORS
 
@@ -73,16 +92,19 @@ class Screen:
              coord[1] / 1000 * self.height))
 
     def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float],
-                  end_pos: tuple[float,float], width = 2):
+                  end_pos: tuple[float,float], opacity: int = 255, width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
+        clear_surface = pygame.Surface(((self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2), self.height), pygame.SRCALPHA)
         pygame.draw.line(
-            self.window,
+            clear_surface,
             color,
             (start_pos[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              start_pos[1] / 1000 * self.height),
             (end_pos[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              end_pos[1] / 1000 * self.height),
             int(width))
+        clear_surface.set_alpha(opacity)
+        self.window.blit(clear_surface, (0, 0))
 
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """

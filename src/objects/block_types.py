@@ -9,6 +9,36 @@ class PlainBlock(Block):
         super().__init__(coord, angle,"assets/textures/plain_block.png", (128, 128))
         self.type = "PlainBlock"
 
+# Bloc de milieu
+class OpticalMedium(Block):
+    """ Milieu optique différent de l'air """
+    def __init__(self, coord: tuple[float, float], angle: float, texture_path: str, size: tuple, cauchys_coefficients: tuple[float, float]) -> None:
+        super().__init__(coord, angle, texture_path, size)
+
+        # Coefficients A et B de la loi de Cauchy simplifiée
+        self.cauchys_coefficients = cauchys_coefficients
+
+        self.sideab.reflective = True
+        self.sidebc.reflective = True
+        self.sidecd.reflective = True
+        self.sideda.reflective = True
+
+        self.sideab.refractive = True
+        self.sidebc.refractive = True
+        self.sidecd.refractive = True
+        self.sideda.refractive = True
+
+    def get_refraction_index(self, wavelength):
+        """ Renvoie l'indice de réfraction du milieu à partir de la longueur d'onde de la lumière """
+        return self.cauchys_coefficients[0] + (self.cauchys_coefficients[1] / (wavelength ** 2))
+
+class DiamondMedium(OpticalMedium):
+    """ Milieu: Diamant """
+    def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
+        super().__init__(coord, angle, "assets/textures/mirror_cube.png", size, (2.39, 1.0e-14))
+        self.size = size
+        self.type = "DiamondMedium"
+
 # Miroir
 class Mirror(Block):
     """ Miroir """
@@ -67,8 +97,7 @@ class TriggerableBlock(Block):
 # Générateur laser
 class LaserGenerator(Block):
     """ Pointeur laser """
-    def __init__(self, coord: tuple[float,float], angle: float,
-                 color: tuple[int,int,int], trigger_id: int) -> None:
+    def __init__(self, coord: tuple[float,float], angle: float, color: dict, trigger_id: int) -> None:
         super().__init__(coord, angle, "assets/textures/laser_generator.png", (42,147))
         self.trigger_id = trigger_id
 

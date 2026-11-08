@@ -12,6 +12,12 @@ from objects.block import Block
 from objects.laser import Laser
 from objects.line import Line
 from objects.block_types import *
+from objects.misc import Color, is_direction_superior
+
+# Test fonction is_direction_superior
+assert not is_direction_superior(10, 60)
+assert is_direction_superior(10, 350)
+assert not is_direction_superior(350, 3)
 
 # Coins des blocs corrects
 block1 = Block((500,500), 0, None, (200,40))
@@ -56,8 +62,8 @@ assert block4.pointd.y == -210.63339441898054
 
 # Points de collitions potentiels corrects
 block_list = [block1, block2, block3]
-laser1 = Laser((0,0), 44)
-laser_collision_points, _ = laser1.get_collision_points_in_zone(block_list)
+laser1 = Laser((0,0), 44, )
+laser_collision_points, _, _ = laser1.get_collision_points_in_zone(block_list)
 assert laser_collision_points[0].x == 502.1581628996785
 assert laser_collision_points[0].y == 520
 assert laser_collision_points[1].x == 463.5306119073955
@@ -99,58 +105,66 @@ assert isclose(1, line6.slope)
 # Réflexion correcte
 laser_list = [Laser((350,70), 16)]
 block_list = [Mirror((500,500), 45)]
-new_laser = laser_list[0].test_collision(block_list)
+new_laser = laser_list[0].test_collision(block_list)[0]
 assert new_laser.angle == 254
 
 laser_list = [Laser((0,0), 20)]
 block_list = [Mirror((200,500), 15)]
-new_laser = laser_list[0].test_collision(block_list)
+new_laser = laser_list[0].test_collision(block_list)[0]
 assert new_laser.angle == 190
 
 laser_list = [Laser((0,0), 80)]
 block_list = [Mirror((550,100), 90)]
-new_laser = laser_list[0].test_collision(block_list)
+new_laser = laser_list[0].test_collision(block_list)[0]
 assert new_laser.angle == 280
 
 # Réflexion 2 miroirs correcte
 
 # Générateur laser
-def laser_collision(block_list):
+def laser_collision(block_list: list[Block]) -> list[Laser]:
     """ Teste les collisions laser """
-    laser_list = []
+    laser_list = [] # Liste réinitialisée
 
+        # Pointeur laser
     for block in block_list:
         if isinstance(block, LaserGenerator):
-            laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle))
+            # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
+            laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc, 20000))
 
+    waiting_lasers = []
     for laser in laser_list:
         previous_laser = laser
-        redo = True
 
+        redo = True
         while redo:
             redo = False
 
-            added_laser = previous_laser.test_collision(block_list) # Renvoie None si pas de changement
-            if added_laser is not None:
+            added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
+            for added_laser in added_lasers:
+                waiting_lasers.append(added_laser)
+                print(added_laser.angle)
+            print(added_lasers)
+
+            if len(waiting_lasers) != 0:
 
                 # Si le nouveau laser est le doublon d'un existant,
                 # on l'oublie (pour éviter les crashs ^^)
                 do_same_laser_exist = False
                 for laser2 in laser_list:
-                    if laser2 == added_laser:
+                    if laser2 == waiting_lasers[0]:
                         do_same_laser_exist = True
 
                 # On change la liste ou pas
                 if not do_same_laser_exist:
-                    laser_list.append(added_laser) # La liste change
+                    laser_list.append(waiting_lasers[0]) # La liste change
                     redo = True
-                    previous_laser = added_laser
+                    previous_laser = waiting_lasers.pop(0)
 
     return laser_list
 
 block_list = [Mirror((942.3333333333334, 722.9166666666666), 250),
               Mirror((1209.0, 681.25), 55),
-              LaserGenerator((1094.4166666666667, 495.8333333333333), 20)
+              LaserGenerator((1094.4166666666667, 495.8333333333333), 20, Color.RED, 0)
               ]
 laser_list = laser_collision(block_list)
 
@@ -158,5 +172,15 @@ assert laser_list[0].angle == 20
 assert laser_list[1].angle == 270
 assert laser_list[2].angle == 50
 
+# Test réfraction
+block_list = [LaserGenerator((500, 400), 45, Color.BLUE, 0),
+              DiamondMedium((1600,900),0,"assets/textures/image.png",(1000,1000))
+              ]
+laser_list = laser_collision(block_list)
+
+assert laser_list[0].angle == 45
+assert laser_list[1].angle == 315
+print(laser_list[2].angle)
+assert laser_list[2].angle == 73.13463347005134
 
 print("Test OK")
