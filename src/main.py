@@ -35,7 +35,7 @@ button_list = [
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
 # Textes constants
-fps_text = Text((10, 10), "FPS : 0", 24, Color.BLACK)
+fps_text = Text((10, 10), "FPS : 0", 34, Color.BLACK)
 text_list = [
     fps_text
 ]

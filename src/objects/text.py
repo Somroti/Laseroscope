@@ -23,8 +23,6 @@ class Text:
 
     def draw(self) -> None:
         """ Dessiner le texte"""
-        width, height = self.text_surface.get_size()
-        v_w = width / (screen.height / 1000) # adapter avec une taille compréhensible par le jeu
-        v_h = height / (screen.height / 1000)
+        width, height = self.text_surface.get_size() # obtenir la longueur et la largeur du texte
 
-        screen.universal_drawing(self.coord, (v_w, v_h), self.text_surface)
+        screen.universal_drawing(self.coord, (width, height), self.text_surface)
