@@ -1,23 +1,81 @@
 {
-    "name": "Bjr",
+    "name": "Main 1",
     "block_list": [
         {
-            "x": 350,
-            "y": 400,
+            "x": 441.1428571428571,
+            "y": 34.11136107986502,
+            "angle": 110,
+            "type": "LaserGenerator",
+            "color": [
+                255,
+                0,
+                0
+            ],
+            "trigger_id": 2
+        },
+        {
+            "x": 270.1923509561305,
+            "y": 208.0989876265467,
+            "angle": 35,
+            "type": "LaserGenerator",
+            "color": [
+                0,
+                255,
+                0
+            ],
+            "trigger_id": 1
+        },
+        {
+            "x": 1419.798650168729,
+            "y": 134.98312710911136,
             "angle": 45,
+            "type": "Sensor",
+            "trigger_id": 1
+        },
+        {
+            "x": 1267.3333333333333,
+            "y": 183.33333333333334,
+            "angle": 45,
+            "type": "Sensor",
+            "trigger_id": 2
+        },
+        {
+            "x": 167.33333333333343,
+            "y": 352.0833333333333,
+            "angle": 105,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 630,
+            "y": 984,
+            "angle": 0,
+            "type": "MovingBlock",
+            "trigger_id": 2,
+            "coord2": [
+                845,
+                320
+            ]
+        },
+        {
+            "x": 113.16666666666676,
+            "y": 770.8333333333334,
+            "angle": 125,
             "type": "LaserGenerator",
             "color": "BLUE",
             "trigger_id": 0
         },
         {
-            "x": 500,
-            "y": 900,
+            "x": 313.1666666666667,
+            "y": 837.5,
             "angle": 0,
-            "type": "DiamondMedium",
-            "size": [
-                500,
-                500
-            ]
+            "type": "PlainBlock"
+        },
+        {
+            "x": 888.1666666666667,
+            "y": 285.4166666666667,
+            "angle": 135,
+            "type": "Mirror"
         }
     ],
     "background_color": [

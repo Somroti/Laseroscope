@@ -57,13 +57,17 @@ class Color():
             "name": "BLUE"}
     COLORLIST = [RED, GREEN, BLUE]
 
+    dict = pygame.colordict.THECOLORS
+
 class Screen:
     """ L'écran, tout simplement """
     def __init__(self, width, height, background_path) -> None:
         self.width = width
         self.height = height
         self.background_path = background_path
-        self.window = pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE)
+        self.window = pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE | pygame.DOUBLEBUF)
+        self.window.set_alpha(None)
+        self.image = pygame.image.load(to_absolute_path(self.background_path)).convert_alpha()
         pygame.display.set_caption("Laseroscope")
 
     def update_size(self):
@@ -71,23 +75,24 @@ class Screen:
         self.width = pygame.Surface.get_size(self.window)[0]
         self.height = pygame.Surface.get_size(self.window)[1]
 
-    def universal_drawing(self, coord: tuple[float,float], size: tuple, path, angle: float = 0):
+    def universal_drawing(self, coord: tuple[float,float], size: tuple,
+                          image, angle: float = 0):
         """ Dessin en fonction de la hauteur de l'écran:
         - pygame.transform.rotate(image, dir: int ou float) -> image        Tourne
         - pygame.transform.scale(image, size: tuple) -> image               Redimensionne
-        - pygame.image.load(path).convert_alpha() -> image                  Charge l'image
         """
         self.window.blit(
             pygame.transform.rotate(
                 pygame.transform.scale(
-                    pygame.image.load(to_absolute_path(path)).convert_alpha(),
+                    image,
                     (size[0] / 1618 * (self.height * 1.618),
                     size[1] / 1000 * self.height)),
                 angle),
             (coord[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
              coord[1] / 1000 * self.height))
 
-    def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float], end_pos: tuple[float,float], opacity: int = 255, width = 2):
+    def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float],
+                  end_pos: tuple[float,float], opacity: int = 255, width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
         clear_surface = pygame.Surface(((self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2), self.height), pygame.SRCALPHA)
         pygame.draw.line(
@@ -108,13 +113,17 @@ class Screen:
 
     def draw(self):
         """ Se dessine (le fond) """
-        self.universal_drawing((0, 0), (1618, 1000), self.background_path)
+        self.universal_drawing((0, 0), (1618, 1000), self.image)
 
     def draw_borders(self):
         """ Colore les bordures en noir pour forcer le format "rectangle d'or" """
-        pygame.draw.rect(self.window, (0,0,0), pygame.Rect((0, 0), (((self.width - (self.height * 1.618)) / 2), self.height)))
-        pygame.draw.rect(self.window, (0,0,0), pygame.Rect((self.width - ((self.width - (self.height * 1.618)) / 2) - 0.001 * self.height, 0), (((self.width - (self.height * 1.618)) / 2) + 0.002 * self.height, self.height)))
+        pygame.draw.rect(self.window, (0,0,0), pygame.Rect((0, 0), (((self.width - (self.height * 1.618)) / 2),
+                                                                    self.height)))
+        pygame.draw.rect(self.window, (0,0,0), pygame.Rect((self.width - ((self.width - (self.height * 1.618))
+                                                                          / 2) - 0.001 * self.height, 0),
+                                                           (((self.width - (self.height * 1.618)) / 2) +
+                                                            0.002 * self.height, self.height)))
 
 # Fenêtre
-# La fenetre commence petite pour pas prendre tout l'ecran
+# La fenêtre commence petite pour ne pas prendre tout l'écran
 screen = Screen(854, 480, "assets/textures/fond.png")

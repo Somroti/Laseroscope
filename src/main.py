@@ -9,47 +9,36 @@ from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import Color, screen
 from objects.level import Level
+from objects.text import Text
 
 # Initialisation pygame
 pygame.init()
-
-# Initialisation Discord RPC
-if util.find_spec("pypresence", package=None):
-    from objects.rich_presence import RPC
-    drpc = RPC()
-else:
-    drpc = None
 
 # Initialisation objets
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
-main_1.load()
-# main_1.block_list = [
-#     # Mirror((500,500), 0),
-#     # Mirror((500,300), 180),
-#     # Mirror((200,100), 15),
-#     # BifacialMirror((150, 100), 0),
-#     # MirrorCube((1500, 900), 60),
-#     # PlainBlock((800, 500), 0),
-#     # LaserGenerator((500, 400), 0, Color.RED, 2),
-#     # LaserGenerator((200, 500), 35, Color.GREEN, 1),
-#     # Sensor((900,200), 45, 1),
-#     # Sensor((900,800), 45, 2),
-#     # DisappearingBlock((200,900), 86, 1),
-#     # MovingBlock((630,984),(845,320),0,2),
-#     # Mirror((942.3333333333334, 722.9166666666666), 250),
-#     # Mirror((1209.0, 681.25), 55),
-#     LaserGenerator((500, 400), 0, Color.BLUE, 0),
-#     DiamondMedium((500, 900),0,(500,500))
-#     ]
-block_list = main_1.block_list
+current_level = main_1 # À modifier dynamiquement
+current_level.load()
+block_list = current_level.block_list
 button_list = [
-    Button((0,0), "assets/textures/image.png", (20, 20)),
-    ToggleButton((1000,0), "assets/textures/image.png", (20, 20)),
-    TextEntryButton((0,1000), "assets/textures/image.png", (20, 20))
+    # Fond d'éditeur : n'a pas de comportement
+    Button((810, 900), "assets/textures/editor_background.png", (1620, 220)),
+    # Boutons pour créer des objets
+    Button((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
+    Button((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
+    Button((440, 900), "assets/textures/bifacial_mirror_item.png", (140, 140), id=4),
+    Button((600, 900), "assets/textures/laser_generator_item.png", (140, 140), id=5),
+    Button((760, 900), "assets/textures/mirror_cube_item.png", (140, 140), id=6),
+    # Bouton pour switch de mode
+    Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
     ]
+# Textes constants
+fps_text = Text((10, 10), "FPS : 0", 34, Color.BLACK)
+text_list = [
+    fps_text
+]
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
 
@@ -58,17 +47,26 @@ control_selected_block = None
 drag_selected_block = None
 mode = 0 # Control : 0, Drag : 1, Build : 2
 text_entry_selected = None
-
+placing_block = None
 did_object_moved = True
 
 left_pressed = False
 right_pressed = False
+
+fullscreen = False
 
 # Horloge
 clock = pygame.time.Clock()
 
 # Boucle principale
 running = True
+
+# Initialisation Discord RPC
+if util.find_spec("pypresence", package=None):
+    from objects.rich_presence import RPC
+    drpc = RPC()
+else:
+    drpc = None
 
 # ---------- Boucle principale ----------
 while running:
@@ -120,16 +118,45 @@ while running:
                 control_selected_block.set_angle(0)
                 did_object_moved = True
 
+            # Fullscreen
+            if event.key == pygame.K_F11:
+                if fullscreen:
+                    fullscreen = False
+                    pygame.display.toggle_fullscreen()
+                    screen.width, screen.height = window_before_fullscreen
+                    screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                                            | pygame.DOUBLEBUF)
+                else:
+                    fullscreen = True
+                    window_before_fullscreen = (screen.width, screen.height)
+                    desktop_size = pygame.display.get_desktop_sizes()[0]
+                    screen.width, screen.height = desktop_size[0], desktop_size[1]
+                    screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                                            | pygame.DOUBLEBUF)
+                    pygame.display.toggle_fullscreen()
+
             # Changer de mode
             # Control : 0, Drag : 1, Build : 2
             if event.key == pygame.K_o:
                 mode += 1
                 if mode == 3:
                     mode = 0
-                print("Mode:", mode)
                 if mode != 0:
                     control_selected_block = None
+                # Changer la texture
+                match mode:
+                    case 0:
+                        button.set_image("assets/textures/control_mode.png")
+                    case 1:
+                        button.set_image("assets/textures/drag_mode.png")
+                    case 2:
+                        button.set_image("assets/textures/build_mode.png")
 
+            # Supprimer un bloc
+            if event.key == pygame.K_DELETE and control_selected_block is not None:
+                block_list.remove(control_selected_block)
+                control_selected_block = None
+                did_object_moved = True
 
         # ---------- Entrée de texte de TextEntryButton ----------
         if text_entry_selected is not None:
@@ -169,8 +196,7 @@ while running:
     if control_selected_block is not None:
         overlay = Overlay((control_selected_block.x, control_selected_block.y),
                           control_selected_block.angle,
-                          (control_selected_block.a, control_selected_block.b)
-                          )
+                          (control_selected_block.a, control_selected_block.b))
     else:
         overlay = Overlay((0,0), 0, (1,1))
 
@@ -217,6 +243,65 @@ while running:
             elif button.selected:
                 text_entry_selected = button
 
+    # ------- Placement des blocs dans l'éditeur -----
+
+    if left_pressed and mode == 2:
+        match placing_block:
+            case "Mirror":
+                block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
+            case "Plain Block":
+                block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
+            case "Bifacial Mirror":
+                block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
+            case "Laser Generator":
+                lg_color = Color.dict[input("Color?: ")]
+                t_id = int(input("Trigger ID?: "))
+                block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
+            case "Mirror Cube":
+                block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
+        left_pressed = False
+        did_object_moved = True
+
+    # -------- Events Button --------
+
+    for button in button_list:
+        if button.value:
+            if button.value:
+                match button.id:
+                    # Placement de blocs
+                    case 1:
+                        placing_block = "Mirror"
+                    case 3:
+                        placing_block = "Plain Block"
+                    case 4:
+                        placing_block = "Bifacial Mirror"
+                    case 5:
+                        placing_block = "Laser Generator"
+                    case 6:
+                        placing_block = "Mirror Cube"
+
+                    # Changer de mode
+                    case 2:
+                        mode += 1
+                        if mode == 3:
+                            mode = 0
+                        if mode != 0:
+                            control_selected_block = None
+                        elif mode != 2:
+                            placing_block = None
+
+                        # Changer la texture
+                        match mode:
+                            case 0:
+                                button.set_image("assets/textures/control_mode.png")
+                            case 1:
+                                button.set_image("assets/textures/drag_mode.png")
+                            case 2:
+                                button.set_image("assets/textures/build_mode.png")
+
+            left_pressed = False
+            print("Button Clicked")
+
 
     # ********** MISES À JOUR **********
     if did_object_moved:
@@ -231,7 +316,8 @@ while running:
             if isinstance(block, LaserGenerator):
                 if block.trigger_id in activated_trigger_list:
                     # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
-                    laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc, 20000))
+                    laser_list.append(Laser((block.generator_point.x, block.generator_point.y),
+                                            block.angle, block.color, block.sidebc, 20000))
 
         waiting_lasers = []
         for laser in laser_list:
@@ -293,21 +379,25 @@ while running:
     screen.draw()
 
     # Lasers et blocs
-    for block in block_list:
-        block.draw()
     for laser in laser_list:
         laser.draw()
+    for block in block_list:
+        block.draw()
+    for text in text_list:
+        text.draw()
 
     # Overlay par-dessus
     overlay.draw()
 
     # Boutons puis fond
     for button in button_list:
-        button.draw()
+        if not button.hidden:
+            button.draw()
     screen.draw_borders()
 
     # Fenêtre actualisée
     pygame.display.flip()
+    fps_text.update_text(new_text=f"FPS : {int(1 / dt)}")
 
 # Nettoyage
 main_1.save()

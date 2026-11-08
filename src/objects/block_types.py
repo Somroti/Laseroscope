@@ -68,7 +68,8 @@ class MirrorCube(Block):
 # Capteur
 class Sensor(Block):
     """ Capteur """
-    def __init__(self, coord: tuple[float, float], angle: float, trigger_id: int) -> None:
+    def __init__(self, coord: tuple[float, float], angle: float,
+                 trigger_id: int) -> None:
         super().__init__(coord, angle, "assets/textures/image.png", (64,64))
         self.sideab.ignore = True
         self.sidebc.ignore = True
@@ -83,7 +84,8 @@ class Sensor(Block):
 # Blocs activables
 class TriggerableBlock(Block):
     """ Bloc activable par trigger """
-    def __init__(self, coord: tuple[float, float], angle: float, texture_path: str, size: tuple, trigger_id: int) -> None:
+    def __init__(self, coord: tuple[float, float], angle: float, texture_path: str,
+        size: tuple, trigger_id: int) -> None:
         super().__init__(coord, angle, texture_path, size)
 
         self.trigger_id = trigger_id
@@ -134,9 +136,10 @@ class DisappearingBlock(TriggerableBlock):
             self.sideda.ignore = False
 
 class MovingBlock(TriggerableBlock):
-    """ Block qui bouge quand activé """
-    def __init__(self, coord1: tuple[float, float], coord2: tuple[float, float], angle: float, trigger_id: int) -> None:
-        super().__init__(coord1, angle, "assets/textures/laser_generator.png", (128,128), trigger_id)
+    """ Block qui bouge quand il est activé """
+    def __init__(self, coord1: tuple[float, float], coord2: tuple[float, float],
+                 angle: float, trigger_id: int) -> None:
+        super().__init__(coord1, angle, "assets/textures/laser_generator.png", (128,128),trigger_id)
 
         self.coord1 = coord1
         self.coord2 = coord2

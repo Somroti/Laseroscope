@@ -10,7 +10,7 @@ class RPC:
         self.app_id = "1562417423582494730"
         self.rpc = Presence(self.app_id)
 
-        self.details = "Joue à Laser Arcade en Dev !"
+        self.details = "Joue à Laseroscope en Dev !"
         self.state = "Dans l'éditeur"
         self.buttons = [{"label": "Rejoins le Discord !", "url": "https://discord.gg/qg3JYXRdvQ"}]
 

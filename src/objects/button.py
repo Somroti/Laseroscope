@@ -2,15 +2,18 @@
 from objects.block import Block
 
 class Button(Block):
-    """ Bouton """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple) -> None:
+    """ N'importe quel élément d'interface utilisateur
+     Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
         self.sidebc.ignore = True
         self.sidecd.ignore = True
         self.sideda.ignore = True
+        self.id = id
 
         self.value = False
+        self.hidden = False
 
     def click_changed(self, left_pressed: bool | None) -> None:
         """ Clic changé """
@@ -18,8 +21,8 @@ class Button(Block):
 
 class ToggleButton(Button):
     """ Bouton poussoir """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple) -> None:
-        super().__init__(coord, texture_path, size)
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
+        super().__init__(coord, texture_path, size, id)
 
         self.was_clicked = False
 
@@ -31,9 +34,9 @@ class ToggleButton(Button):
         self.was_clicked = left_pressed
 
 class TextEntryButton(Button):
-    """ Entrée texte """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple) -> None:
-        super().__init__(coord, texture_path, size)
+    """ Entrée de texte """
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
+        super().__init__(coord, texture_path, size, id)
 
         self.was_clicked = False
         self.selected = False

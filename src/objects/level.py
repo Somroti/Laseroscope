@@ -11,11 +11,14 @@ class Level:
         self.background_color = (0, 0, 0)
 
     def load(self) -> None:
+        """ Charger un niveau à partir de son chemin """
+        print("Level loading...")
         with open(self.path, "r") as w:
             f = json.load(w)
         self.name = f["name"]
         block_list = f["block_list"]
 
+        # Charger les blocs un par un
         new_block_list = []
         for block in block_list:
             match block["type"]:
@@ -31,33 +34,38 @@ class Level:
                     for i in Color.COLORLIST:
                         if i["name"] == block["color"]:
                             color = i
-                    print(color)
                     new_block_list.append(LaserGenerator((block["x"], block["y"]), block["angle"], color, block["trigger_id"]))
                 case "DisappearingBlock":
-                    new_block_list.append(DisappearingBlock((block["x"], block["y"]), block["angle"], block["trigger_id"]))
-                # case "MovingBlock":
-                #     new_block_list.append(MovingBlock((block["x"], block["y"]), block["angle"], block["trigger_id"]))
+                    new_block_list.append(DisappearingBlock((block["x"], block["y"]),
+                                                            block["angle"], block["trigger_id"]))
+                case "MovingBlock":
+                    new_block_list.append(MovingBlock((block["x"], block["y"]), block["coord2"],
+                                                      block["angle"], block["trigger_id"]))
+                case "PlainBlock":
+                    new_block_list.append(PlainBlock((block["x"], block["y"]), block["angle"]))
                 case "DiamondMedium":
                     new_block_list.append(DiamondMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
-        self.block_list = new_block_list
+
+        self.block_list = new_block_list[:]
 
         self.background_color = f["background_color"]
 
+        print(f"Level loaded from {self.path}!")
+
     def save(self) -> None:
+        """ Sauvegarder le niveau en JSON dans le chemin """
         new_block_list = []
         for block in self.block_list:
             new_block_list.append(block.to_dict())
 
         save = {"name": self.name, "block_list": new_block_list, "background_color": self.background_color}
 
-
         with open(self.path, "w") as f:
             json.dump(save, f, indent=4)
 
-    def create(self, name: str, background_color: tuple) -> None:
+        print(f"Level saved to {self.path}!")
+
+    def create(self, name: str, background_color: tuple[int, int, int]) -> None:
+        """ Créer un niveau dans le chemin """
         self.name = name
         self.background_color = background_color
-
-        # save = {"name": name, "block_list": [], "background_color": (0, 0, 0)}
-        # with open(self.path, "w") as f:
-        #     json.dump(save, f, indent=4)
