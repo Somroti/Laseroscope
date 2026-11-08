@@ -4,7 +4,7 @@ from objects.misc import screen
 
 class Text:
     """ Texte visible en jeu avec une taille et une methode de dessin"""
-    def __init__(self, coord: tuple(float, float), text:str, size: int, color:tuple) -> None:
+    def __init__(self, coord: tuple[float, float], text: str, size: int, color: tuple) -> None:
         self.text = text
         self.coord = coord
         self.size = size
