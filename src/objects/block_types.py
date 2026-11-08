@@ -39,6 +39,20 @@ class DiamondMedium(OpticalMedium):
         self.size = size
         self.type = "DiamondMedium"
 
+class GlassMedium(OpticalMedium):
+    """ Milieu: Verre (verre le plus courant en optique) """
+    def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
+        super().__init__(coord, angle, "assets/textures/image.png", size, (1.522, 4.59e-15))
+        self.size = size
+        self.type = "GlassMedium"
+
+class WaterMedium(OpticalMedium):
+    """ Milieu: Eau """
+    def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
+        super().__init__(coord, angle, "assets/textures/bifacial_mirror.png", size, (1.320, 5.191e-15))
+        self.size = size
+        self.type = "WaterMedium"
+
 # Miroir
 class Mirror(Block):
     """ Miroir """

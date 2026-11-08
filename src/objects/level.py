@@ -45,6 +45,10 @@ class Level:
                     new_block_list.append(PlainBlock((block["x"], block["y"]), block["angle"]))
                 case "DiamondMedium":
                     new_block_list.append(DiamondMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
+                case "GlassMedium":
+                    new_block_list.append(GlassMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
+                case "WaterMedium":
+                    new_block_list.append(WaterMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
 
         self.block_list = new_block_list[:]
 
