@@ -26,9 +26,11 @@ class Block:
     def to_dict(self):
         dict = {"x": self.x, "y": self.y, "angle": self.angle, "type": self.type}
         if self.type == "LaserGenerator":
-            dict["color"] = self.color
+            dict["color"] = self.color["name"]
         if self.type == "Sensor" or self.type == "DisappearingBlock" or self.type == "LaserGenerator":
             dict["trigger_id"] = self.trigger_id
+        if self.type == "DiamondMedium":
+            dict["size"] = self.size
         return dict
 
     def set_corners(self) -> None:

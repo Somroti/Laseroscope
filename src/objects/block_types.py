@@ -34,8 +34,10 @@ class OpticalMedium(Block):
 
 class DiamondMedium(OpticalMedium):
     """ Milieu: Diamant """
-    def __init__(self, coord: tuple[float, float], angle: float, texture_path: str, size: tuple) -> None:
-        super().__init__(coord, angle, texture_path, size, (2.39, 1.0e-14))
+    def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
+        super().__init__(coord, angle, "assets/textures/mirror_cube.png", size, (2.39, 1.0e-14))
+        self.size = size
+        self.type = "DiamondMedium"
 
 # Miroir
 class Mirror(Block):

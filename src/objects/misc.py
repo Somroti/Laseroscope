@@ -47,12 +47,15 @@ class Color():
     """ Couleurs prédéfinies """
 
     RED = {"rgb": (255,0,0),
-           "wavelength": 6.4e-7}
+           "wavelength": 6.4e-7,
+           "name": "RED"}
     GREEN = {"rgb": (0,255,0),
-             "wavelength": 5.3e-7}
+             "wavelength": 5.3e-7,
+             "name": "GREEN"}
     BLUE = {"rgb": (0,0,255),
-            "wavelength": 4.6e-7}
-
+            "wavelength": 4.6e-7,
+            "name": "BLUE"}
+    COLORLIST = [RED, GREEN, BLUE]
 
 class Screen:
     """ L'écran, tout simplement """
