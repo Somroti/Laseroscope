@@ -53,6 +53,8 @@ did_object_moved = True
 left_pressed = False
 right_pressed = False
 
+fullscreen = False
+
 # Horloge
 clock = pygame.time.Clock()
 
@@ -115,6 +117,23 @@ while running:
             if event.key == pygame.K_c and control_selected_block is not None:
                 control_selected_block.set_angle(0)
                 did_object_moved = True
+
+            # Fullscreen
+            if event.key == pygame.K_F11:
+                if fullscreen:
+                    fullscreen = False
+                    pygame.display.toggle_fullscreen()
+                    screen.width, screen.height = window_before_fullscreen
+                    screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                                            | pygame.DOUBLEBUF)
+                else:
+                    fullscreen = True
+                    window_before_fullscreen = (screen.width, screen.height)
+                    desktop_size = pygame.display.get_desktop_sizes()[0]
+                    screen.width, screen.height = desktop_size[0], desktop_size[1]
+                    screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                                            | pygame.DOUBLEBUF)
+                    pygame.display.toggle_fullscreen()
 
             # Changer de mode
             # Control : 0, Drag : 1, Build : 2
