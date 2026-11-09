@@ -28,8 +28,12 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
 def is_direction_superior(dir1: float, dir2: float) -> bool:
     """ Compare les directions de base 360 
     Précondition: dir1 et dir2 entre 0 et 360 (0 inclu) """
-    assert 0 <= dir1 < 360
-    assert 0 <= dir2 < 360
+    if isinstance(dir1, float):
+        dir1 = int(round(dir1)) % 360
+    if isinstance(dir2, float):
+        dir2 = int(round(dir2)) % 360
+    assert 0 <= dir1 < 360, dir1
+    assert 0 <= dir2 < 360, dir2
 
     if (dir1 + 180) % 360 > dir1:
         if dir1 < dir2 < (dir1 + 180) % 360:

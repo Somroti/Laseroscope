@@ -112,7 +112,7 @@ class Laser(Line):
                     do_refraction = True
                     # Soit Ii et Ir les intensités lumineuses des rayons incident et réfléchit respectivement,
                     # R le coefficient de réflexion en intensité, n1 et n2 les indices de réfraction des 2 milieux,
-                    # et i1 et i2 les angles de réflexion et réfracion respectivement
+                    # et i1 et i2 les angles incident et de réfracion respectivement
 
                     if self.actual_medium is None: # None = air
                         n1 = 1 # Approximation de l'air
@@ -151,7 +151,9 @@ class Laser(Line):
                         do_refraction = False
 
                     else:
-                        if i1 != 0:
+                        if i1 == 0:
+                            reflection_intensity = 0
+                        else:
                             #     n1 * sin(i1) = n2 * sin(i2)
                             # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
                             # <=> i2 = arcsin(n1 * sin(i1) / n2)
@@ -167,8 +169,6 @@ class Laser(Line):
                             rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
                             R = (rs ** 2 + rp ** 2) / 2
                             reflection_intensity = R * self.intensity
-                        else:
-                            reflection_intensity = 0
 
                 if self.actual_medium is None:
                     medium = None

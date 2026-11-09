@@ -36,7 +36,9 @@ class Block:
         if (self.type == "Sensor" or self.type == "DisappearingBlock" or self.type == "LaserGenerator"
                 or self.type == "MovingBlock"):
             dict_res["trigger_id"] = self.trigger_id
-        if self.type == "DiamondMedium":
+        if self.type == "DiamondMedium" \
+        or self.type == "GlassMedium" \
+        or self.type == "WaterMedium":
             dict_res["size"] = self.size
         if self.type == "MovingBlock":
             dict_res["coord2"] = self.coord2
