@@ -112,7 +112,7 @@ class Laser(Line):
                     do_refraction = True
                     # Soit Ii et Ir les intensités lumineuses des rayons incident et réfléchit respectivement,
                     # R le coefficient de réflexion en intensité, n1 et n2 les indices de réfraction des 2 milieux,
-                    # et i1 et i2 les angles de réflexion et réfracion respectivement
+                    # et i1 et i2 les angles incident et de réfracion respectivement
 
                     if self.actual_medium is None: # None = air
                         n1 = 1 # Approximation de l'air
