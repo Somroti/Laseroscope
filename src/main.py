@@ -9,7 +9,6 @@ from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import Color, screen
 from objects.level import Level
-from objects.text import Text
 
 # Initialisation pygame
 pygame.init()

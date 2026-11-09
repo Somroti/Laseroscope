@@ -61,7 +61,8 @@ class Color():
 
 class Screen:
     """ L'écran, tout simplement """
-    def __init__(self, width, height, background_path) -> None:
+    def __init__(self, width, height,
+                 background_path) -> None:
         self.width = width
         self.height = height
         self.background_path = background_path
@@ -94,7 +95,8 @@ class Screen:
     def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float],
                   end_pos: tuple[float,float], opacity: int = 255, width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
-        clear_surface = pygame.Surface(((self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2), self.height), pygame.SRCALPHA)
+        clear_surface = pygame.Surface(((self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
+                                        self.height), pygame.SRCALPHA)
         pygame.draw.line(
             clear_surface,
             color,

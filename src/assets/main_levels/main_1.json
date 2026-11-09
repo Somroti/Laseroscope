@@ -14,7 +14,7 @@
             "y": 143.9820022497188,
             "angle": 35,
             "type": "LaserGenerator",
-            "color": "BLUE",
+            "color": "RED",
             "trigger_id": 1
         },
         {
@@ -64,8 +64,8 @@
             "type": "PlainBlock"
         },
         {
-            "x": 635.771653543307,
-            "y": 366.70416197975254,
+            "x": 675.6666666666667,
+            "y": 375.0,
             "angle": 135,
             "type": "Mirror"
         },
