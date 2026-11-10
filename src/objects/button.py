@@ -3,8 +3,21 @@ from objects.block import Block
 from objects.misc import screen
 import pygame
 
-class Button(Block):
+class UI(Block):
     """ N'importe quel élément d'interface utilisateur
+     Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
+        super().__init__(coord, 0, texture_path, size)
+        self.sideab.ignore = True
+        self.sidebc.ignore = True
+        self.sidecd.ignore = True
+        self.sideda.ignore = True
+        self.id = id
+
+        self.hidden = False
+
+class Button(Block):
+    """ N'importe quel bouton
      Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
     def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
         super().__init__(coord, 0, texture_path, size)

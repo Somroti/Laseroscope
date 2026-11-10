@@ -21,9 +21,11 @@ main_1 = Level("assets/main_levels/main_1.json")
 current_level = main_1 # À modifier dynamiquement
 current_level.load()
 block_list = current_level.block_list
-button_list = [
+ui_list = [
     # Fond d'éditeur : n'a pas de comportement
-    Button((810, 900), "assets/textures/editor_background.png", (1620, 220)),
+    UI((810, 900), "assets/textures/editor_background.png", (1620, 220))
+    ]
+button_list = [
     # Boutons pour créer des objets
     Button((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
     Button((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
@@ -31,7 +33,9 @@ button_list = [
     Button((600, 900), "assets/textures/laser_generator_item.png", (140, 140), id=5),
     Button((760, 900), "assets/textures/mirror_cube_item.png", (140, 140), id=6),
     # Bouton pour switch de mode
-    Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2)
+    Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
+    # Bouton d'édition
+    Button((1500, 80), "assets/textures/edit.png", (90, 90), id=7)
     ]
 # Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
@@ -143,13 +147,15 @@ while running:
                 if mode != 0:
                     control_selected_block = None
                 # Changer la texture
-                match mode:
-                    case 0:
-                        button.set_image("assets/textures/control_mode.png")
-                    case 1:
-                        button.set_image("assets/textures/drag_mode.png")
-                    case 2:
-                        button.set_image("assets/textures/build_mode.png")
+                for button in button_list:
+                    if button.id == 2:
+                        match mode:
+                            case 0:
+                                button.set_image("assets/textures/control_mode.png")
+                            case 1:
+                                button.set_image("assets/textures/drag_mode.png")
+                            case 2:
+                                button.set_image("assets/textures/build_mode.png")
 
             # Supprimer un bloc
             if event.key == pygame.K_DELETE and control_selected_block is not None:
@@ -265,42 +271,48 @@ while running:
 
     for button in button_list:
         if button.value:
-            if button.value:
-                match button.id:
-                    # Placement de blocs
-                    case 1:
-                        placing_block = "Mirror"
-                    case 3:
-                        placing_block = "Plain Block"
-                    case 4:
-                        placing_block = "Bifacial Mirror"
-                    case 5:
-                        placing_block = "Laser Generator"
-                    case 6:
-                        placing_block = "Mirror Cube"
+            match button.id:
+                # Placement de blocs
+                case 1:
+                    placing_block = "Mirror"
+                case 3:
+                    placing_block = "Plain Block"
+                case 4:
+                    placing_block = "Bifacial Mirror"
+                case 5:
+                    placing_block = "Laser Generator"
+                case 6:
+                    placing_block = "Mirror Cube"
 
-                    # Changer de mode
-                    case 2:
-                        mode += 1
-                        if mode == 3:
-                            mode = 0
-                        if mode != 0:
-                            control_selected_block = None
-                        elif mode != 2:
-                            placing_block = None
+                # Changer de mode
+                case 2:
+                    mode += 1
+                    if mode == 3:
+                        mode = 0
+                    if mode != 0:
+                        control_selected_block = None
+                    elif mode != 2:
+                        placing_block = None
 
-                        # Changer la texture
-                        match mode:
-                            case 0:
-                                button.set_image("assets/textures/control_mode.png")
-                            case 1:
-                                button.set_image("assets/textures/drag_mode.png")
-                            case 2:
-                                button.set_image("assets/textures/build_mode.png")
+                    # Changer la texture
+                    match mode:
+                        case 0:
+                            button.set_image("assets/textures/control_mode.png")
+                        case 1:
+                            button.set_image("assets/textures/drag_mode.png")
+                        case 2:
+                            button.set_image("assets/textures/build_mode.png")
 
             left_pressed = False
             print("Button Clicked")
-
+    
+    for b in button_list:
+        if b.id == 7:
+            if mode != 0:
+                b.hidden = True
+            else:
+                b.hidden = False
+  
 
     # ********** MISES À JOUR **********
     if did_object_moved:
@@ -348,7 +360,8 @@ while running:
                         previous_laser = waiting_lasers.pop(0)
 
                     # input("Pass") # Stopper pour les tests
-
+        
+        screen.reset_surface()
 
         # ---------- Mise à jour des capteurs et blocs activables ----------
 
@@ -382,14 +395,17 @@ while running:
         block.draw()
     for laser in laser_list:
         laser.draw()
+    screen.draw_lasers()
     for text in text_list:
         text.draw()
-    print(len(laser_list))
 
     # Overlay par-dessus
     overlay.draw()
 
-    # Boutons puis fond
+    # UI, puis boutons puis fond
+    for ui in ui_list:
+        if not ui.hidden:
+            ui.draw()
     for button in button_list:
         if not button.hidden:
             button.draw()

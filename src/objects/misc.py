@@ -74,6 +74,7 @@ class Screen:
         self.window.set_alpha(None)
         self.image = pygame.image.load(to_absolute_path(self.background_path)).convert_alpha()
         pygame.display.set_caption("Laseroscope")
+        self.surf = pygame.Surface((1618, 1000), pygame.SRCALPHA)
 
     def update_size(self):
         """ Actualise la taille de la fenêtre """
@@ -99,18 +100,16 @@ class Screen:
     def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float],
                   end_pos: tuple[float,float], opacity: int = 255, width = 2):
         """ Dessine un segment en fonction de la hauteur de l'écran """
-        clear_surface = pygame.Surface(((self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
-                                        self.height), pygame.SRCALPHA)
-        pygame.draw.line(
-            clear_surface,
-            color,
-            (start_pos[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
-             start_pos[1] / 1000 * self.height),
-            (end_pos[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
-             end_pos[1] / 1000 * self.height),
+        
+        pygame.draw.aaline(
+            self.surf,
+            (color[0], color[1], color[2], int(opacity)),
+            (start_pos[0],
+             start_pos[1]),
+            (end_pos[0],
+             end_pos[1]),
             int(width))
-        clear_surface.set_alpha(opacity)
-        self.window.blit(clear_surface, (0, 0))
+        
 
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """
@@ -120,7 +119,15 @@ class Screen:
     def draw(self):
         """ Se dessine (le fond) """
         self.universal_drawing((0, 0), (1618, 1000), self.image)
-
+    
+    def reset_surface(self):
+        self.surf = pygame.Surface((1618, 1000), pygame.SRCALPHA)
+        
+    def draw_lasers(self):
+        self.universal_drawing((0, 0),
+                                (1618, 1000),
+                                self.surf)
+        
     def draw_borders(self):
         """ Colore les bordures en noir pour forcer le format "rectangle d'or" """
         pygame.draw.rect(self.window, (0,0,0), pygame.Rect((0, 0), (((self.width - (self.height * 1.618)) / 2),
