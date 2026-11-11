@@ -391,11 +391,12 @@ while running:
     screen.draw()
 
     # Lasers et blocs
-    for block in block_list:
-        block.draw()
     for laser in laser_list:
         laser.draw()
     screen.draw_lasers()
+
+    for block in block_list:
+            block.draw()
     for text in text_list:
         text.draw()
 
