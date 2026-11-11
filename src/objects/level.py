@@ -49,6 +49,9 @@ class Level:
                     new_block_list.append(GlassMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
                 case "WaterMedium":
                     new_block_list.append(WaterMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
+                case "OpticalMedium":
+                    new_block_list.append(OpticalMedium((block["x"], block["y"]), block["angle"],
+                                                        tuple(block["size"]), tuple(block["rgb_color"]), tuple(block["cauchys_coefficients"])))
 
         self.block_list = new_block_list[:]
 

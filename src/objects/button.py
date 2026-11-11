@@ -38,7 +38,7 @@ class Button(Block):
     def draw(self) -> None:
         """ Se dessine """
         if self.mouse_on:
-            size = self.a + 5, self.b + 5
+            size = self.a*1.01, self.b*1.01
         else:
             size = self.a, self.b
 

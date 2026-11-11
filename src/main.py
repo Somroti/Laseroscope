@@ -18,14 +18,27 @@ music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
-current_level = main_1 # À modifier dynamiquement
+main_menu = Level("assets/main_levels/main_menu.json")
+current_level = main_menu # À modifier dynamiquement
 current_level.load()
 block_list = current_level.block_list
-ui_list = [
+
+# UI menu principal
+ui_main_menu_list = []
+button_main_menu_list = [
+    Button((809, 350), "assets/textures/play.png", (600, 100), id=1),
+    Button((809, 500), "assets/textures/editor.png", (600, 100), id=2),
+    Button((649, 650), "assets/textures/options.png", (275, 100), id=3),
+    Button((969, 650), "assets/textures/credits.png", (275, 100), id=4),
+    Button((809, 800), "assets/textures/quit.png", (600, 100), id=5)
+]
+
+# UI éditeur
+ui_editor_list = [
     # Fond d'éditeur : n'a pas de comportement
     UI((810, 900), "assets/textures/editor_background.png", (1620, 220))
     ]
-button_list = [
+button_editor_list = [
     # Boutons pour créer des objets
     Button((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
     Button((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
@@ -45,6 +58,10 @@ text_list = [
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
 
+# Initialisation UI
+ui_list = ui_main_menu_list
+button_list = button_main_menu_list
+
 # Initialisation des variables
 control_selected_block = None
 drag_selected_block = None
@@ -53,6 +70,7 @@ text_entry_selected = None
 placing_block = None
 did_object_moved = True
 is_mouse_on_button = False
+current_screen = "main_menu"
 
 left_pressed = False
 right_pressed = False
@@ -141,8 +159,9 @@ while running:
                     pygame.display.toggle_fullscreen()
 
             # Afficher la grille
-            if event.key == pygame.K_LALT:
-                grid_visible = not grid_visible
+            if current_screen == "editor":
+                if event.key == pygame.K_LALT:
+                    grid_visible = not grid_visible
 
             # Changer de mode
             # Control : 0, Drag : 1, Build : 2
@@ -201,123 +220,156 @@ while running:
                 right_pressed = False
 
 
-    # ---------- Contrôles de blocs ----------
+    # ********** INTERACTIONS ÉDITEUR **********
+    if current_screen == "editor":
+        ui_list = ui_editor_list
+        button_list = button_editor_list
+        # ---------- Contrôles de blocs ----------
 
-    # Surbrillance control_selected_block
-    if control_selected_block is not None:
-        overlay = Overlay((control_selected_block.x, control_selected_block.y),
-                          control_selected_block.angle,
-                          (control_selected_block.a, control_selected_block.b))
-    else:
-        overlay = Overlay((0,0), 0, (1,1))
+        # Surbrillance control_selected_block
+        if control_selected_block is not None:
+            overlay = Overlay((control_selected_block.x, control_selected_block.y),
+                            control_selected_block.angle,
+                            (control_selected_block.a, control_selected_block.b))
+        else:
+            overlay = Overlay((0,0), 0, (1,1))
 
-    # Selection d'un bloc
-    for block in block_list:
-        if not is_mouse_on_button:
-            if left_pressed or right_pressed:
-                if block.is_point_in_block(
-                        screen.get_real_mouse_pos()):
-                    if mode == 1 and drag_selected_block is None:
-                        drag_selected_block = block
+        # Selection d'un bloc
+        for block in block_list:
+            if not is_mouse_on_button:
+                if left_pressed or right_pressed:
+                    if block.is_point_in_block(
+                            screen.get_real_mouse_pos()):
+                        if mode == 1 and drag_selected_block is None:
+                            drag_selected_block = block
+                        elif mode == 0:
+                            control_selected_block = block
+                            break
                     elif mode == 0:
-                        control_selected_block = block
-                        break
-                elif mode == 0:
-                    control_selected_block = None
+                        control_selected_block = None
 
-    # Appliquer le drag
-    if drag_selected_block is not None:
-        if left_pressed:
-            drag_selected_block.set_position(screen.get_real_mouse_pos())
-            did_object_moved = True
-        if right_pressed:
-            drag_selected_block.set_angle(drag_selected_block.angle + 5)
-            did_object_moved = True
+        # Appliquer le drag
+        if drag_selected_block is not None:
+            if left_pressed:
+                drag_selected_block.set_position(screen.get_real_mouse_pos())
+                did_object_moved = True
+            if right_pressed:
+                drag_selected_block.set_angle(drag_selected_block.angle + 5)
+                did_object_moved = True
 
 
-    # ---------- Boutons ----------
+        # ------- Placement des blocs dans l'éditeur -----
 
-    # Clic bouton
+        if not is_mouse_on_button:
+            if left_pressed and mode == 2:
+                match placing_block:
+                    case "Mirror":
+                        block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
+                    case "Plain Block":
+                        block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
+                    case "Bifacial Mirror":
+                        block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
+                    case "Laser Generator":
+                        lg_color = input("Color?: ")
+                        for color in Color.COLORLIST:
+                            if color["name"] == lg_color:
+                                lg_color = color
+                        t_id = int(input("Trigger ID?: "))
+                        block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
+                    case "Mirror Cube":
+                        block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
+                left_pressed = False
+                did_object_moved = True
+
+
+    # ********** BOUTONS **********
+
+    # ---------- Clics boutons ----------
+
+    was_mouse_on_button = is_mouse_on_button
     is_mouse_on_button = False
     for button in button_list:
-        if button.is_point_in_block(
-            screen.get_real_mouse_pos()):
+        if not button.hidden:
+            if button.is_point_in_block(
+                screen.get_real_mouse_pos()):
 
-            button.mouse_on = True
-            is_mouse_on_button = True
+                button.mouse_on = True
+                is_mouse_on_button = True
 
-            if left_pressed:
-                button.click_changed(True)
+                # Animation menu principal (besoin d'activer)
+                if current_screen == "main_menu":
+                    activated_trigger_list.append(button.id)
+
+                if left_pressed:
+                    button.click_changed(True)
+                else:
+                    button.click_changed(False)
             else:
                 button.click_changed(False)
-        else:
-            button.click_changed(False)
-            button.mouse_on = False
-        # print(type(button), button.value)
+                button.mouse_on = False
+            # print(type(button), button.value)
 
-        if isinstance(button, TextEntryButton):
-            if left_pressed and not button.is_point_in_block(
-                    screen.get_real_mouse_pos()):
-                text_entry_selected = None
-                button.click_changed(None)
-            elif button.selected:
-                text_entry_selected = button
+            if isinstance(button, TextEntryButton):
+                if left_pressed and not button.is_point_in_block(
+                        screen.get_real_mouse_pos()):
+                    text_entry_selected = None
+                    button.click_changed(None)
+                elif button.selected:
+                    text_entry_selected = button
 
-    # ------- Placement des blocs dans l'éditeur -----
-
-    if not is_mouse_on_button:
-        if left_pressed and mode == 2:
-            match placing_block:
-                case "Mirror":
-                    block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
-                case "Plain Block":
-                    block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
-                case "Bifacial Mirror":
-                    block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
-                case "Laser Generator":
-                    lg_color = Color.dict[input("Color?: ")]
-                    t_id = int(input("Trigger ID?: "))
-                    block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
-                case "Mirror Cube":
-                    block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
-            left_pressed = False
-            did_object_moved = True
+    # Animation menu principal (besoin d'actualiser)
+    if current_screen == "main_menu" and was_mouse_on_button == is_mouse_on_button:
+        did_object_moved = True
 
     # -------- Events Button --------
 
     for button in button_list:
         if button.value:
-            match button.id:
-                # Placement de blocs
-                case 1:
-                    placing_block = "Mirror"
-                case 3:
-                    placing_block = "Plain Block"
-                case 4:
-                    placing_block = "Bifacial Mirror"
-                case 5:
-                    placing_block = "Laser Generator"
-                case 6:
-                    placing_block = "Mirror Cube"
+            if current_screen == "editor":
+                match button.id:
+                    # Placement de blocs
+                    case 1:
+                        placing_block = "Mirror"
+                    case 3:
+                        placing_block = "Plain Block"
+                    case 4:
+                        placing_block = "Bifacial Mirror"
+                    case 5:
+                        placing_block = "Laser Generator"
+                    case 6:
+                        placing_block = "Mirror Cube"
 
-                # Changer de mode
-                case 2:
-                    mode += 1
-                    if mode == 3:
-                        mode = 0
-                    if mode != 0:
-                        control_selected_block = None
-                    elif mode != 2:
-                        placing_block = None
+                    # Changer de mode
+                    case 2:
+                        mode += 1
+                        if mode == 3:
+                            mode = 0
+                        if mode != 0:
+                            control_selected_block = None
+                        elif mode != 2:
+                            placing_block = None
 
-                    # Changer la texture
-                    match mode:
-                        case 0:
-                            button.set_image("assets/textures/control_mode.png")
-                        case 1:
-                            button.set_image("assets/textures/drag_mode.png")
-                        case 2:
-                            button.set_image("assets/textures/build_mode.png")
+                        # Changer la texture
+                        match mode:
+                            case 0:
+                                button.set_image("assets/textures/control_mode.png")
+                            case 1:
+                                button.set_image("assets/textures/drag_mode.png")
+                            case 2:
+                                button.set_image("assets/textures/build_mode.png")
+
+            elif current_screen == "main_menu":
+                match button.id:
+                    case 1:
+                        pass
+                    case 2:
+                        current_screen = "editor"
+                    case 3:
+                        pass
+                    case 4:
+                        pass
+                    case 5:
+                        running = False
 
             left_pressed = False
             print("Button Clicked")
@@ -381,8 +433,6 @@ while running:
 
         # ---------- Mise à jour des capteurs et blocs activables ----------
 
-        activated_trigger_list = [0] # Liste réinitialisée
-
         for block in block_list:
             # Capteur
             if isinstance(block, Sensor):
@@ -400,6 +450,8 @@ while running:
             # Bloc activable
             if isinstance(block, TriggerableBlock):
                 block.activate(activated_trigger_list)
+
+        activated_trigger_list = [0] # Liste réinitialisée
 
     # ---------- Rendu ----------
 
@@ -437,7 +489,7 @@ while running:
     fps_text.update_text(new_text=f"FPS : {int(1 / dt)}")
 
 # Nettoyage
-main_1.save()
+current_level.save()
 pygame.quit()
 if drpc is not None:
     drpc.close()

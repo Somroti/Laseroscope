@@ -103,7 +103,7 @@ class Screen:
              coord[1] / 1000 * self.height))
 
     def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float],
-                  end_pos: tuple[float,float], opacity: int = 255, width = 2):
+                  end_pos: tuple[float,float], opacity: int = 255, width = 3):
         """ Dessine un segment en fonction de la hauteur de l'écran """
         
         pygame.draw.aaline(

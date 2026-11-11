@@ -17,13 +17,15 @@ class OpticalMedium(Block):
     def __init__(self, coord: tuple[float, float], angle: float, size: tuple, rgb_color: tuple[int,int,int], cauchys_coefficients: tuple[float, float]) -> None:
         super().__init__(coord, angle, "assets/textures/optical_medium.png", size)
 
-        self.rgb_color = pygame.Color(rgb_color)
+        self.rgb_color = rgb_color
+        self.type = "OpticalMedium"
+
         # Texture dynamique
         image = pygame.transform.scale(pygame.image.load(to_absolute_path(self.texture_path)).convert_alpha(), (150, 150))
         image_pixels = pygame.PixelArray(image)
-        image_pixels.replace((255,0,0), self.rgb_color)
-        image_pixels.replace((0,255,0), self.rgb_color + pygame.Color(25,25,25))
-        image_pixels.replace((0,0,255), self.rgb_color + pygame.Color(50,50,50))
+        image_pixels.replace((255,0,0), pygame.Color(self.rgb_color))
+        image_pixels.replace((0,255,0), pygame.Color(self.rgb_color) + pygame.Color(25,25,25))
+        image_pixels.replace((0,0,255), pygame.Color(self.rgb_color) + pygame.Color(50,50,50))
         del image_pixels
 
         self.image = pygame.Surface((self.a, self.b), pygame.SRCALPHA)
