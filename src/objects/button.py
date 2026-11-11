@@ -1,6 +1,6 @@
 """ Types de boutons """
 from objects.block import Block
-from objects.misc import screen
+from objects.misc import screen, to_absolute_path
 import pygame
 
 class UI(Block):
@@ -78,21 +78,29 @@ class TextEntryButton(Button):
 
 class Text(Button):
     """ Texte visible en jeu avec une taille et une methode de dessin"""
-    def __init__(self, coord: tuple[float, float], text: str, size: int, color: tuple) -> None:
+    def __init__(self, coord: tuple[float, float], text: str, size: int, color: tuple,
+                 font_path="assets/fonts/JetBrainsMono-Regular.ttf") -> None:
         self.text = text
         self.coord = coord
         self.size = size
         self.color = color
+        self.font_path = to_absolute_path(font_path)
 
-        self.font = pygame.font.Font(None, self.size) # Créer un objet de texte
+        self.font = pygame.font.Font(self.font_path, self.size) # Créer un objet de texte
         self.text_surface = self.font.render(self.text, True, self.color) # Créer la surface affichable
 
-    def update_text(self, new_text=None, new_color=None) -> None:
+    def update_text(self, new_text=None, new_color=None, new_font=None, new_size=None) -> None:
         """ Mettre à jour le texte avec du nouveau texte et/ou une nouvelle couleur """
         if new_text is not None:
             self.text = new_text
         if new_color is not None:
             self.color = new_color
+        if new_font is not None:
+            self.font_path = to_absolute_path(new_font)
+            self.font = pygame.font.Font(self.font_path, self.size)
+        if new_size is not None:
+            self.size = new_size
+            self.font = pygame.font.Font(self.font_path, self.size)
         self.text_surface = self.font.render(self.text, True, self.color) # Mettre à jour la surface
 
     def draw(self) -> None:
