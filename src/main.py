@@ -52,6 +52,7 @@ mode = 0 # Control : 0, Drag : 1, Build : 2
 text_entry_selected = None
 placing_block = None
 did_object_moved = True
+is_mouse_on_button = False
 
 left_pressed = False
 right_pressed = False
@@ -212,16 +213,17 @@ while running:
 
     # Selection d'un bloc
     for block in block_list:
-        if left_pressed or right_pressed:
-            if block.is_point_in_block(
-                    screen.get_real_mouse_pos()):
-                if mode == 1 and drag_selected_block is None:
-                    drag_selected_block = block
+        if not is_mouse_on_button:
+            if left_pressed or right_pressed:
+                if block.is_point_in_block(
+                        screen.get_real_mouse_pos()):
+                    if mode == 1 and drag_selected_block is None:
+                        drag_selected_block = block
+                    elif mode == 0:
+                        control_selected_block = block
+                        break
                 elif mode == 0:
-                    control_selected_block = block
-                    break
-            elif mode == 0:
-                control_selected_block = None
+                    control_selected_block = None
 
     # Appliquer le drag
     if drag_selected_block is not None:
@@ -236,10 +238,14 @@ while running:
     # ---------- Boutons ----------
 
     # Clic bouton
+    is_mouse_on_button = False
     for button in button_list:
         if button.is_point_in_block(
             screen.get_real_mouse_pos()):
+
             button.mouse_on = True
+            is_mouse_on_button = True
+
             if left_pressed:
                 button.click_changed(True)
             else:
@@ -259,22 +265,23 @@ while running:
 
     # ------- Placement des blocs dans l'éditeur -----
 
-    if left_pressed and mode == 2:
-        match placing_block:
-            case "Mirror":
-                block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
-            case "Plain Block":
-                block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
-            case "Bifacial Mirror":
-                block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
-            case "Laser Generator":
-                lg_color = Color.dict[input("Color?: ")]
-                t_id = int(input("Trigger ID?: "))
-                block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
-            case "Mirror Cube":
-                block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
-        left_pressed = False
-        did_object_moved = True
+    if not is_mouse_on_button:
+        if left_pressed and mode == 2:
+            match placing_block:
+                case "Mirror":
+                    block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
+                case "Plain Block":
+                    block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
+                case "Bifacial Mirror":
+                    block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
+                case "Laser Generator":
+                    lg_color = Color.dict[input("Color?: ")]
+                    t_id = int(input("Trigger ID?: "))
+                    block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
+                case "Mirror Cube":
+                    block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
+            left_pressed = False
+            did_object_moved = True
 
     # -------- Events Button --------
 
