@@ -29,10 +29,21 @@ class Button(Block):
 
         self.value = False
         self.hidden = False
+        self.mouse_on = False
 
     def click_changed(self, left_pressed: bool | None) -> None:
         """ Clic changé """
         self.value = left_pressed
+
+    def draw(self) -> None:
+        """ Se dessine """
+        if self.mouse_on:
+            size = self.a + 5, self.b + 5
+        else:
+            size = self.a, self.b
+
+        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y),
+                                    size, self.image, self.angle)
 
 class ToggleButton(Button):
     """ Bouton poussoir """

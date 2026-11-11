@@ -232,12 +232,14 @@ while running:
 
     # Clic bouton
     for button in button_list:
-        if left_pressed:
-            if button.is_point_in_block(
-                    screen.get_real_mouse_pos()):
+        if button.is_point_in_block(
+            screen.get_real_mouse_pos()):
+            button.mouse_on = True
+            if left_pressed:
                 button.click_changed(True)
         else:
             button.click_changed(False)
+            button.mouse_on = False
         # print(type(button), button.value)
 
         if isinstance(button, TextEntryButton):
