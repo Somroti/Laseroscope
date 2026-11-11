@@ -145,7 +145,7 @@ while running:
 
             # Changer de mode
             # Control : 0, Drag : 1, Build : 2
-            if event.key == pygame.K_o:
+            if event.key == pygame.K_LSHIFT:
                 mode += 1
                 if mode == 3:
                     mode = 0
