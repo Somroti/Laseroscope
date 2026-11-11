@@ -14,21 +14,22 @@ class PlainBlock(Block):
 # Bloc de milieu
 class OpticalMedium(Block):
     """ Milieu optique différent de l'air """
-    def __init__(self, coord: tuple[float, float], angle: float, size: tuple, rgb_colors: tuple[tuple[int,int,int], tuple[int,int,int]], cauchys_coefficients: tuple[float, float]) -> None:
+    def __init__(self, coord: tuple[float, float], angle: float, size: tuple, rgb_color: tuple[int,int,int], cauchys_coefficients: tuple[float, float]) -> None:
         super().__init__(coord, angle, "assets/textures/optical_medium.png", size)
 
-        self.rgb_colors = rgb_colors
+        self.rgb_color = pygame.Color(rgb_color)
         # Texture dynamique
-        image = pygame.transform.scale(pygame.image.load(to_absolute_path(self.texture_path)).convert_alpha(), (50, 50))
+        image = pygame.transform.scale(pygame.image.load(to_absolute_path(self.texture_path)).convert_alpha(), (150, 150))
         image_pixels = pygame.PixelArray(image)
-        image_pixels.replace((255,0,0), self.rgb_colors[0])
-        image_pixels.replace((0,255,0), self.rgb_colors[1])
+        image_pixels.replace((255,0,0), self.rgb_color)
+        image_pixels.replace((0,255,0), self.rgb_color + pygame.Color(25,25,25))
+        image_pixels.replace((0,0,255), self.rgb_color + pygame.Color(50,50,50))
         del image_pixels
 
         self.image = pygame.Surface((self.a, self.b), pygame.SRCALPHA)
-        for line in range(self.a // 50 + 1):
-            for column in range(self.b // 50 + 1):
-                self.image.blit(image, (line * 50, column * 50))
+        for line in range(self.a // 150 + 1):
+            for column in range(self.b // 150 + 1):
+                self.image.blit(image, (line * 150, column * 150))
 
         self.image.set_alpha(128)
 
@@ -49,16 +50,16 @@ class OpticalMedium(Block):
         """ Renvoie l'indice de réfraction du milieu à partir de la longueur d'onde de la lumière """
         return self.cauchys_coefficients[0] + (self.cauchys_coefficients[1] / (wavelength ** 2))
 
-    def set_size_and_colors(self, new_size: tuple[int, int], new_rgb_colors: tuple[tuple[int,int,int], tuple[int,int,int]]) -> None:
+    def set_size_and_colors(self, new_size: tuple[int, int], new_rgb_color: tuple[int,int,int]) -> None:
         """ Change la taille et change la texture car dynamique """
         self.a, self.b = new_size
-        self.rgb_colors = new_rgb_colors
+        self.rgb_color = new_rgb_color
 
         # Texture dynamique
         image = pygame.image.load(to_absolute_path(self.texture_path))
         image_pixels = pygame.PixelArray(image)
-        image_pixels.replace((255,0,0), self.rgb_colors[0])
-        image_pixels.replace((0,255,0), self.rgb_colors[1])
+        image_pixels.replace((255,0,0), self.rgb_color[0])
+        image_pixels.replace((0,255,0), self.rgb_color[1])
         del image_pixels
         
         self.image = pygame.Surface((self.a, self.b), pygame.SRCALPHA)
@@ -70,21 +71,21 @@ class OpticalMedium(Block):
 class DiamondMedium(OpticalMedium):
     """ Milieu: Diamant """
     def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, size, ((109, 228, 255), (155, 236, 255)), (2.39, 1.0e-14))
+        super().__init__(coord, angle, size, (109, 228, 255), (2.39, 1.0e-14))
         self.size = size
         self.type = "DiamondMedium"
 
 class GlassMedium(OpticalMedium):
     """ Milieu: Verre (verre le plus courant en optique) """
     def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, size, ((50, 50, 50), (10, 10, 10)), (1.522, 4.59e-15))
+        super().__init__(coord, angle, size, (200, 200, 200), (1.522, 4.59e-15))
         self.size = size
         self.type = "GlassMedium"
 
 class WaterMedium(OpticalMedium):
     """ Milieu: Eau """
     def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, size, ((100, 100, 230), (125, 125, 255)), (1.320, 5.191e-15))
+        super().__init__(coord, angle, size, (100, 100, 230), (1.320, 5.191e-15))
         self.size = size
         self.type = "WaterMedium"
 
