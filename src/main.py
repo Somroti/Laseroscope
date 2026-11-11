@@ -237,6 +237,8 @@ while running:
             button.mouse_on = True
             if left_pressed:
                 button.click_changed(True)
+            else:
+                button.click_changed(False)
         else:
             button.click_changed(False)
             button.mouse_on = False
