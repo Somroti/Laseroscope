@@ -65,8 +65,8 @@ class Color():
 
 class Screen:
     """ L'écran, tout simplement """
-    def __init__(self, width, height,
-                 background_path) -> None:
+    def __init__(self, width: int, height: int,
+                 background_path: str, grid_path: str) -> None:
         self.width = width
         self.height = height
         self.background_path = background_path
@@ -74,7 +74,12 @@ class Screen:
         self.window.set_alpha(None)
         self.image = pygame.image.load(to_absolute_path(self.background_path)).convert_alpha()
         pygame.display.set_caption("Laseroscope")
+
+        # Surface laser
         self.surf = pygame.Surface((1618, 1000), pygame.SRCALPHA)
+
+        # Grille
+        self.grid = pygame.image.load(to_absolute_path(grid_path)).convert_alpha()
 
     def update_size(self):
         """ Actualise la taille de la fenêtre """
@@ -121,12 +126,20 @@ class Screen:
         self.universal_drawing((0, 0), (1618, 1000), self.image)
     
     def reset_surface(self):
+        """ Vide la surface sur laquelle sont les lasers """
         self.surf = pygame.Surface((1618, 1000), pygame.SRCALPHA)
         
     def draw_lasers(self):
+        """ Dessine la surface sur laquelle sont les lasers (donc dessine les lasers aussi)"""
         self.universal_drawing((0, 0),
                                 (1618, 1000),
                                 self.surf)
+
+    def draw_grid(self):
+        """ Dessine la grille """
+        self.universal_drawing((0,0),
+                               (1618, 1000),
+                               self.grid)
         
     def draw_borders(self):
         """ Colore les bordures en noir pour forcer le format "rectangle d'or" """
@@ -139,4 +152,4 @@ class Screen:
 
 # Fenêtre
 # La fenêtre commence petite pour ne pas prendre tout l'écran
-screen = Screen(854, 480, "assets/textures/fond.png")
+screen = Screen(854, 480, "assets/textures/fond.png", "assets/textures/grid.png")

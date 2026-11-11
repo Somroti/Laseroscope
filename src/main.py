@@ -57,6 +57,7 @@ left_pressed = False
 right_pressed = False
 
 fullscreen = False
+grid_visible = False
 
 # Horloge
 clock = pygame.time.Clock()
@@ -137,6 +138,10 @@ while running:
                     screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
                                                             | pygame.DOUBLEBUF)
                     pygame.display.toggle_fullscreen()
+
+            # Afficher la grille
+            if event.key == pygame.K_LALT:
+                grid_visible = not grid_visible
 
             # Changer de mode
             # Control : 0, Drag : 1, Build : 2
@@ -393,6 +398,10 @@ while running:
 
     # Fond
     screen.draw()
+
+    # Grille
+    if grid_visible:
+        screen.draw_grid()
 
     # Lasers et blocs
     for laser in laser_list:
