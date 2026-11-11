@@ -78,14 +78,14 @@ class DiamondMedium(OpticalMedium):
 class GlassMedium(OpticalMedium):
     """ Milieu: Verre (verre le plus courant en optique) """
     def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, size, (200, 200, 200), (1.522, 4.59e-15))
+        super().__init__(coord, angle, size, (205, 205, 205), (1.522, 4.59e-15))
         self.size = size
         self.type = "GlassMedium"
 
 class WaterMedium(OpticalMedium):
     """ Milieu: Eau """
     def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, size, (100, 100, 230), (1.320, 5.191e-15))
+        super().__init__(coord, angle, size, (100, 150, 200), (1.320, 5.191e-15))
         self.size = size
         self.type = "WaterMedium"
 
