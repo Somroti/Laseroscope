@@ -50,7 +50,7 @@ button_editor_list = [
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
     Button((1500, 80), "assets/textures/edit.png", (90, 90), id=7),
-    Button((1500, 80), "assets/textures/mirror.png", (90, 90), id=100)
+    Button((1500, 80), "assets/textures/mirror.png", (90, 90), id=100, hidden=True)
     ]
 # Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
@@ -378,8 +378,6 @@ while running:
                         for b in button_list:
                             if b.id >= 100:
                                 b.hidden = True
-                            if b.id == 7:
-                                b.hidden = False
             
             # MENU PRINCIPAL
             elif current_screen == "main_menu":

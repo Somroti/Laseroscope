@@ -19,7 +19,7 @@ class UI(Block):
 class Button(Block):
     """ N'importe quel bouton
      Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False) -> None:
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
         self.sidebc.ignore = True
@@ -28,7 +28,7 @@ class Button(Block):
         self.id = id
 
         self.value = False
-        self.hidden = False
+        self.hidden = hidden
         self.mouse_on = False
 
     def click_changed(self, left_pressed: bool | None) -> None:
