@@ -36,7 +36,8 @@ button_main_menu_list = [
 # UI éditeur
 ui_editor_list = [
     # Fond d'éditeur : n'a pas de comportement
-    UI((810, 900), "assets/textures/editor_background.png", (1620, 220))
+    UI((810, 900), "assets/textures/editor_background.png", (1620, 220)),
+    UI((809, 400), "assets/textures/image.png", (1418, 700), id=2, hidden=True)
     ]
 button_editor_list = [
     # Boutons pour créer des objets
@@ -48,7 +49,8 @@ button_editor_list = [
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
-    Button((1500, 80), "assets/textures/edit.png", (90, 90), id=7)
+    Button((1500, 80), "assets/textures/edit.png", (90, 90), id=7),
+    Button((1500, 80), "assets/textures/mirror.png", (90, 90), id=100)
     ]
 # Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
@@ -325,6 +327,7 @@ while running:
 
     for button in button_list:
         if button.value:
+            # EDITEUR
             if current_screen == "editor":
                 match button.id:
                     # Placement de blocs
@@ -357,13 +360,37 @@ while running:
                                 button.set_image("assets/textures/drag_mode.png")
                             case 2:
                                 button.set_image("assets/textures/build_mode.png")
-
+                    
+                    case 7:
+                        if control_selected_block is not None:
+                            button.hidden = True
+                            for ui in ui_list:
+                                if ui.id == 2:
+                                    ui.hidden = False
+                            for b in button_list:
+                                if b.id >= 100:
+                                    b.hidden = False
+                    
+                    case 100:
+                        for ui in ui_list:
+                            if ui.id == 2:
+                                ui.hidden = True
+                        for b in button_list:
+                            if b.id >= 100:
+                                b.hidden = True
+                            if b.id == 7:
+                                b.hidden = False
+            
+            # MENU PRINCIPAL
             elif current_screen == "main_menu":
                 match button.id:
                     case 1:
                         pass
                     case 2:
                         current_screen = "editor"
+                        current_level = main_1
+                        current_level.load()
+                        block_list = current_level.block_list
                     case 3:
                         pass
                     case 4:
@@ -375,11 +402,16 @@ while running:
             print("Button Clicked")
     
     for b in button_list:
-        if b.id == 7:
-            if mode != 0:
-                b.hidden = True
-            else:
-                b.hidden = False
+        if current_screen == "editor":
+            if b.id == 7:
+                if mode == 0:
+                    if control_selected_block is None:
+                        b.hidden = True
+                    else:
+                        b.hidden = False
+                else:
+                    b.hidden = True
+                
   
 
     # ********** MISES À JOUR **********

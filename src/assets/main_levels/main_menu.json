@@ -108,6 +108,20 @@
             "type": "LaserGenerator",
             "color": "BLUE",
             "trigger_id": 5
+        },
+        {
+            "x": 1511.7502477700693,
+            "y": 164.5193260654113,
+            "angle": 270,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 511.00693756194255,
+            "y": 193.92963330029733,
+            "angle": 315,
+            "type": "Mirror"
         }
     ],
     "background_color": [
