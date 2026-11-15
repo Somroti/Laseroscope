@@ -9,6 +9,7 @@ from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import Color, screen, to_absolute_path
 from objects.level import Level
+import json
 
 # Initialisation pygame
 pygame.init()
@@ -90,19 +91,29 @@ clock = pygame.time.Clock()
 running = True
 
 # Initialisation Discord RPC
-if util.find_spec("pypresence", package=None):
+if util.find_spec("pypresence", package=None) and False:
     from objects.rich_presence import RPC
     drpc = RPC()
 else:
     drpc = None
 
-# Ouvrir les paramètres
-try:
+try: # Ouvrir les paramètres
     with open(to_absolute_path("user/settings.json"), "r") as f:
-        print("Hello settings")
-except FileNotFoundError:
-    with open(to_absolute_path("user/settings.json"), "x") as f:
-        f.write("{}")
+        settings = json.load(f)
+        start_on_fullscreen = settings["fullscreen"]
+except FileNotFoundError: # Créer un fichier de paramètres par défaut
+    with open(to_absolute_path("user/settings.json"), "w") as f:
+        json.dump({"fullscreen": False}, f, indent=4)
+
+# Appliquer les paramètres
+if start_on_fullscreen:
+    fullscreen = True
+    window_before_fullscreen = (screen.width, screen.height)
+    desktop_size = pygame.display.get_desktop_sizes()[0]
+    screen.width, screen.height = desktop_size[0], desktop_size[1]
+    screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                            | pygame.DOUBLEBUF)
+    pygame.display.toggle_fullscreen()
 
 # ---------- Boucle principale ----------
 while running:
