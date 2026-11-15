@@ -59,7 +59,22 @@ class Color():
     BLUE = {"rgb": (0,0,255),
             "wavelength": 4.6e-7,
             "name": "BLUE"}
-    COLORLIST = [RED, GREEN, BLUE]
+    CYAN = {"rgb": (0, 255, 255),
+            "wavelength": 4.7e-7,
+            "name": "CYAN"}
+    YELLOW = {"rgb": (255,255,0),
+              "wavelength": 5.8e-7,
+              "name": "YELLOW"}
+    INDIGO = {"rgb": (60, 0, 255),
+              "wavelength": 4.3e-7,
+              "name": "INDIGO"}
+    MAGENTA = {"rgb": (255, 0, 255),
+              "wavelength": 4.0e-7,
+              "name": "MAGENTA"}
+    ORANGE = {"rgb": (255, 119, 0),
+              "wavelength": 6.0e-7,
+              "name": "ORANGE"}
+    COLORLIST = [RED, GREEN, BLUE, CYAN, YELLOW, INDIGO, MAGENTA, ORANGE]
 
     dict = pygame.colordict.THECOLORS
 

@@ -54,7 +54,7 @@
             "y": 636.4583333333334,
             "angle": 120,
             "type": "LaserGenerator",
-            "color": "BLUE",
+            "color": "CYAN",
             "trigger_id": 0
         },
         {
