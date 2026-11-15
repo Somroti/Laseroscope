@@ -7,7 +7,7 @@ from objects.block_types import *
 from objects.button import *
 from objects.sound import Sound
 from objects.laser import Laser
-from objects.misc import Color, screen
+from objects.misc import Color, screen, to_absolute_path
 from objects.level import Level
 
 # Initialisation pygame
@@ -50,10 +50,10 @@ button_editor_list = [
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
-    Button((1500, 80), "assets/textures/edit.png", (90, 90), id=7),
-    Button((1500, 80), "assets/textures/mirror.png", (90, 90), id=100, hidden=True),
+    Button((1520, 80), "assets/textures/edit.png", (90, 90), id=7),
+    Button((1520, 80), "assets/textures/mirror.png", (90, 90), id=100, hidden=True),
     # Bouton save
-    Button((1518, 60), "assets/textures/save.png", (86, 86), id=8)
+    Button((1520, 180), "assets/textures/save.png", (90, 90), id=8)
     ]
 # Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
@@ -95,6 +95,14 @@ if util.find_spec("pypresence", package=None):
     drpc = RPC()
 else:
     drpc = None
+
+# Ouvrir les paramètres
+try:
+    with open(to_absolute_path("user/settings.json"), "r") as f:
+        print("Hello settings")
+except FileNotFoundError:
+    with open(to_absolute_path("user/settings.json"), "x") as f:
+        f.write("{}")
 
 # ---------- Boucle principale ----------
 while running:
