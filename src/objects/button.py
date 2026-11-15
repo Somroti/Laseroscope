@@ -47,8 +47,8 @@ class Button(Block):
 
 class ToggleButton(Button):
     """ Bouton poussoir """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
-        super().__init__(coord, texture_path, size, id)
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False) -> None:
+        super().__init__(coord, texture_path, size, id, hidden)
 
         self.was_clicked = False
 
@@ -61,8 +61,8 @@ class ToggleButton(Button):
 
 class TextEntryButton(Button):
     """ Entrée de texte """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0) -> None:
-        super().__init__(coord, texture_path, size, id)
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False) -> None:
+        super().__init__(coord, texture_path, size, id, hidden)
 
         self.was_clicked = False
         self.selected = False
@@ -89,13 +89,15 @@ class TextEntryButton(Button):
 
 class Text(Button):
     """ Texte visible en jeu avec une taille et une methode de dessin"""
-    def __init__(self, coord: tuple[float, float], text: str, size: int, color: tuple,
-                 font_path="assets/fonts/JetBrainsMono-Regular.ttf") -> None:
+    def __init__(self, coord: tuple[float, float], text: str, size: int, color: tuple, 
+                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf") -> None:
         self.text = text
         self.coord = coord
         self.size = size
         self.color = color
         self.font_path = to_absolute_path(font_path)
+        self.id = id
+        self.hidden = hidden
 
         self.font = pygame.font.Font(self.font_path, self.size) # Créer un objet de texte
         self.text_surface = self.font.render(self.text, True, self.color) # Créer la surface affichable

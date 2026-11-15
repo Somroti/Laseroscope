@@ -1,7 +1,7 @@
 """ Bloc de base """
 from math import sqrt, sin, cos, atan, radians
 from objects.line import Point, Side
-from objects.misc import screen, barycentric_formula, to_absolute_path
+from objects.misc import Color, screen, barycentric_formula, to_absolute_path
 from pygame.image import load
 
 # Bloc
@@ -161,8 +161,65 @@ class Block:
         self.set_sides()
 
     def set_image(self, new_image: str) -> None:
+        """ Permet de changer la texture """
         self.texture_path = new_image
         self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
+
+    def set_attribute_with_edit_interface(self, button_id: int, button_value: str) -> bool:
+        """ Permet de changer un attribut via le bouton EDIT"""
+        try:
+            match button_id:
+                case 101:
+                    self.x = float(button_value)
+                case 103:
+                    self.y = float(button_value)
+                case 105:
+                    self.angle = int(button_value) % 360
+                case 107:
+                    for color in Color.COLORLIST:
+                        if button_value == color["name"]:
+                            self.color = color
+            self.set_corners()
+            self.set_drawing_point()
+            self.set_sides()
+            return True
+
+        except ValueError:
+            return False
+
+        
+
+    def get_attribute_id_for_edit_interface(self) -> list[int]:
+        """ Renvoie la liste des id de boutons qui doivent apparaître,
+        car ils correspondent à des attributs """
+        list = [101, 102, 103, 104, 105, 106] # Coords xy + direction toujours là
+        dict = self.to_dict()
+        for attribute in dict:
+            match attribute:
+                case "color":
+                    list.append(107)
+                    list.append(108)
+                case "trigger_id":
+                    list.append(109)
+                    list.append(110)
+                case ["size"]:
+                    list.append(111)
+                    list.append(112)
+                    list.append(113)
+                    list.append(114)
+                case["rgb_color"]:
+                    list.append(115)
+                    list.append(116)
+                case["cauchys_coefficients"]:
+                    list.append(117)
+                    list.append(118)
+                case["coord2"]:
+                    list.append(119)
+                    list.append(120)
+                    list.append(121)
+                    list.append(122)
+        return list
+                    
 
     def draw(self) -> None:
         """ Se dessine """

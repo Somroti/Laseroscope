@@ -1,5 +1,6 @@
 """ La liste de blocs du jeu """
 import pygame
+from math import cos, sin, radians
 from objects.block import Block
 from objects.line import Point
 from objects.misc import to_absolute_path, screen
@@ -122,16 +123,25 @@ class Sensor(Block):
     """ Capteur """
     def __init__(self, coord: tuple[float, float], angle: float,
                  trigger_id: int) -> None:
-        super().__init__(coord, angle, "assets/textures/image.png", (64,64))
+        super().__init__(coord, angle, "assets/textures/sensor.png", (97, 34))
         self.sideab.ignore = True
-        self.sidebc.ignore = True
         self.sidecd.ignore = True
-        self.sideda.ignore = True
 
         self.activated = False
         self.trigger_id = trigger_id
 
         self.type = "Sensor"
+
+    def draw(self):
+        """ Se dessine """
+        image = self.image.copy()
+        if self.activated:
+            image_pixel = pygame.PixelArray(image)
+            image_pixel.replace((255, 0, 0), (0, 255, 0))
+            del image_pixel
+
+        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y),
+                                         (self.a, self.b), image, self.angle)
 
 # Blocs activables
 class TriggerableBlock(Block):

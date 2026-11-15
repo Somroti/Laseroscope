@@ -52,14 +52,40 @@ button_editor_list = [
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
     Button((1520, 80), "assets/textures/edit.png", (90, 90), id=7),
-    Button((1520, 80), "assets/textures/mirror.png", (90, 90), id=100, hidden=True),
+    Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True),
+    TextEntryButton((455, 130), "assets/textures/mirror.png", (90, 45), id=101, hidden=True), # x
+    Button((550, 130), "assets/textures/checkmark.png", (45, 45), id=102, hidden=True),
+    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # y
+    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
+    TextEntryButton((455, 230), "assets/textures/mirror.png", (90, 45), id=105, hidden=True), # color
+    Button((550, 230), "assets/textures/checkmark.png", (45, 45), id=106, hidden=True),
+    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # trigger_id
+    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
+    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # size: a
+    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
+    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # size: b
+    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
+    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # rgb
+    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
+    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # cauchi's coefficients
+    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
+    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # x2
+    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
+    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # y2
+    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
     # Bouton save
     Button((1520, 180), "assets/textures/save.png", (90, 90), id=8)
     ]
 # Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
 text_list = [
-    fps_text
+    fps_text,
+    Text((110, 105), "Position x:", 34, Color.dict["black"], id=101, hidden=True), # x
+    Text((420, 105), "", 34, Color.dict["black"], id=102, hidden=True),
+    Text((110, 155), "Position y:", 34, Color.dict["black"], id=103, hidden=True), # y
+    Text((420, 155), "", 34, Color.dict["black"], id=104, hidden=True),
+    Text((110, 205), "Defined color:", 34, Color.dict["black"], id=105, hidden=True), # color
+    Text((420, 205), "", 34, Color.dict["black"], id=106, hidden=True)
 ]
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
@@ -130,87 +156,88 @@ while running:
 
 
         # ---------- Détections des touches ----------
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_1:
-                music1.play(10)
-            if event.key == pygame.K_2:
-                music1.stop()
-            if event.key == pygame.K_3:
-                music2.play()
-            if event.key == pygame.K_4:
-                music2.stop()
+        if not text_entry_selected:
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_1:
+                    music1.play(10)
+                if event.key == pygame.K_2:
+                    music1.stop()
+                if event.key == pygame.K_3:
+                    music2.play()
+                if event.key == pygame.K_4:
+                    music2.stop()
 
-            # Translater un bloc (control)
-            if event.key == pygame.K_d and control_selected_block is not None:
-                control_selected_block.set_position((control_selected_block.x + 75, control_selected_block.y))
-                did_object_moved = True
-            if event.key == pygame.K_q and control_selected_block is not None:
-                control_selected_block.set_position((control_selected_block.x - 75, control_selected_block.y))
-                did_object_moved = True
-            if event.key == pygame.K_z and control_selected_block is not None:
-                control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 75))
-                did_object_moved = True
-            if event.key == pygame.K_s and control_selected_block is not None:
-                control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 75))
-                did_object_moved = True
+                # Translater un bloc (control)
+                if event.key == pygame.K_d and control_selected_block is not None:
+                    control_selected_block.set_position((control_selected_block.x + 75, control_selected_block.y))
+                    did_object_moved = True
+                if event.key == pygame.K_q and control_selected_block is not None:
+                    control_selected_block.set_position((control_selected_block.x - 75, control_selected_block.y))
+                    did_object_moved = True
+                if event.key == pygame.K_z and control_selected_block is not None:
+                    control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 75))
+                    did_object_moved = True
+                if event.key == pygame.K_s and control_selected_block is not None:
+                    control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 75))
+                    did_object_moved = True
 
-            # Tourner un bloc (control)
-            if event.key == pygame.K_a and control_selected_block is not None:
-                control_selected_block.set_angle((control_selected_block.angle + 45))
-                did_object_moved = True
-            if event.key == pygame.K_e and control_selected_block is not None:
-                control_selected_block.set_angle((control_selected_block.angle - 45))
-                did_object_moved = True
-            if event.key == pygame.K_c and control_selected_block is not None:
-                control_selected_block.set_angle(0)
-                did_object_moved = True
+                # Tourner un bloc (control)
+                if event.key == pygame.K_a and control_selected_block is not None:
+                    control_selected_block.set_angle((control_selected_block.angle + 45))
+                    did_object_moved = True
+                if event.key == pygame.K_e and control_selected_block is not None:
+                    control_selected_block.set_angle((control_selected_block.angle - 45))
+                    did_object_moved = True
+                if event.key == pygame.K_c and control_selected_block is not None:
+                    control_selected_block.set_angle(0)
+                    did_object_moved = True
 
-            # Fullscreen
-            if event.key == pygame.K_F11:
-                if fullscreen:
-                    fullscreen = False
-                    pygame.display.toggle_fullscreen()
-                    screen.width, screen.height = window_before_fullscreen
-                    screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
-                                                            | pygame.DOUBLEBUF)
-                else:
-                    fullscreen = True
-                    window_before_fullscreen = (screen.width, screen.height)
-                    desktop_size = pygame.display.get_desktop_sizes()[0]
-                    screen.width, screen.height = desktop_size[0], desktop_size[1]
-                    screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
-                                                            | pygame.DOUBLEBUF)
-                    pygame.display.toggle_fullscreen()
+                # Fullscreen
+                if event.key == pygame.K_F11:
+                    if fullscreen:
+                        fullscreen = False
+                        pygame.display.toggle_fullscreen()
+                        screen.width, screen.height = window_before_fullscreen
+                        screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                                                | pygame.DOUBLEBUF)
+                    else:
+                        fullscreen = True
+                        window_before_fullscreen = (screen.width, screen.height)
+                        desktop_size = pygame.display.get_desktop_sizes()[0]
+                        screen.width, screen.height = desktop_size[0], desktop_size[1]
+                        screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                                                | pygame.DOUBLEBUF)
+                        pygame.display.toggle_fullscreen()
 
-            # Afficher la grille
-            if current_screen == "editor":
-                if event.key == pygame.K_LALT:
-                    grid_visible = not grid_visible
+                # Afficher la grille
+                if current_screen == "editor":
+                    if event.key == pygame.K_LALT:
+                        grid_visible = not grid_visible
 
-            # Changer de mode
-            # Control : 0, Drag : 1, Build : 2
-            if event.key == pygame.K_LSHIFT:
-                mode += 1
-                if mode == 3:
-                    mode = 0
-                if mode != 0:
+                # Changer de mode
+                # Control : 0, Drag : 1, Build : 2
+                if event.key == pygame.K_LSHIFT:
+                    mode += 1
+                    if mode == 3:
+                        mode = 0
+                    if mode != 0:
+                        control_selected_block = None
+                    # Changer la texture
+                    for button in button_list:
+                        if button.id == 2:
+                            match mode:
+                                case 0:
+                                    button.set_image("assets/textures/control_mode.png")
+                                case 1:
+                                    button.set_image("assets/textures/drag_mode.png")
+                                case 2:
+                                    button.set_image("assets/textures/build_mode.png")
+
+                # Supprimer un bloc
+                if event.key == pygame.K_DELETE and control_selected_block is not None:
+                    block_list.remove(control_selected_block)
                     control_selected_block = None
-                # Changer la texture
-                for button in button_list:
-                    if button.id == 2:
-                        match mode:
-                            case 0:
-                                button.set_image("assets/textures/control_mode.png")
-                            case 1:
-                                button.set_image("assets/textures/drag_mode.png")
-                            case 2:
-                                button.set_image("assets/textures/build_mode.png")
-
-            # Supprimer un bloc
-            if event.key == pygame.K_DELETE and control_selected_block is not None:
-                block_list.remove(control_selected_block)
-                control_selected_block = None
-                did_object_moved = True
+                    did_object_moved = True
 
         # ---------- Entrée de texte de TextEntryButton ----------
         if text_entry_selected is not None:
@@ -259,18 +286,20 @@ while running:
             overlay = Overlay((0,0), 0, (1,1))
 
         # Selection d'un bloc
-        for block in block_list:
-            if not is_mouse_on_button:
-                if left_pressed or right_pressed:
-                    if block.is_point_in_block(
-                            screen.get_real_mouse_pos()):
-                        if mode == 1 and drag_selected_block is None:
-                            drag_selected_block = block
-                        elif mode == 0:
-                            control_selected_block = block
-                            break
-                    elif mode == 0:
-                        control_selected_block = None
+        for ui in ui_list:
+            if ui.id == 2 and ui.hidden: # Seulement si ui edit pas ouverte
+                for block in block_list:
+                    if not is_mouse_on_button:
+                        if left_pressed or right_pressed:
+                            if block.is_point_in_block(
+                                    screen.get_real_mouse_pos()):
+                                if mode == 1 and drag_selected_block is None:
+                                    drag_selected_block = block
+                                elif mode == 0:
+                                    control_selected_block = block
+                                    break
+                            elif mode == 0:
+                                control_selected_block = None
 
         # Appliquer le drag
         if drag_selected_block is not None:
@@ -345,6 +374,19 @@ while running:
     if current_screen == "main_menu" and was_mouse_on_button == is_mouse_on_button:
         did_object_moved = True
 
+    # ---------- Mise à jour des textes dans l'interface "EDIT" ----------
+    for ui in ui_list:
+        if ui.id == 2 and not ui.hidden:
+            for text in text_list:
+                for text_button in button_list:
+                    for validation_button in button_list:
+                        if text_button.id + 1 == text.id \
+                          and text_button.id + 1 == validation_button.id \
+                          and isinstance(text_button, TextEntryButton):
+                            text.update_text(text_button.value)
+                            if validation_button.value:
+                                control_selected_block.set_attribute_with_edit_interface(text_button.id, text_button.value)
+
     # -------- Events Button --------
 
     for button in button_list:
@@ -387,12 +429,16 @@ while running:
                         if control_selected_block is not None:
                             button.value = 0
                             button.hidden = True
+                            attribute_button_id_list = control_selected_block.get_attribute_id_for_edit_interface()
                             for ui in ui_list:
                                 if ui.id == 2:
                                     ui.hidden = False
                             for b in button_list:
-                                if b.id >= 100:
+                                if b.id == 100 or b.id in attribute_button_id_list:
                                     b.hidden = False
+                            for t in text_list:
+                                if t.id >= 100:
+                                    t.hidden = False
 
                     case 8: # Bouton save
                         current_level.save()
@@ -405,6 +451,9 @@ while running:
                         for b in button_list:
                             if b.id >= 100:
                                 b.hidden = True
+                        for t in text_list:
+                            if t.id >= 100:
+                                t.hidden = True
             
             # MENU PRINCIPAL
             elif current_screen == "main_menu":
@@ -526,19 +575,20 @@ while running:
 
     for block in block_list:
             block.draw()
-    for text in text_list:
-        text.draw()
 
     # Overlay par-dessus
     overlay.draw()
 
-    # UI, puis boutons puis fond
+    # UI, puis boutons, puis texte, puis fond
     for ui in ui_list:
         if not ui.hidden:
             ui.draw()
     for button in button_list:
         if not button.hidden:
             button.draw()
+    for text in text_list:
+        if not text.hidden:
+            text.draw()
     screen.draw_borders()
 
     # Fenêtre actualisée
