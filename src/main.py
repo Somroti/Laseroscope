@@ -19,6 +19,7 @@ music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
 main_menu = Level("assets/main_levels/main_menu.json")
+# Charger le menu principal
 current_level = main_menu # À modifier dynamiquement
 current_level.load()
 block_list = current_level.block_list
@@ -50,7 +51,9 @@ button_editor_list = [
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
     Button((1500, 80), "assets/textures/edit.png", (90, 90), id=7),
-    Button((1500, 80), "assets/textures/mirror.png", (90, 90), id=100, hidden=True)
+    Button((1500, 80), "assets/textures/mirror.png", (90, 90), id=100, hidden=True),
+    # Bouton save
+    Button((1518, 60), "assets/textures/save.png", (86, 86), id=8)
     ]
 # Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
@@ -327,7 +330,7 @@ while running:
 
     for button in button_list:
         if button.value:
-            # EDITEUR
+            # ÉDITEUR
             if current_screen == "editor":
                 match button.id:
                     # Placement de blocs
@@ -370,6 +373,9 @@ while running:
                             for b in button_list:
                                 if b.id >= 100:
                                     b.hidden = False
+
+                    case 8: # Bouton save
+                        current_level.save()
                     
                     case 100:
                         for ui in ui_list:
