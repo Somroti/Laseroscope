@@ -385,6 +385,7 @@ while running:
                     
                     case 7:
                         if control_selected_block is not None:
+                            button.value = 0
                             button.hidden = True
                             for ui in ui_list:
                                 if ui.id == 2:
@@ -397,6 +398,7 @@ while running:
                         current_level.save()
                     
                     case 100:
+                        button.value = 0
                         for ui in ui_list:
                             if ui.id == 2:
                                 ui.hidden = True
