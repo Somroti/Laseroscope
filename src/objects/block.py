@@ -176,12 +176,34 @@ class Block:
                 case 105:
                     self.angle = int(button_value) % 360
                 case 107:
+                    new_color = None
                     for color in Color.COLORLIST:
-                        if button_value == color["name"]:
-                            self.color = color
+                        if button_value.upper() == color["name"]:
+                            new_color = color
+                    if new_color is None:
+                        raise ValueError("Incorrect color, not in COLORLIST")
+                    self.color = new_color
+                case 109:
+                    self.trigger_id = int(button_value)
+                case 111:
+                    self.a = int(button_value)
+                case 113:
+                    self.b = int(button_value)
+                case 115:
+                    self.rgb_color = (int(button_value), self.rgb_color[1], self.rgb_color[2])
+                case 117:
+                    self.rgb_color = (self.rgb_color[0], int(button_value), self.rgb_color[2])
+                case 119:
+                    self.rgb_color = (self.rgb_color[0], self.rgb_color[1], int(button_value))
             self.set_corners()
             self.set_drawing_point()
             self.set_sides()
+
+            if self.type == "OpticalMedium" \
+              or self.type == "DiamondMedium" \
+              or self.type == "GlassMedium" \
+              or self.type == "WaterMedium":
+                self.set_size_and_colors((self.a, self.b), self.rgb_color)
             return True
 
         except ValueError:
@@ -192,33 +214,39 @@ class Block:
     def get_attribute_id_for_edit_interface(self) -> list[int]:
         """ Renvoie la liste des id de boutons qui doivent apparaître,
         car ils correspondent à des attributs """
-        list = [101, 102, 103, 104, 105, 106] # Coords xy + direction toujours là
-        dict = self.to_dict()
-        for attribute in dict:
+        returned_list = [101, 102, 103, 104, 105, 106] # Coords xy + direction toujours là
+        dict_attribute = self.to_dict()
+        for attribute in dict_attribute:
             match attribute:
                 case "color":
-                    list.append(107)
-                    list.append(108)
+                    returned_list.append(107)
+                    returned_list.append(108)
                 case "trigger_id":
-                    list.append(109)
-                    list.append(110)
-                case ["size"]:
-                    list.append(111)
-                    list.append(112)
-                    list.append(113)
-                    list.append(114)
-                case["rgb_color"]:
-                    list.append(115)
-                    list.append(116)
-                case["cauchys_coefficients"]:
-                    list.append(117)
-                    list.append(118)
-                case["coord2"]:
-                    list.append(119)
-                    list.append(120)
-                    list.append(121)
-                    list.append(122)
-        return list
+                    returned_list.append(109)
+                    returned_list.append(110)
+                case "size":
+                    returned_list.append(111)
+                    returned_list.append(112)
+                    returned_list.append(113)
+                    returned_list.append(114)
+                case "rgb_color":
+                    returned_list.append(115)
+                    returned_list.append(116)
+                    returned_list.append(117)
+                    returned_list.append(118)
+                    returned_list.append(119)
+                    returned_list.append(120)
+                case "cauchys_coefficients":
+                    returned_list.append(121)
+                    returned_list.append(122)
+                    returned_list.append(123)
+                    returned_list.append(124)
+                case "coord2":
+                    returned_list.append(125)
+                    returned_list.append(126)
+                    returned_list.append(127)
+                    returned_list.append(128)
+        return returned_list
                     
 
     def draw(self) -> None:

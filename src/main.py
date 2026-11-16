@@ -39,7 +39,7 @@ button_main_menu_list = [
 ui_editor_list = [
     # Fond d'éditeur : n'a pas de comportement
     UI((810, 900), "assets/textures/editor_background.png", (1620, 220)),
-    UI((809, 400), "assets/textures/image.png", (1418, 700), id=2, hidden=True)
+    UI((809, 400), "assets/textures/edit_interface.png", (1418, 700), id=2, hidden=True)
     ]
 button_editor_list = [
     # Boutons pour créer des objets
@@ -53,26 +53,6 @@ button_editor_list = [
     # Bouton d'édition
     Button((1520, 80), "assets/textures/edit.png", (90, 90), id=7),
     Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True),
-    TextEntryButton((455, 130), "assets/textures/mirror.png", (90, 45), id=101, hidden=True), # x
-    Button((550, 130), "assets/textures/checkmark.png", (45, 45), id=102, hidden=True),
-    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # y
-    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
-    TextEntryButton((455, 230), "assets/textures/mirror.png", (90, 45), id=105, hidden=True), # color
-    Button((550, 230), "assets/textures/checkmark.png", (45, 45), id=106, hidden=True),
-    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # trigger_id
-    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
-    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # size: a
-    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
-    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # size: b
-    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
-    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # rgb
-    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
-    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # cauchi's coefficients
-    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
-    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # x2
-    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
-    TextEntryButton((455, 180), "assets/textures/mirror.png", (90, 45), id=103, hidden=True), # y2
-    Button((550, 180), "assets/textures/checkmark.png", (45, 45), id=104, hidden=True),
     # Bouton save
     Button((1520, 180), "assets/textures/save.png", (90, 90), id=8)
     ]
@@ -80,16 +60,26 @@ button_editor_list = [
 fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
 text_list = [
     fps_text,
-    Text((110, 105), "Position x:", 34, Color.dict["black"], id=101, hidden=True), # x
-    Text((420, 105), "", 34, Color.dict["black"], id=102, hidden=True),
-    Text((110, 155), "Position y:", 34, Color.dict["black"], id=103, hidden=True), # y
-    Text((420, 155), "", 34, Color.dict["black"], id=104, hidden=True),
-    Text((110, 205), "Defined color:", 34, Color.dict["black"], id=105, hidden=True), # color
-    Text((420, 205), "", 34, Color.dict["black"], id=106, hidden=True)
+    Text((125, 105), "Position x:", 34, Color.dict["black"], id=101, hidden=True), # x
+    Text((125, 155), "Position y:", 34, Color.dict["black"], id=103, hidden=True), # y
+    Text((125, 205), "Direction:", 34, Color.dict["black"], id=105, hidden=True), # direction
+    Text((125, 255), "Defined color:", 34, Color.dict["black"], id=107, hidden=True), # color
+    Text((125, 305), "Trigger ID:", 34, Color.dict["black"], id=109, hidden=True), # trigger id
+    Text((125, 355), "Size a:", 34, Color.dict["black"], id=111, hidden=True), # sizea
+    Text((125, 405), "Size b:", 34, Color.dict["black"], id=113, hidden=True), # sizeb
+    Text((125, 455), "R color:", 34, Color.dict["black"], id=115, hidden=True), # r color
+    Text((125, 505), "G color:", 34, Color.dict["black"], id=117, hidden=True), # g color
+    Text((125, 555), "B color:", 34, Color.dict["black"], id=119, hidden=True), # b color
+    Text((125, 605), "Cauchy's coefficient A:", 34, Color.dict["black"], id=121, hidden=True), # cauchy's coefficients[0]
+    Text((125, 655), "Cauchy's coefficient B:", 34, Color.dict["black"], id=123, hidden=True), # cauchy's coefficients[1]
 ]
+for i in range(1, 15):
+    button_editor_list.append(TextEntryButton((455, 130 + (i-1) * 50), "assets/textures/text_box.png", (90, 45), id=i * 2 - 1 + 100, hidden=True))
+    button_editor_list.append(Button((550, 130 + (i-1) * 50), "assets/textures/checkmark.png", (45, 45), id=i * 2 + 100, hidden=True))
+    text_list.append(Text((418, 105 + (i-1) * 50), "", 34, Color.dict["black"], id=i * 2 + 100, hidden=True),)
+
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
-
 # Initialisation UI
 ui_list = ui_main_menu_list
 button_list = button_main_menu_list
@@ -124,11 +114,11 @@ else:
     drpc = None
 
 try: # Ouvrir les paramètres
-    with open(to_absolute_path("user/settings.json"), "r") as f:
+    with open(to_absolute_path("user/settings.json"), "r", encoding="utf-8") as f:
         settings = json.load(f)
         start_on_fullscreen = settings["fullscreen"]
 except FileNotFoundError: # Créer un fichier de paramètres par défaut
-    with open(to_absolute_path("user/settings.json"), "w") as f:
+    with open(to_absolute_path("user/settings.json"), "w", encoding="utf-8") as f:
         json.dump({"fullscreen": False}, f, indent=4)
 
 # Appliquer les paramètres
@@ -323,12 +313,7 @@ while running:
                     case "Bifacial Mirror":
                         block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
                     case "Laser Generator":
-                        lg_color = input("Color?: ")
-                        for color in Color.COLORLIST:
-                            if color["name"] == lg_color:
-                                lg_color = color
-                        t_id = int(input("Trigger ID?: "))
-                        block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, lg_color, t_id))
+                        block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, Color.RED, 0))
                     case "Mirror Cube":
                         block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
                 left_pressed = False
@@ -386,6 +371,7 @@ while running:
                             text.update_text(text_button.value)
                             if validation_button.value:
                                 control_selected_block.set_attribute_with_edit_interface(text_button.id, text_button.value)
+                                did_object_moved = True
 
     # -------- Events Button --------
 
@@ -539,6 +525,7 @@ while running:
 
         # ---------- Mise à jour des capteurs et blocs activables ----------
 
+        activated_trigger_list = [0] # Liste réinitialisée
         for block in block_list:
             # Capteur
             if isinstance(block, Sensor):
@@ -556,8 +543,6 @@ while running:
             # Bloc activable
             if isinstance(block, TriggerableBlock):
                 block.activate(activated_trigger_list)
-
-        activated_trigger_list = [0] # Liste réinitialisée
 
     # ---------- Rendu ----------
 

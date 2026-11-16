@@ -59,17 +59,19 @@ class OpticalMedium(Block):
         self.rgb_color = new_rgb_color
 
         # Texture dynamique
-        image = pygame.image.load(to_absolute_path(self.texture_path))
+        image = pygame.transform.scale(pygame.image.load(to_absolute_path(self.texture_path)).convert_alpha(), (150, 150))
         image_pixels = pygame.PixelArray(image)
-        image_pixels.replace((255,0,0), self.rgb_color[0])
-        image_pixels.replace((0,255,0), self.rgb_color[1])
+        image_pixels.replace((255,0,0), pygame.Color(self.rgb_color))
+        image_pixels.replace((0,255,0), pygame.Color(self.rgb_color) + pygame.Color(25,25,25))
+        image_pixels.replace((0,0,255), pygame.Color(self.rgb_color) + pygame.Color(50,50,50))
         del image_pixels
-        
-        self.image = pygame.Surface((self.a, self.b), pygame.SRCALPHA)
-        for line in range(self.b // 50 + 1):
-            for column in range(self.a // 50 + 1):
-                self.image.blit(image, (line, column))
 
+        self.image = pygame.Surface((self.a, self.b), pygame.SRCALPHA)
+        for line in range(self.a // 150 + 1):
+            for column in range(self.b // 150 + 1):
+                self.image.blit(image, (line * 150, column * 150))
+
+        self.image.set_alpha(128)
 
 class DiamondMedium(OpticalMedium):
     """ Milieu: Diamant """
@@ -180,7 +182,7 @@ class LaserGenerator(Block):
 class DisappearingBlock(TriggerableBlock):
     """ Bloc qui devient traversable """
     def __init__(self, coord: tuple[float, float], angle: float, trigger_id: int) -> None:
-        super().__init__(coord, angle, "assets/textures/plain_block.png", (128,128) ,trigger_id)
+        super().__init__(coord, angle, "assets/textures/disappearing_block.png", (128,128) ,trigger_id)
 
         self.type = "DisappearingBlock"
 
@@ -201,7 +203,7 @@ class MovingBlock(TriggerableBlock):
     """ Block qui bouge quand il est activé """
     def __init__(self, coord1: tuple[float, float], coord2: tuple[float, float],
                  angle: float, trigger_id: int) -> None:
-        super().__init__(coord1, angle, "assets/textures/laser_generator.png", (128,128),trigger_id)
+        super().__init__(coord1, angle, "assets/textures/moving_block.png", (128,128),trigger_id)
 
         self.coord1 = coord1
         self.coord2 = coord2
