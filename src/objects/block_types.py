@@ -185,6 +185,8 @@ class DisappearingBlock(TriggerableBlock):
         super().__init__(coord, angle, "assets/textures/disappearing_block.png", (128,128) ,trigger_id)
 
         self.type = "DisappearingBlock"
+        self.image_normal_path = "assets/textures/disappearing_block.png" # Image originale
+        self.image_transparent_path = "assets/textures/transparent_block.png" # Image transparente
 
     def activate(self, activated_trigger_list: list):
         """ S'active """
@@ -193,11 +195,13 @@ class DisappearingBlock(TriggerableBlock):
             self.sidebc.ignore = True
             self.sidecd.ignore = True
             self.sideda.ignore = True
+            self.set_image(self.image_transparent_path) # Changer pour la texture transparente
         else:
             self.sideab.ignore = False
             self.sidebc.ignore = False
             self.sidecd.ignore = False
             self.sideda.ignore = False
+            self.set_image(self.image_normal_path) # Changer pour la texture normale
 
 class MovingBlock(TriggerableBlock):
     """ Block qui bouge quand il est activé """

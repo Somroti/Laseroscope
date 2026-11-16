@@ -109,7 +109,7 @@ class Screen:
         """
         self.window.blit(
             pygame.transform.rotate(
-                pygame.transform.scale(
+                pygame.transform.smoothscale(
                     image,
                     (size[0] / 1618 * (self.height * 1.618),
                     size[1] / 1000 * self.height)),

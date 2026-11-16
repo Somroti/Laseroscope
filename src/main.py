@@ -106,20 +106,21 @@ clock = pygame.time.Clock()
 # Boucle principale
 running = True
 
-# Initialisation Discord RPC
-if util.find_spec("pypresence", package=None) and False:
-    from objects.rich_presence import RPC
-    drpc = RPC()
-else:
-    drpc = None
-
 try: # Ouvrir les paramètres
     with open(to_absolute_path("user/settings.json"), "r", encoding="utf-8") as f:
         settings = json.load(f)
         start_on_fullscreen = settings["fullscreen"]
+        want_rpc = settings["rpc"]
 except FileNotFoundError: # Créer un fichier de paramètres par défaut
     with open(to_absolute_path("user/settings.json"), "w", encoding="utf-8") as f:
-        json.dump({"fullscreen": False}, f, indent=4)
+        json.dump({"fullscreen": False, "rpc": False}, f, indent=4)
+
+# Initialisation Discord RPC
+if util.find_spec("pypresence", package=None) and want_rpc:
+    from objects.rich_presence import RPC
+    drpc = RPC()
+else:
+    drpc = None
 
 # Appliquer les paramètres
 if start_on_fullscreen:
