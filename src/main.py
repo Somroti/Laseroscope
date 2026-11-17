@@ -81,8 +81,10 @@ for i in range(14):
     if i > 11:
         x = 1293
         y = (i - 12) * 50
-    button_editor_list.append(TextEntryButton((x + 37, 130 + y), "assets/textures/text_box.png", (135, 45), id=(i+1) * 2 - 1 + 100, hidden=True))
-    button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png", (45, 45), id=(i+1) * 2 + 100, hidden=True))
+    button_editor_list.append(TextEntryButton((x + 37, 130 + y), "assets/textures/text_box.png", (135, 45),
+                                              id=(i+1) * 2 - 1 + 100, hidden=True))
+    button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png",
+                                     (45, 45), id=(i+1) * 2 + 100, hidden=True))
     text_list.append(Text((x - 20, 105 + y), "", 34, Color.dict["black"], id=(i+1) * 2 + 100, hidden=True),)
 
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
@@ -101,6 +103,7 @@ do_object_moved = True
 did_object_moved = False
 is_mouse_on_button = False
 current_screen = "main_menu"
+is_overlay_reseted = True
 
 left_pressed = False
 right_pressed = False
@@ -291,8 +294,11 @@ while running:
             overlay = Overlay((control_selected_block.x, control_selected_block.y),
                             control_selected_block.angle,
                             (control_selected_block.a, control_selected_block.b))
+            is_overlay_reseted = False
         else:
-            overlay = Overlay((0,0), 0, (1,1))
+            if not is_overlay_reseted:
+                overlay = Overlay((0,0), 0, (1,1))
+                is_overlay_reseted = True
 
         # Selection d'un bloc
         for ui in ui_list:
@@ -390,7 +396,8 @@ while running:
                           and isinstance(text_button, TextEntryButton):
                             text.update_text(text_button.value)
                             if validation_button.value:
-                                control_selected_block.set_attribute_with_edit_interface(text_button.id, text_button.value)
+                                control_selected_block.set_attribute_with_edit_interface(text_button.id,
+                                                                                         text_button.value)
                                 do_object_moved = True
 
     # -------- Events Button --------
@@ -435,7 +442,8 @@ while running:
                         if control_selected_block is not None:
                             button.value = 0
                             button.hidden = True
-                            attribute_button_id_list, attribute_dict = control_selected_block.get_attribute_id_for_edit_interface()
+                            attribute_button_id_list, attribute_dict = (
+                                control_selected_block.get_attribute_id_for_edit_interface())
                             for ui in ui_list:
                                 if ui.id == 2:
                                     ui.hidden = False

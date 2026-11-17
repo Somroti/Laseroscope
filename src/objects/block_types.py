@@ -226,3 +226,4 @@ class Overlay(Block):
     """ Surbrillance """
     def __init__(self, coord: tuple[float,float], angle: float, size: tuple) -> None:
         super().__init__(coord, angle, "assets/textures/overlay.png", size)
+        self.type = "Overlay"

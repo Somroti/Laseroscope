@@ -3,6 +3,7 @@ from math import sqrt, sin, cos, atan, radians
 from objects.line import Point, Side
 from objects.misc import Color, screen, barycentric_formula, to_absolute_path
 from pygame.image import load
+from objects.block_types import *
 
 # Bloc
 class Block:
@@ -172,7 +173,9 @@ class Block:
        
     def update_surface(self) -> None:
         """ Met à jour la surface en mémoire """
-        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+        if self.type != "Overlay":
+            self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+            print(f"Surface recreated for block {self.type}, {self.texture_path}")
 
     def set_attribute_with_edit_interface(self, button_id: int, button_value: str) -> bool:
         """ Permet de changer un attribut via le bouton EDIT"""
