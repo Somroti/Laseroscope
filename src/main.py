@@ -163,10 +163,7 @@ while running:
         if event.type == pygame.VIDEORESIZE:
             screen.update_size()
             update_zone_surfaces()
-            #for text in text_list:
-            #    text.update_surface()
             screen.update_surfaces()
-
 
         # ---------- Détections des touches ----------
         if not text_entry_selected:
