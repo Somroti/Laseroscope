@@ -47,7 +47,7 @@ def is_direction_superior(dir1: float, dir2: float) -> bool:
             return True
 
 
-class Color():
+class Color:
     """ Couleurs prédéfinies """
 
     RED = {"rgb": (255,0,0),
@@ -95,27 +95,33 @@ class Screen:
 
         # Grille
         self.grid = pygame.image.load(to_absolute_path(grid_path)).convert_alpha()
+        
+        self.update_surfaces()
 
     def update_size(self):
         """ Actualise la taille de la fenêtre """
         self.width = pygame.Surface.get_size(self.window)[0]
         self.height = pygame.Surface.get_size(self.window)[1]
 
-    def universal_drawing(self, coord: tuple[float,float], size: tuple,
-                          image, angle: float = 0):
+    def universal_drawing(self, coord: tuple[float,float], image: pygame.Surface) -> None:
         """ Dessin en fonction de la hauteur de l'écran:
         - pygame.transform.rotate(image, dir: int ou float) -> image        Tourne
         - pygame.transform.scale(image, size: tuple) -> image               Redimensionne
         """
         self.window.blit(
-            pygame.transform.rotate(
+            image,
+            (coord[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
+             coord[1] / 1000 * self.height))
+             
+    def get_surface(self, size: tuple, image: pygame.Surface,
+                        angle: float = 0) -> pygame.Surface:
+        return pygame.transform.rotate(
                 pygame.transform.smoothscale(
                     image,
                     (size[0] / 1618 * (self.height * 1.618),
                     size[1] / 1000 * self.height)),
-                angle),
-            (coord[0] / 1618 * (self.height * 1.618) + ((self.width - (self.height * 1.618)) / 2),
-             coord[1] / 1000 * self.height))
+                angle)
+            
 
     def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float],
                   end_pos: tuple[float,float], opacity: int = 255, width = 3):
@@ -129,6 +135,9 @@ class Screen:
             (end_pos[0],
              end_pos[1]),
             int(width))
+            
+    def update_surfaces(self):
+        self.laser_surf = self.get_surface((1618, 1000), self.surf)
         
 
     def get_real_mouse_pos(self):
@@ -138,7 +147,7 @@ class Screen:
 
     def draw(self):
         """ Se dessine (le fond) """
-        self.universal_drawing((0, 0), (1618, 1000), self.image)
+        self.universal_drawing((0, 0), self.image)
     
     def reset_surface(self):
         """ Vide la surface sur laquelle sont les lasers """
@@ -146,15 +155,11 @@ class Screen:
         
     def draw_lasers(self):
         """ Dessine la surface sur laquelle sont les lasers (donc dessine les lasers aussi)"""
-        self.universal_drawing((0, 0),
-                                (1618, 1000),
-                                self.surf)
+        self.universal_drawing((0, 0), self.laser_surf)
 
     def draw_grid(self):
         """ Dessine la grille """
-        self.universal_drawing((0,0),
-                               (1618, 1000),
-                               self.grid)
+        self.universal_drawing((0,0), self.grid)
         
     def draw_borders(self):
         """ Colore les bordures en noir pour forcer le format "rectangle d'or" """

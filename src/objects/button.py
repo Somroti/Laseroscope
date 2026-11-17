@@ -20,6 +20,7 @@ class Button(Block):
     """ N'importe quel bouton
      Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
     def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False) -> None:
+        self.mouse_on = False
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
         self.sidebc.ignore = True
@@ -29,21 +30,18 @@ class Button(Block):
 
         self.value = False
         self.hidden = hidden
-        self.mouse_on = False
 
     def click_changed(self, left_pressed: bool | None) -> None:
         """ Clic changé """
         self.value = left_pressed
 
-    def draw(self) -> None:
+    def update_surface(self) -> None:
         """ Se dessine """
         if self.mouse_on:
             size = self.a*1.01, self.b*1.01
         else:
             size = self.a, self.b
-
-        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y),
-                                    size, self.image, self.angle)
+        self.surface = screen.get_surface(size, self.image, self.angle)
 
 class ToggleButton(Button):
     """ Bouton poussoir """
@@ -120,4 +118,4 @@ class Text(Button):
         """ Dessiner le texte"""
         width, height = self.text_surface.get_size() # obtenir la longueur et la largeur du texte
 
-        screen.universal_drawing(self.coord, (width, height), self.text_surface)
+        screen.universal_drawing(self.coord, self.text_surface)

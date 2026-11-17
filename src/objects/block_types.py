@@ -35,6 +35,7 @@ class OpticalMedium(Block):
                 self.image.blit(image, (line * 150, column * 150))
 
         self.image.set_alpha(128)
+        self.update_surface()
 
         # Coefficients A et B de la loi de Cauchy simplifiée
         self.cauchys_coefficients = cauchys_coefficients
@@ -136,14 +137,13 @@ class Sensor(Block):
 
     def draw(self):
         """ Se dessine """
-        image = self.image.copy()
+        surface = self.surface.copy()
         if self.activated:
-            image_pixel = pygame.PixelArray(image)
+            image_pixel = pygame.PixelArray(surface)
             image_pixel.replace((255, 0, 0), (0, 255, 0))
             del image_pixel
 
-        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y),
-                                         (self.a, self.b), image, self.angle)
+        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y), surface)
 
 # Blocs activables
 class TriggerableBlock(Block):

@@ -131,6 +131,13 @@ if start_on_fullscreen:
     screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
                                             | pygame.DOUBLEBUF)
     pygame.display.toggle_fullscreen()
+    
+for block in block_list:
+    block.update_surface()
+for button in button_list:
+    button.update_surface()
+for ui in ui_list:
+    ui.update_surface()
 
 # ---------- Boucle principale ----------
 while running:
@@ -144,6 +151,15 @@ while running:
 
         if event.type == pygame.VIDEORESIZE:
             screen.update_size()
+            for block in block_list:
+                block.update_surface()
+            for button in button_list:
+                button.update_surface()
+            for ui in ui_list:
+                ui.update_surface()
+            #for text in text_list:
+            #    text.update_surface()
+            screen.update_surfaces()
 
 
         # ---------- Détections des touches ----------
@@ -264,8 +280,6 @@ while running:
 
     # ********** INTERACTIONS ÉDITEUR **********
     if current_screen == "editor":
-        ui_list = ui_editor_list
-        button_list = button_editor_list
         # ---------- Contrôles de blocs ----------
 
         # Surbrillance control_selected_block
@@ -346,6 +360,7 @@ while running:
             else:
                 button.click_changed(False)
                 button.mouse_on = False
+            button.update_surface()
             # print(type(button), button.value)
 
             if isinstance(button, TextEntryButton):
@@ -452,6 +467,12 @@ while running:
                         current_level = main_1
                         current_level.load()
                         block_list = current_level.block_list
+                        ui_list = ui_editor_list
+                        button_list = button_editor_list
+                        for b in button_list:
+                            b.update_surface()
+                        for ui in ui_list:
+                            ui.update_surface()
                     case 3:
                         pass
                     case 4:
@@ -557,10 +578,11 @@ while running:
     # Lasers et blocs
     for laser in laser_list:
         laser.draw()
+    screen.update_surfaces()
     screen.draw_lasers()
 
     for block in block_list:
-            block.draw()
+        block.draw()
 
     # Overlay par-dessus
     overlay.draw()

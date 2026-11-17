@@ -28,6 +28,9 @@ class Block:
         self.set_drawing_point()
         self.set_sides()
         self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
+        
+        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+        self.update_surface()
 
     def to_dict(self):
         dict_res = {"x": self.x, "y": self.y, "angle": self.angle, "type": self.type}
@@ -159,11 +162,16 @@ class Block:
         self.set_corners()
         self.set_drawing_point()
         self.set_sides()
+        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
 
     def set_image(self, new_image: str) -> None:
         """ Permet de changer la texture """
         self.texture_path = new_image
         self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
+        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+       
+    def update_surface(self):
+        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
 
     def set_attribute_with_edit_interface(self, button_id: int, button_value: str) -> bool:
         """ Permet de changer un attribut via le bouton EDIT"""
@@ -198,6 +206,7 @@ class Block:
             self.set_corners()
             self.set_drawing_point()
             self.set_sides()
+            self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
 
             if self.type == "OpticalMedium" \
               or self.type == "DiamondMedium" \
@@ -251,5 +260,4 @@ class Block:
 
     def draw(self) -> None:
         """ Se dessine """
-        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y),
-                                 (self.a, self.b), self.image, self.angle)
+        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y), self.surface)
