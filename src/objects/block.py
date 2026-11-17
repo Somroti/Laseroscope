@@ -162,15 +162,16 @@ class Block:
         self.set_corners()
         self.set_drawing_point()
         self.set_sides()
-        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+        self.update_surface()
 
     def set_image(self, new_image: str) -> None:
         """ Permet de changer la texture """
         self.texture_path = new_image
         self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
-        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+        self.update_surface()
        
-    def update_surface(self):
+    def update_surface(self) -> None:
+        """ Met à jour la surface en mémoire """
         self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
 
     def set_attribute_with_edit_interface(self, button_id: int, button_value: str) -> bool:
@@ -178,9 +179,15 @@ class Block:
         try:
             match button_id:
                 case 101:
-                    self.x = float(button_value)
+                    if self.type == "MovingBlock":
+                        self.coord1 = (float(button_value), self.coord1[1])
+                    else:
+                        self.x = float(button_value)
                 case 103:
-                    self.y = float(button_value)
+                    if self.type == "MovingBlock":
+                        self.coord1 = (self.coord1[0], float(button_value))
+                    else:
+                        self.y = float(button_value)
                 case 105:
                     self.angle = int(button_value) % 360
                 case 107:
@@ -203,16 +210,26 @@ class Block:
                     self.rgb_color = (self.rgb_color[0], int(button_value), self.rgb_color[2])
                 case 119:
                     self.rgb_color = (self.rgb_color[0], self.rgb_color[1], int(button_value))
+                case 121:
+                    self.cauchys_coefficients = (float(button_value), self.cauchys_coefficients[1])
+                case 123:
+                    self.cauchys_coefficients = (self.cauchys_coefficients[0], float(button_value))
+                case 125:
+                    self.coord2 = (float(button_value), self.coord2[1])
+                case 127:
+                    self.coord2 = (self.coord2[0], float(button_value))
+
+            if self.type == "OpticalMedium" \
+                or self.type == "DiamondMedium" \
+                or self.type == "GlassMedium" \
+                or self.type == "WaterMedium":
+                self.set_size_and_colors((self.a, self.b), self.rgb_color)
+
             self.set_corners()
             self.set_drawing_point()
             self.set_sides()
-            self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+            self.update_surface()
 
-            if self.type == "OpticalMedium" \
-              or self.type == "DiamondMedium" \
-              or self.type == "GlassMedium" \
-              or self.type == "WaterMedium":
-                self.set_size_and_colors((self.a, self.b), self.rgb_color)
             return True
 
         except ValueError:
@@ -224,38 +241,53 @@ class Block:
         """ Renvoie la liste des id de boutons qui doivent apparaître,
         car ils correspondent à des attributs """
         returned_list = [101, 102, 103, 104, 105, 106] # Coords xy + direction toujours là
+        if self.type == "MovingBlock":
+            returned_dict = {101: self.coord1[0], 103: self.coord1[1], 105: self.angle}
+        else:
+            returned_dict = {101: self.x, 103: self.y, 105: self.angle}
         dict_attribute = self.to_dict()
         for attribute in dict_attribute:
             match attribute:
                 case "color":
                     returned_list.append(107)
                     returned_list.append(108)
+                    returned_dict[107] = self.color["name"]
                 case "trigger_id":
                     returned_list.append(109)
                     returned_list.append(110)
+                    returned_dict[109] = self.trigger_id
                 case "size":
                     returned_list.append(111)
                     returned_list.append(112)
+                    returned_dict[111] = self.a
                     returned_list.append(113)
                     returned_list.append(114)
+                    returned_dict[113] = self.b
                 case "rgb_color":
                     returned_list.append(115)
                     returned_list.append(116)
+                    returned_dict[115] = self.rgb_color[0]
                     returned_list.append(117)
                     returned_list.append(118)
+                    returned_dict[117] = self.rgb_color[1]
                     returned_list.append(119)
                     returned_list.append(120)
+                    returned_dict[119] = self.rgb_color[2]
                 case "cauchys_coefficients":
                     returned_list.append(121)
                     returned_list.append(122)
+                    returned_dict[121] = self.cauchys_coefficients[0]
                     returned_list.append(123)
                     returned_list.append(124)
+                    returned_dict[123] = self.cauchys_coefficients[1]
                 case "coord2":
                     returned_list.append(125)
                     returned_list.append(126)
+                    returned_dict[125] = self.coord2[0]
                     returned_list.append(127)
                     returned_list.append(128)
-        return returned_list
+                    returned_dict[127] = self.coord2[1]
+        return returned_list, returned_dict
                     
 
     def draw(self) -> None:

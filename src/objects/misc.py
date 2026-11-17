@@ -87,11 +87,11 @@ class Screen:
         self.background_path = background_path
         self.window = pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE | pygame.DOUBLEBUF)
         self.window.set_alpha(None)
-        self.image = pygame.image.load(to_absolute_path(self.background_path)).convert_alpha()
+        self.background_image = pygame.image.load(to_absolute_path(self.background_path)).convert_alpha()
         pygame.display.set_caption("Laseroscope")
 
         # Surface laser
-        self.surf = pygame.Surface((1618, 1000), pygame.SRCALPHA)
+        self.laser_image = pygame.Surface((1618, 1000), pygame.SRCALPHA)
 
         # Grille
         self.grid = pygame.image.load(to_absolute_path(grid_path)).convert_alpha()
@@ -115,6 +115,7 @@ class Screen:
              
     def get_surface(self, size: tuple, image: pygame.Surface,
                         angle: float = 0) -> pygame.Surface:
+        """ Renvoie la surface à garder en mémoire, qui est redimentionnée et tournée correctement """
         return pygame.transform.rotate(
                 pygame.transform.smoothscale(
                     image,
@@ -128,7 +129,7 @@ class Screen:
         """ Dessine un segment en fonction de la hauteur de l'écran """
         
         pygame.draw.aaline(
-            self.surf,
+            self.laser_image,
             (color[0], color[1], color[2], int(opacity)),
             (start_pos[0],
              start_pos[1]),
@@ -136,10 +137,11 @@ class Screen:
              end_pos[1]),
             int(width))
             
-    def update_surfaces(self):
-        self.laser_surf = self.get_surface((1618, 1000), self.surf)
+    def update_surfaces(self) -> None:
+        """ Met à jour les surfaces en mémoire """
+        self.background_surf = self.get_surface((1618, 1000), self.background_image)
+        self.laser_surf = self.get_surface((1618, 1000), self.laser_image)
         
-
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """
         return ((pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618),
@@ -147,11 +149,11 @@ class Screen:
 
     def draw(self):
         """ Se dessine (le fond) """
-        self.universal_drawing((0, 0), self.image)
+        self.universal_drawing((0, 0), self.background_surf)
     
     def reset_surface(self):
         """ Vide la surface sur laquelle sont les lasers """
-        self.surf = pygame.Surface((1618, 1000), pygame.SRCALPHA)
+        self.laser_image = pygame.Surface((1618, 1000), pygame.SRCALPHA)
         
     def draw_lasers(self):
         """ Dessine la surface sur laquelle sont les lasers (donc dessine les lasers aussi)"""

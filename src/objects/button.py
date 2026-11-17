@@ -36,7 +36,7 @@ class Button(Block):
         self.value = left_pressed
 
     def update_surface(self) -> None:
-        """ Se dessine """
+        """ Met à jour la surface en mémoire """
         if self.mouse_on:
             size = self.a*1.01, self.b*1.01
         else:
@@ -85,7 +85,7 @@ class TextEntryButton(Button):
         else:
             self.value += char
 
-class Text(Button):
+class Text:
     """ Texte visible en jeu avec une taille et une methode de dessin"""
     def __init__(self, coord: tuple[float, float], text: str, size: int, color: tuple, 
                  id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf") -> None:

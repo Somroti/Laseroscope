@@ -126,24 +126,24 @@ class Sensor(Block):
     """ Capteur """
     def __init__(self, coord: tuple[float, float], angle: float,
                  trigger_id: int) -> None:
+        self.activated = False
         super().__init__(coord, angle, "assets/textures/sensor.png", (97, 34))
         self.sideab.ignore = True
         self.sidecd.ignore = True
 
-        self.activated = False
+        
         self.trigger_id = trigger_id
 
         self.type = "Sensor"
 
-    def draw(self):
+    def update_surface(self):
         """ Se dessine """
-        surface = self.surface.copy()
+        temp_surface = self.image.copy()
         if self.activated:
-            image_pixel = pygame.PixelArray(surface)
+            image_pixel = pygame.PixelArray(temp_surface)
             image_pixel.replace((255, 0, 0), (0, 255, 0))
             del image_pixel
-
-        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y), surface)
+        self.surface = screen.get_surface((self.a, self.b), temp_surface, self.angle)
 
 # Blocs activables
 class TriggerableBlock(Block):
