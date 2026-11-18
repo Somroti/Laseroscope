@@ -152,8 +152,8 @@ class Screen:
         
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """
-        return ((pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618),
-                pygame.mouse.get_pos()[1] * 1000 / self.height)
+        return (round((pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618), 2),
+                round(pygame.mouse.get_pos()[1] * 1000 / self.height, 2))
 
     def draw(self):
         """ Se dessine (le fond) """

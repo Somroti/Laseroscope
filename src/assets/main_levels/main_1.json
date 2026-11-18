@@ -2,38 +2,38 @@
     "name": "Main 1",
     "block_list": [
         {
-            "x": 1099.625,
-            "y": 605.2083333333334,
+            "x": 1099.6,
+            "y": 605.2,
             "direction": 60,
             "type": "LaserGenerator",
             "color": "BLUE",
             "trigger_id": 2
         },
         {
-            "x": 1091.2916666666665,
-            "y": 102.08333333333337,
+            "x": 1091.2,
+            "y": 102.08,
             "direction": 40,
             "type": "LaserGenerator",
             "color": "MAGENTA",
             "trigger_id": 1
         },
         {
-            "x": 904.8333333333334,
-            "y": 120.83333333333333,
+            "x": 904.83,
+            "y": 120.83,
             "direction": 310,
             "type": "Sensor",
             "trigger_id": 1
         },
         {
-            "x": 936.7199621570483,
-            "y": 389.78240302743615,
+            "x": 936.71,
+            "y": 389.78,
             "direction": 230,
             "type": "Sensor",
             "trigger_id": 2
         },
         {
-            "x": 234.73320719016087,
-            "y": 665.0898770104068,
+            "x": 234.73,
+            "y": 665.08,
             "direction": 260,
             "type": "DisappearingBlock",
             "trigger_id": 1
@@ -50,16 +50,16 @@
             ]
         },
         {
-            "x": 118.37500000000009,
-            "y": 361.4583333333333,
+            "x": 118.37,
+            "y": 361.45,
             "direction": 100,
             "type": "LaserGenerator",
             "color": "RED",
             "trigger_id": 0
         },
         {
-            "x": 1070.0,
-            "y": 295.0,
+            "x": 1069.97,
+            "y": 283.46,
             "direction": 90,
             "type": "Mirror"
         },
@@ -74,8 +74,8 @@
             ]
         },
         {
-            "x": 685.7502365184484,
-            "y": 90.72847682119203,
+            "x": 685.75,
+            "y": 90.72,
             "direction": 105,
             "type": "GlassMedium",
             "size": [
@@ -84,8 +84,8 @@
             ]
         },
         {
-            "x": 1263.1666666666667,
-            "y": 385.4166666666667,
+            "x": 1261.19,
+            "y": 415.07,
             "direction": 255,
             "type": "WaterMedium",
             "size": [
@@ -94,52 +94,46 @@
             ]
         },
         {
-            "x": 798.5833333333334,
-            "y": 887.5,
-            "direction": 0,
-            "type": "MirrorCube"
-        },
-        {
-            "x": 668.035004730369,
-            "y": 654.9432355723746,
+            "x": 668.0,
+            "y": 654.94,
             "direction": 135,
             "type": "LaserGenerator",
             "color": "ORANGE",
             "trigger_id": 0
         },
         {
-            "x": 933.8761149653121,
-            "y": 660.0594648166501,
+            "x": 910.24,
+            "y": 629.92,
             "direction": 225,
             "type": "LaserGenerator",
             "color": "MAGENTA",
             "trigger_id": 0
         },
         {
-            "x": 594.2412488174078,
-            "y": 448.1788079470199,
+            "x": 594.24,
+            "y": 448.17,
             "direction": 45,
             "type": "LaserGenerator",
             "color": "GREEN",
             "trigger_id": 0
         },
         {
-            "x": 918.1532639545885,
-            "y": 284.50804162724694,
+            "x": 918.15,
+            "y": 284.5,
             "direction": 315,
             "type": "LaserGenerator",
             "color": "BLUE",
             "trigger_id": 0
         },
         {
-            "x": 355.5704824976349,
-            "y": 662.2516556291391,
+            "x": 355.57,
+            "y": 662.25,
             "direction": 180,
             "type": "PlainBlock"
         },
         {
-            "x": 1403.1343424787135,
-            "y": 609.2715231788079,
+            "x": 1390.55,
+            "y": 611.92,
             "direction": 235,
             "type": "OpticalMedium",
             "size": [
@@ -157,8 +151,8 @@
             ]
         },
         {
-            "x": 430.0109018830524,
-            "y": 186.595639246779,
+            "x": 430.01,
+            "y": 186.59,
             "direction": 180,
             "type": "Mirror"
         }
