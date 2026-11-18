@@ -176,7 +176,6 @@ class Block:
     def update_surface(self) -> None:
         """ Met à jour la surface en mémoire """
         self.surface = screen.get_surface((self.a, self.b), self.image, self.direction, antialiasing=self.antialiased)
-        print(f"Surface recreated for block {self.type}, {self.texture_path}")
 
     def set_attribute_with_edit_interface(self, button_id: int, button_value: str) -> bool:
         """ Permet de changer un attribut via le bouton EDIT"""
