@@ -16,11 +16,11 @@ class Laser(Line):
     - côté source ignoré
     - milieu actuel (None: air)
     """
-    def __init__(self, coord: tuple[float,float], angle: float, color: dict = Color.RED, source: Side = None, intensity: float = 20000, actual_medium: Block | None = None) -> None:
-        self.angle = angle % 360
+    def __init__(self, coord: tuple[float,float], direction: float, color: dict = Color.RED, source: Side = None, intensity: float = 20000, actual_medium: Block | None = None) -> None:
+        self.direction = direction % 360
 
-        super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_angle_and_point()
-        self.set_equation_from_angle_and_point(angle, Point(coord[0], coord[1]), True)
+        super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_direction_and_point()
+        self.set_equation_from_direction_and_point(direction, Point(coord[0], coord[1]), True)
         self.end = None
 
         # Côté source, ignoré pour éviter les bugs à cause de l'imprécision des flottants
@@ -95,14 +95,14 @@ class Laser(Line):
             do_refraction = False
             # RÉFLEXION (si présente)
             if side.reflective:
-                #    (side.angle + 180) - (self.angle + 180) + side.angle
-                # =  2 * side.angle - self.angle
-                # Et (side.angle + 90) - (self.angle + 180) + side.angle + 90
-                # =  2 * side.angle - self.angle
+                #    (side.direction + 180) - (self.direction + 180) + side.direction
+                # =  2 * side.direction - self.direction
+                # Et (side.direction + 90) - (self.direction + 180) + side.direction + 90
+                # =  2 * side.direction - self.direction
 
-                # angle -> angle "ABSOLU" du laser (interprété par le programme pour l'affichage: direction)
-                # != i1 ou i2 etc -> angles "RELATIFS" (pour les maths: écartement)
-                angle = 2 * side.angle - self.angle
+                # direction -> direction
+                # != i1 ou i2 etc -> écartement
+                direction = 2 * side.direction - self.direction
 
                 # Miroir: réflexion TOTALE
                 if not isinstance(block, OpticalMedium):
@@ -121,22 +121,22 @@ class Laser(Line):
                         n1 = block.get_refraction_index(self.wavelength)
                         n2 = 1 # Approximation de l'air
 
-                    # print(self.angle, side.angle)
-                    if (self.angle + 180) % 360 == (side.angle + 90) % 360 or (self.angle + 180) % 360 == (side.angle - 90) % 360:
+                    # print(self.direction, side.direction)
+                    if (self.direction + 180) % 360 == (side.direction + 90) % 360 or (self.direction + 180) % 360 == (side.direction - 90) % 360:
                         i1 = 0
-                    elif is_direction_superior((self.angle + 180) % 360, side.angle):
-                        if is_direction_superior((self.angle + 180) % 360, (side.angle + 90) % 360):
-                            i1 = ((self.angle + 180) % 360 - (side.angle + 90) % 360) % 360
+                    elif is_direction_superior((self.direction + 180) % 360, side.direction):
+                        if is_direction_superior((self.direction + 180) % 360, (side.direction + 90) % 360):
+                            i1 = ((self.direction + 180) % 360 - (side.direction + 90) % 360) % 360
                         else:
-                            i1 = ((side.angle + 90) % 360 - (self.angle + 180) % 360) % 360
+                            i1 = ((side.direction + 90) % 360 - (self.direction + 180) % 360) % 360
                     else:
-                        if is_direction_superior((self.angle + 180) % 360, (side.angle - 90) % 360):
-                            i1 = ((self.angle + 180) % 360 - (side.angle - 90) % 360) % 360
+                        if is_direction_superior((self.direction + 180) % 360, (side.direction - 90) % 360):
+                            i1 = ((self.direction + 180) % 360 - (side.direction - 90) % 360) % 360
                         else:
-                            i1 = ((side.angle - 90) % 360 - (self.angle + 180) % 360) % 360
+                            i1 = ((side.direction - 90) % 360 - (self.direction + 180) % 360) % 360
                     # print(i1)
 
-                    # Angle limite, par défaut inexistant
+                    # angle limite, par défaut inexistant
                     ilim = 1000 # Valeur abusée (pas de ilim)
                     if n2/n1 < 1: # Condition d'existence
                         #     sin(ilim) = n2 / n1
@@ -177,7 +177,7 @@ class Laser(Line):
 
                 # print(f"Réflexion {reflection_intensity}")
                 if 1000 <= reflection_intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort))
-                    added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, reflection_intensity, medium))
+                    added_lasers.append(Laser((end.x, end.y), direction % 360, self.color, side, reflection_intensity, medium))
 
                 if side.refractive and do_refraction:
                     # RÉFRACTION (si présente)
@@ -187,18 +187,18 @@ class Laser(Line):
                     refraction_intensity = self.intensity - reflection_intensity
 
                     if i1 == 0:
-                        angle = self.angle
+                        direction = self.direction
                         refraction_intensity = self.intensity
-                    elif is_direction_superior((self.angle + 180) % 360, side.angle):
-                        if is_direction_superior((self.angle + 180) % 360, (side.angle - 90) % 360):
-                            angle = side.angle - 90 - i2
+                    elif is_direction_superior((self.direction + 180) % 360, side.direction):
+                        if is_direction_superior((self.direction + 180) % 360, (side.direction - 90) % 360):
+                            direction = side.direction - 90 - i2
                         else:
-                            angle = side.angle - 90 + i2
+                            direction = side.direction - 90 + i2
                     else:
-                        if is_direction_superior((self.angle + 180) % 360, (side.angle + 90) % 360):
-                            angle = side.angle + 90 - i2
+                        if is_direction_superior((self.direction + 180) % 360, (side.direction + 90) % 360):
+                            direction = side.direction + 90 - i2
                         else:
-                            angle = side.angle + 90 + i2
+                            direction = side.direction + 90 + i2
 
                     if self.actual_medium is None:
                         medium = block
@@ -207,7 +207,7 @@ class Laser(Line):
 
                     # print(f"Réfraction {refraction_intensity}")
                     if 1000 <= refraction_intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort)
-                        added_lasers.append(Laser((end.x, end.y), angle % 360, self.color, side, refraction_intensity, medium))
+                        added_lasers.append(Laser((end.x, end.y), direction % 360, self.color, side, refraction_intensity, medium))
 
                 # print(n1, n2, i1, ilim)
         return added_lasers

@@ -4,7 +4,7 @@
         {
             "x": 1135.39545884579,
             "y": 88.93093661305582,
-            "angle": 325,
+            "direction": 325,
             "type": "LaserGenerator",
             "color": "RED",
             "trigger_id": 1
@@ -12,7 +12,7 @@
         {
             "x": 133.5033112582782,
             "y": 246.92526017029329,
-            "angle": 65,
+            "direction": 65,
             "type": "LaserGenerator",
             "color": "BLUE",
             "trigger_id": 2
@@ -20,7 +20,7 @@
         {
             "x": 211.08136234626303,
             "y": 831.5988647114475,
-            "angle": 120,
+            "direction": 120,
             "type": "LaserGenerator",
             "color": "GREEN",
             "trigger_id": 3
@@ -28,7 +28,7 @@
         {
             "x": 1341.639545884579,
             "y": 897.8240302743613,
-            "angle": 225,
+            "direction": 225,
             "type": "LaserGenerator",
             "color": "RED",
             "trigger_id": 4
@@ -36,7 +36,7 @@
         {
             "x": 809,
             "y": 350,
-            "angle": 0,
+            "direction": 0,
             "type": "DiamondMedium",
             "size": [
                 600,
@@ -46,7 +46,7 @@
         {
             "x": 649,
             "y": 650,
-            "angle": 0,
+            "direction": 0,
             "type": "GlassMedium",
             "size": [
                 275,
@@ -56,7 +56,7 @@
         {
             "x": 969,
             "y": 650,
-            "angle": 0,
+            "direction": 0,
             "type": "WaterMedium",
             "size": [
                 275,
@@ -66,7 +66,7 @@
         {
             "x": 809,
             "y": 800,
-            "angle": 0,
+            "direction": 0,
             "type": "OpticalMedium",
             "size": [
                 600,
@@ -85,7 +85,7 @@
         {
             "x": 809,
             "y": 500,
-            "angle": 0,
+            "direction": 0,
             "type": "OpticalMedium",
             "size": [
                 600,
@@ -104,7 +104,7 @@
         {
             "x": 1495.8495742667928,
             "y": 424.7871333964049,
-            "angle": 315,
+            "direction": 315,
             "type": "LaserGenerator",
             "color": "BLUE",
             "trigger_id": 5
@@ -112,7 +112,7 @@
         {
             "x": 1511.7502477700693,
             "y": 164.5193260654113,
-            "angle": 270,
+            "direction": 270,
             "type": "LaserGenerator",
             "color": "RED",
             "trigger_id": 0
@@ -120,7 +120,7 @@
         {
             "x": 511.00693756194255,
             "y": 193.92963330029733,
-            "angle": 315,
+            "direction": 315,
             "type": "Mirror"
         }
     ],

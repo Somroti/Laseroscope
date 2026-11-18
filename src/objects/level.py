@@ -23,34 +23,34 @@ class Level:
         for block in block_list:
             match block["type"]:
                 case "Mirror":
-                    new_block_list.append(Mirror((block["x"], block["y"]), block["angle"]))
+                    new_block_list.append(Mirror((block["x"], block["y"]), block["direction"]))
                 case "BifacialMirror":
-                    new_block_list.append(BifacialMirror((block["x"], block["y"]), block["angle"]))
+                    new_block_list.append(BifacialMirror((block["x"], block["y"]), block["direction"]))
                 case "MirrorCube":
-                    new_block_list.append(MirrorCube((block["x"], block["y"]), block["angle"]))
+                    new_block_list.append(MirrorCube((block["x"], block["y"]), block["direction"]))
                 case "Sensor":
-                    new_block_list.append(Sensor((block["x"], block["y"]), block["angle"], block["trigger_id"]))
+                    new_block_list.append(Sensor((block["x"], block["y"]), block["direction"], block["trigger_id"]))
                 case "LaserGenerator":
                     for i in Color.COLORLIST:
                         if i["name"] == block["color"]:
                             color = i
-                    new_block_list.append(LaserGenerator((block["x"], block["y"]), block["angle"], color, block["trigger_id"]))
+                    new_block_list.append(LaserGenerator((block["x"], block["y"]), block["direction"], color, block["trigger_id"]))
                 case "DisappearingBlock":
                     new_block_list.append(DisappearingBlock((block["x"], block["y"]),
-                                                            block["angle"], block["trigger_id"]))
+                                                            block["direction"], block["trigger_id"]))
                 case "MovingBlock":
                     new_block_list.append(MovingBlock((block["x"], block["y"]), block["coord2"],
-                                                      block["angle"], block["trigger_id"]))
+                                                      block["direction"], block["trigger_id"]))
                 case "PlainBlock":
-                    new_block_list.append(PlainBlock((block["x"], block["y"]), block["angle"]))
+                    new_block_list.append(PlainBlock((block["x"], block["y"]), block["direction"]))
                 case "DiamondMedium":
-                    new_block_list.append(DiamondMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
+                    new_block_list.append(DiamondMedium((block["x"], block["y"]), block["direction"], tuple(block["size"])))
                 case "GlassMedium":
-                    new_block_list.append(GlassMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
+                    new_block_list.append(GlassMedium((block["x"], block["y"]), block["direction"], tuple(block["size"])))
                 case "WaterMedium":
-                    new_block_list.append(WaterMedium((block["x"], block["y"]), block["angle"], tuple(block["size"])))
+                    new_block_list.append(WaterMedium((block["x"], block["y"]), block["direction"], tuple(block["size"])))
                 case "OpticalMedium":
-                    new_block_list.append(OpticalMedium((block["x"], block["y"]), block["angle"],
+                    new_block_list.append(OpticalMedium((block["x"], block["y"]), block["direction"],
                                                         tuple(block["size"]), tuple(block["rgb_color"]), tuple(block["cauchys_coefficients"])))
 
         self.block_list = new_block_list[:]

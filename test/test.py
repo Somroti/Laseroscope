@@ -73,50 +73,50 @@ assert laser_collision_points[2].y == 640.9966909047771
 assert laser_collision_points[3].x == 717.2578026024012
 assert laser_collision_points[3].y == 742.7421973975989
 
-# Calcul d'angle des lignes corrects
+# Calcul d'direction des lignes corrects
 line1 = Line(None, 10, True)
-assert line1.angle == 0
+assert line1.direction == 0
 line2 = Line(0, 0, False)
-assert line2.angle == 270
+assert line2.direction == 270
 line3 = Line(1, 0, True)
-assert line3.angle == 45
+assert line3.direction == 45
 line4 = Line(-0.5, 0, False)
-assert line4.angle == 296.565051177078
+assert line4.direction == 296.565051177078
 line5 = Line(1000, 0, False)
-assert line5.angle == 180.0572957604145
+assert line5.direction == 180.0572957604145
 
-assert laser1.angle == 44
+assert laser1.direction == 44
 
-assert block1.sideab.angle == 0
-assert block1.sidebc.angle == 270
-assert block1.sidecd.angle == 180
-assert block1.sideda.angle == 90
+assert block1.sideab.direction == 0
+assert block1.sidebc.direction == 270
+assert block1.sidecd.direction == 180
+assert block1.sideda.direction == 90
 
-assert block2.sideab.angle == 225
-assert block2.sidebc.angle == 135
-assert block2.sidecd.angle == 45
-assert block2.sideda.angle == 315
+assert block2.sideab.direction == 225
+assert block2.sidebc.direction == 135
+assert block2.sidecd.direction == 45
+assert block2.sideda.direction == 315
 
 # Calcul des coefficients directeurs corrects
 line6 = Line(None, None, True)
-line6.set_slope_from_angle(45)
+line6.set_slope_from_direction(45)
 assert isclose(1, line6.slope)
 
 # Réflexion correcte
 laser_list = [Laser((350,70), 16)]
 block_list = [Mirror((500,500), 45)]
 new_laser = laser_list[0].test_collision(block_list)[0]
-assert new_laser.angle == 254
+assert new_laser.direction == 254
 
 laser_list = [Laser((0,0), 20)]
 block_list = [Mirror((200,500), 15)]
 new_laser = laser_list[0].test_collision(block_list)[0]
-assert new_laser.angle == 190
+assert new_laser.direction == 190
 
 laser_list = [Laser((0,0), 80)]
 block_list = [Mirror((550,100), 90)]
 new_laser = laser_list[0].test_collision(block_list)[0]
-assert new_laser.angle == 280
+assert new_laser.direction == 280
 
 # Réflexion 2 miroirs correcte
 
@@ -129,7 +129,7 @@ def laser_collision(block_list: list[Block]) -> list[Laser]:
     for block in block_list:
         if isinstance(block, LaserGenerator):
             # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
-            laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.angle, block.color, block.sidebc, 20000))
+            laser_list.append(Laser((block.generator_point.x, block.generator_point.y), block.direction, block.color, block.sidebc, 20000))
 
     waiting_lasers = []
     for laser in laser_list:
@@ -142,7 +142,7 @@ def laser_collision(block_list: list[Block]) -> list[Laser]:
             added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
             for added_laser in added_lasers:
                 waiting_lasers.append(added_laser)
-                # print(added_laser.angle)
+                # print(added_laser.direction)
             # print(added_lasers)
 
             if len(waiting_lasers) != 0:
@@ -168,9 +168,9 @@ block_list = [Mirror((942.3333333333334, 722.9166666666666), 250),
               ]
 laser_list = laser_collision(block_list)
 
-assert laser_list[0].angle == 20
-assert laser_list[1].angle == 270
-assert laser_list[2].angle == 50
+assert laser_list[0].direction == 20
+assert laser_list[1].direction == 270
+assert laser_list[2].direction == 50
 
 # Test réfraction
 block_list = [LaserGenerator((500, 400), 45, Color.BLUE, 0),
@@ -178,9 +178,9 @@ block_list = [LaserGenerator((500, 400), 45, Color.BLUE, 0),
               ]
 laser_list = laser_collision(block_list)
 
-assert laser_list[0].angle == 45
-assert laser_list[1].angle == 315
-# print(laser_list[2].angle)
-assert laser_list[2].angle == 73.13463347005134
+assert laser_list[0].direction == 45
+assert laser_list[1].direction == 315
+# print(laser_list[2].direction)
+assert laser_list[2].direction == 73.13463347005134
 
 print("Test OK")

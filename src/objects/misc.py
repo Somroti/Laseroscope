@@ -114,7 +114,7 @@ class Screen:
              coord[1] / 1000 * self.height))
              
     def get_surface(self, size: tuple, image: pygame.Surface,
-                        angle: float = 0, antialiasing=True) -> pygame.Surface:
+                        direction: float = 0, antialiasing=True) -> pygame.Surface:
         """ Renvoie la surface à garder en mémoire, qui est redimensionnée et tournée correctement """
         if antialiasing:
             return pygame.transform.rotate(
@@ -122,13 +122,13 @@ class Screen:
                         image,
                         (size[0] / 1618 * (self.height * 1.618),
                         size[1] / 1000 * self.height)),
-                    angle)
+                    direction)
         return pygame.transform.rotate(
             pygame.transform.scale(
                 image,
                 (size[0] / 1618 * (self.height * 1.618),
                  size[1] / 1000 * self.height)),
-            angle)
+            direction)
             
 
     def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float],
@@ -172,7 +172,7 @@ class Screen:
         self.universal_drawing((0,0), self.grid_surf)
         
     def draw_borders(self):
-        """ Colore les bordures en noir pour forcer le format "rectangle d'or" """
+        """ Colore les bordures en noir pour forcer le format "rectdirection d'or" """
         pygame.draw.rect(self.window, (0,0,0), pygame.Rect((0, 0), (((self.width - (self.height * 1.618)) / 2),
                                                                     self.height)))
         pygame.draw.rect(self.window, (0,0,0), pygame.Rect((self.width - ((self.width - (self.height * 1.618))

@@ -41,7 +41,7 @@ class Button(Block):
             size = self.a*1.01, self.b*1.01
         else:
             size = self.a, self.b
-        self.surface = screen.get_surface(size, self.image, self.angle)
+        self.surface = screen.get_surface(size, self.image, self.direction)
 
 class ToggleButton(Button):
     """ Bouton poussoir """

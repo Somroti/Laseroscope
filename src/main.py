@@ -205,13 +205,13 @@ while running:
 
                 # Tourner un bloc (control)
                 if event.key == pygame.K_a and control_selected_block is not None:
-                    control_selected_block.set_angle((control_selected_block.angle + 45))
+                    control_selected_block.set_direction((control_selected_block.direction + 45))
                     do_object_moved = True
                 if event.key == pygame.K_e and control_selected_block is not None:
-                    control_selected_block.set_angle((control_selected_block.angle - 45))
+                    control_selected_block.set_direction((control_selected_block.direction - 45))
                     do_object_moved = True
                 if event.key == pygame.K_c and control_selected_block is not None:
-                    control_selected_block.set_angle(0)
+                    control_selected_block.set_direction(0)
                     do_object_moved = True
 
                 # Fullscreen
@@ -302,7 +302,7 @@ while running:
         if control_selected_block is not None and old_selected_block != control_selected_block:
             old_selected_block = control_selected_block
             overlay.set_attributes((control_selected_block.x, control_selected_block.y),
-                            control_selected_block.angle,
+                            control_selected_block.direction,
                             (control_selected_block.a, control_selected_block.b))
             is_overlay_reset = False
         else:
@@ -332,7 +332,7 @@ while running:
                 drag_selected_block.set_position(screen.get_real_mouse_pos())
                 do_object_moved = True
             if right_pressed:
-                drag_selected_block.set_angle(drag_selected_block.angle + 5)
+                drag_selected_block.set_direction(drag_selected_block.direction + 5)
                 do_object_moved = True
 
 
@@ -536,7 +536,7 @@ while running:
                 if block.trigger_id in activated_trigger_list:
                     # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
                     laser_list.append(Laser((block.generator_point.x, block.generator_point.y),
-                                            block.angle, block.color, block.sidebc, 20000))
+                                            block.direction, block.color, block.sidebc, 20000))
 
         waiting_lasers = []
         for laser in laser_list:
@@ -549,7 +549,7 @@ while running:
                 added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
                 for added_laser in added_lasers:
                     waiting_lasers.append(added_laser)
-                    # print(added_laser.angle)
+                    # print(added_laser.direction)
                 # print(added_lasers)
 
                 if len(waiting_lasers) != 0:

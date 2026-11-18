@@ -34,8 +34,8 @@ class Line:
         self.go_right = go_right
         self.start = start
         self.end = end
-        self.angle = 0
-        self.update_angle()
+        self.direction = 0
+        self.update_direction()
 
     def __eq__(self, other) -> bool:
             if isinstance(other, Line):
@@ -46,33 +46,33 @@ class Line:
                         and self.end == other.end)
             return False
 
-    def update_angle(self) -> None:
-        """ Met à jour l'angle de la ligne """
+    def update_direction(self) -> None:
+        """ Met à jour l'direction de la ligne """
         if self.slope is None: # Vertical
             if self.go_right:
-                self.angle = 0
+                self.direction = 0
             else:
-                self.angle = 180
+                self.direction = 180
 
         elif self.slope == 0:  # Horizontal
             if self.go_right:
-                self.angle = 90
+                self.direction = 90
             else:
-                self.angle = 270
+                self.direction = 270
 
         else:
             if 0 < self.slope:
                 if self.go_right:
-                    self.angle = degrees(atan(1 / self.slope))
+                    self.direction = degrees(atan(1 / self.slope))
                 else:
-                    self.angle = degrees(atan(1 / self.slope)) + 180
+                    self.direction = degrees(atan(1 / self.slope)) + 180
             else:
                 if self.go_right:
-                    self.angle = degrees(atan(-self.slope)) + 90
+                    self.direction = degrees(atan(-self.slope)) + 90
                 else:
-                    self.angle = degrees(atan(-self.slope)) + 270
+                    self.direction = degrees(atan(-self.slope)) + 270
 
-        self.angle = self.angle % 360
+        self.direction = self.direction % 360
 
     def is_in_range(self, x: float, y: float) -> bool:
         """ Vérifie que x soit bien sur la ligne """
@@ -138,30 +138,30 @@ class Line:
             return Point(x, y)
         return None
 
-    def set_slope_from_angle(self, angle: float) -> None:
-        """ Trouve le coefficient directeur de la droite en fonction d'un angle
-        Précondition: angle >= 0 """
-        assert angle >= 0
+    def set_slope_from_direction(self, direction: float) -> None:
+        """ Trouve le coefficient directeur de la droite en fonction d'un direction
+        Précondition: direction >= 0 """
+        assert direction >= 0
 
-        if 0 <= angle < 180:
+        if 0 <= direction < 180:
             self.go_right = True # En bas considéré à droite
         else:
             self.go_right = False # En haut considéré à gauche
 
-        match angle:
-            case angle if 0 < angle < 90 or 180 < angle < 270:
-                self.slope = 1 / tan(radians(angle % 90))
-            case angle if 90 < angle < 180 or 270 < angle < 360:
-                self.slope = -tan(radians(angle % 90))
+        match direction:
+            case direction if 0 < direction < 90 or 180 < direction < 270:
+                self.slope = 1 / tan(radians(direction % 90))
+            case direction if 90 < direction < 180 or 270 < direction < 360:
+                self.slope = -tan(radians(direction % 90))
             case 90 | 270:
                 self.slope = 0
             case 0 | 180:
                 self.slope = None
 
-    def set_equation_from_angle_and_point(self, angle: float, point: Point, is_ray = False) -> None:
-        """ Trouve l'équation de droite en fonction de la position d'un angle et d'un point lui appartenant """
-        self.set_slope_from_angle(angle)
-        self.angle = angle % 360
+    def set_equation_from_direction_and_point(self, direction: float, point: Point, is_ray = False) -> None:
+        """ Trouve l'équation de droite en fonction de la position d'un direction et d'un point lui appartenant """
+        self.set_slope_from_direction(direction)
+        self.direction = direction % 360
 
         if self.slope is not None:
             self.y_intercept = point.y - (self.slope * point.x)
@@ -195,7 +195,7 @@ class Line:
             self.start = point1
             self.end = point2
 
-        self.update_angle()
+        self.update_direction()
 
 class Side(Line):
     """ Côté, réfléchissant ou non """

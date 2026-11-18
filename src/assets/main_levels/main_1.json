@@ -4,7 +4,7 @@
         {
             "x": 1099.625,
             "y": 605.2083333333334,
-            "angle": 60,
+            "direction": 60,
             "type": "LaserGenerator",
             "color": "BLUE",
             "trigger_id": 2
@@ -12,7 +12,7 @@
         {
             "x": 1091.2916666666665,
             "y": 102.08333333333337,
-            "angle": 40,
+            "direction": 40,
             "type": "LaserGenerator",
             "color": "MAGENTA",
             "trigger_id": 1
@@ -20,28 +20,28 @@
         {
             "x": 904.8333333333334,
             "y": 120.83333333333333,
-            "angle": 310,
+            "direction": 310,
             "type": "Sensor",
             "trigger_id": 1
         },
         {
             "x": 936.7199621570483,
             "y": 389.78240302743615,
-            "angle": 230,
+            "direction": 230,
             "type": "Sensor",
             "trigger_id": 2
         },
         {
             "x": 234.73320719016087,
             "y": 665.0898770104068,
-            "angle": 260,
+            "direction": 260,
             "type": "DisappearingBlock",
             "trigger_id": 1
         },
         {
             "x": 100.0,
             "y": 600.0,
-            "angle": 0,
+            "direction": 0,
             "type": "MovingBlock",
             "trigger_id": 1,
             "coord2": [
@@ -52,21 +52,21 @@
         {
             "x": 118.37500000000009,
             "y": 361.4583333333333,
-            "angle": 100,
+            "direction": 100,
             "type": "LaserGenerator",
             "color": "RED",
             "trigger_id": 0
         },
         {
-            "x": 1070.1163670766318,
-            "y": 295.4351939451277,
-            "angle": 90,
+            "x": 1070.0,
+            "y": 295.0,
+            "direction": 90,
             "type": "Mirror"
         },
         {
             "x": 301.0,
             "y": 462.0,
-            "angle": 146,
+            "direction": 146,
             "type": "DiamondMedium",
             "size": [
                 100,
@@ -76,7 +76,7 @@
         {
             "x": 685.7502365184484,
             "y": 90.72847682119203,
-            "angle": 105,
+            "direction": 105,
             "type": "GlassMedium",
             "size": [
                 200,
@@ -86,7 +86,7 @@
         {
             "x": 1263.1666666666667,
             "y": 385.4166666666667,
-            "angle": 255,
+            "direction": 255,
             "type": "WaterMedium",
             "size": [
                 500,
@@ -96,13 +96,13 @@
         {
             "x": 798.5833333333334,
             "y": 887.5,
-            "angle": 0,
+            "direction": 0,
             "type": "MirrorCube"
         },
         {
             "x": 668.035004730369,
             "y": 654.9432355723746,
-            "angle": 135,
+            "direction": 135,
             "type": "LaserGenerator",
             "color": "ORANGE",
             "trigger_id": 0
@@ -110,7 +110,7 @@
         {
             "x": 933.8761149653121,
             "y": 660.0594648166501,
-            "angle": 225,
+            "direction": 225,
             "type": "LaserGenerator",
             "color": "MAGENTA",
             "trigger_id": 0
@@ -118,7 +118,7 @@
         {
             "x": 594.2412488174078,
             "y": 448.1788079470199,
-            "angle": 45,
+            "direction": 45,
             "type": "LaserGenerator",
             "color": "GREEN",
             "trigger_id": 0
@@ -126,7 +126,7 @@
         {
             "x": 918.1532639545885,
             "y": 284.50804162724694,
-            "angle": 315,
+            "direction": 315,
             "type": "LaserGenerator",
             "color": "BLUE",
             "trigger_id": 0
@@ -134,13 +134,13 @@
         {
             "x": 355.5704824976349,
             "y": 662.2516556291391,
-            "angle": 180,
+            "direction": 180,
             "type": "PlainBlock"
         },
         {
             "x": 1403.1343424787135,
             "y": 609.2715231788079,
-            "angle": 235,
+            "direction": 235,
             "type": "OpticalMedium",
             "size": [
                 300,
@@ -159,7 +159,7 @@
         {
             "x": 430.0109018830524,
             "y": 186.595639246779,
-            "angle": 180,
+            "direction": 180,
             "type": "Mirror"
         }
     ],

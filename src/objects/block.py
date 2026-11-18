@@ -9,18 +9,18 @@ from objects.block_types import *
 class Block:
     """ Bloc dans la grille:
     - coordonnées au centre du bloc
-    - angle par lequel le bloc est tourné
+    - direction vers laquelle le bloc est orienté
     - texture renseignée avec son chemin relatif
     - taille a et b
     """
-    def __init__(self, coord: tuple[float,float], angle: float, texture_path: str,
+    def __init__(self, coord: tuple[float,float], direction: float, texture_path: str,
                  size: tuple, antialiased=True) -> None:
         self.trigger_id = None
         self.color = None
         self.type = None
         self.x = coord[0]
         self.y = coord[1]
-        self.angle = angle % 360
+        self.direction = direction % 360
         self.a = size[0]
         self.b = size[1]
         self.texture_path = texture_path
@@ -31,11 +31,12 @@ class Block:
         self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
         self.antialiased = antialiased
         
-        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+        self.surface = screen.get_surface((self.a, self.b), self.image, self.direction)
         self.update_surface()
 
     def to_dict(self):
-        dict_res = {"x": self.x, "y": self.y, "angle": self.angle, "type": self.type}
+        """ Renvoie un dictionnaire des attributs du bloc """
+        dict_res = {"x": self.x, "y": self.y, "direction": self.direction, "type": self.type}
         if self.type == "LaserGenerator":
             dict_res["color"] = self.color["name"]
 
@@ -60,7 +61,7 @@ class Block:
     def set_corners(self) -> None:
         """ Trouve les coordonnées des 4 coins du rectangle """
         # Grosse formule, voir schéma de la mort.png
-        alpha = (360 - self.angle) % 360
+        alpha = (360 - self.direction) % 360
         L = sqrt((self.a / 2) ** 2 + (self.b / 2 ) ** 2)
         beta = radians(alpha) + atan((self.a / 2) / (self.b / 2))
         l1 = L * sin(beta)
@@ -130,13 +131,13 @@ class Block:
                 or (point.y == self.drawing_point.y and point.x < self.drawing_point.x):
                 self.drawing_point = point.copy()
 
-        match self.angle:
+        match self.direction:
             case 0:
                 self.drawing_point = self.pointd
-            case self.angle if 0 < 360 - self.angle < 90 or 180 < 360 - self.angle < 270:
-                self.drawing_point.x -= self.b * abs(sin(radians(360 - self.angle)))
-            case self.angle if 90 < 360 - self.angle < 180 or 270 < 360 - self.angle < 360:
-                self.drawing_point.x -= self.a * abs(cos(radians(360 - self.angle)))
+            case self.direction if 0 < 360 - self.direction < 90 or 180 < 360 - self.direction < 270:
+                self.drawing_point.x -= self.b * abs(sin(radians(360 - self.direction)))
+            case self.direction if 90 < 360 - self.direction < 180 or 270 < 360 - self.direction < 360:
+                self.drawing_point.x -= self.a * abs(cos(radians(360 - self.direction)))
 
     def is_point_in_block(self, mouse_coords: tuple[float,float]) -> bool:
         """ Permet de calculer si un point est dans le bloc
@@ -158,9 +159,9 @@ class Block:
         self.set_drawing_point()
         self.set_sides()
 
-    def set_angle(self, new_angle: float) -> None:
-        """ Permet de changer l'angle d'un bloc"""
-        self.angle = new_angle % 360
+    def set_direction(self, new_direction: float) -> None:
+        """ Permet de changer la direction d'un bloc"""
+        self.direction = new_direction % 360
         self.set_corners()
         self.set_drawing_point()
         self.set_sides()
@@ -174,7 +175,7 @@ class Block:
        
     def update_surface(self) -> None:
         """ Met à jour la surface en mémoire """
-        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle, antialiasing=self.antialiased)
+        self.surface = screen.get_surface((self.a, self.b), self.image, self.direction, antialiasing=self.antialiased)
         print(f"Surface recreated for block {self.type}, {self.texture_path}")
 
     def set_attribute_with_edit_interface(self, button_id: int, button_value: str) -> bool:
@@ -192,7 +193,7 @@ class Block:
                     else:
                         self.y = float(button_value)
                 case 105:
-                    self.angle = int(button_value) % 360
+                    self.direction = int(button_value) % 360
                 case 107:
                     new_color = None
                     for color in Color.COLORLIST:
@@ -245,9 +246,9 @@ class Block:
         car ils correspondent à des attributs """
         returned_list = [101, 102, 103, 104, 105, 106] # Coords xy + direction toujours là
         if self.type == "MovingBlock":
-            returned_dict = {101: self.coord1[0], 103: self.coord1[1], 105: self.angle}
+            returned_dict = {101: self.coord1[0], 103: self.coord1[1], 105: self.direction}
         else:
-            returned_dict = {101: self.x, 103: self.y, 105: self.angle}
+            returned_dict = {101: self.x, 103: self.y, 105: self.direction}
         dict_attribute = self.to_dict()
         for attribute in dict_attribute:
             match attribute:

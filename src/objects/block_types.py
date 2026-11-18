@@ -8,16 +8,16 @@ from objects.misc import to_absolute_path, screen
 # Bloc Plein
 class PlainBlock(Block):
     """ Bloc plein / mur simple """
-    def __init__(self, coord: tuple[float,float], angle: float):
-        super().__init__(coord, angle,"assets/textures/plain_block.png", (128, 128))
+    def __init__(self, coord: tuple[float,float], direction: float):
+        super().__init__(coord, direction,"assets/textures/plain_block.png", (128, 128))
         self.type = "PlainBlock"
 
 # Bloc de milieu
 class OpticalMedium(Block):
     """ Milieu optique différent de l'air """
-    def __init__(self, coord: tuple[float, float], angle: float, size: tuple,
+    def __init__(self, coord: tuple[float, float], direction: float, size: tuple,
                  rgb_color: tuple[int,int,int], cauchys_coefficients: tuple[float, float]) -> None:
-        super().__init__(coord, angle, "assets/textures/optical_medium.png", size, antialiased=False)
+        super().__init__(coord, direction, "assets/textures/optical_medium.png", size, antialiased=False)
 
         self.rgb_color = rgb_color
         self.type = "OpticalMedium"
@@ -77,45 +77,45 @@ class OpticalMedium(Block):
 
 class DiamondMedium(OpticalMedium):
     """ Milieu: Diamant """
-    def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, size, (109, 228, 255), (2.39, 1.0e-14))
+    def __init__(self, coord: tuple[float, float], direction: float, size: tuple) -> None:
+        super().__init__(coord, direction, size, (109, 228, 255), (2.39, 1.0e-14))
         self.size = size
         self.type = "DiamondMedium"
 
 class GlassMedium(OpticalMedium):
     """ Milieu: Verre (verre le plus courant en optique) """
-    def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, size, (205, 205, 205), (1.522, 4.59e-15))
+    def __init__(self, coord: tuple[float, float], direction: float, size: tuple) -> None:
+        super().__init__(coord, direction, size, (205, 205, 205), (1.522, 4.59e-15))
         self.size = size
         self.type = "GlassMedium"
 
 class WaterMedium(OpticalMedium):
     """ Milieu: Eau """
-    def __init__(self, coord: tuple[float, float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, size, (100, 150, 200), (1.320, 5.191e-15))
+    def __init__(self, coord: tuple[float, float], direction: float, size: tuple) -> None:
+        super().__init__(coord, direction, size, (100, 150, 200), (1.320, 5.191e-15))
         self.size = size
         self.type = "WaterMedium"
 
 # Miroir
 class Mirror(Block):
     """ Miroir """
-    def __init__(self, coord: tuple[float,float], angle: float) -> None:
-        super().__init__(coord, angle, "assets/textures/mirror.png", (200,40))
+    def __init__(self, coord: tuple[float,float], direction: float) -> None:
+        super().__init__(coord, direction, "assets/textures/mirror.png", (200,40))
         self.sideda.reflective = True
         self.type = "Mirror"
 
 class BifacialMirror(Block):
     """ Miroir Bifacial """
-    def __init__(self, coord: tuple[float,float], angle: float) -> None:
-        super().__init__(coord, angle, "assets/textures/bifacial_mirror.png", (200, 40))
+    def __init__(self, coord: tuple[float,float], direction: float) -> None:
+        super().__init__(coord, direction, "assets/textures/bifacial_mirror.png", (200, 40))
         self.sideda.reflective = True
         self.sidebc.reflective = True
         self.type = "BifacialMirror"
 
 class MirrorCube(Block):
     """ Cube Miroir """
-    def __init__(self, coord: tuple[float, float], angle: float) -> None:
-        super().__init__(coord, angle, "assets/textures/mirror_cube.png", (64,64))
+    def __init__(self, coord: tuple[float, float], direction: float) -> None:
+        super().__init__(coord, direction, "assets/textures/mirror_cube.png", (64,64))
         self.sideab.reflective = True
         self.sidebc.reflective = True
         self.sidecd.reflective = True
@@ -125,10 +125,10 @@ class MirrorCube(Block):
 # Capteur
 class Sensor(Block):
     """ Capteur """
-    def __init__(self, coord: tuple[float, float], angle: float,
+    def __init__(self, coord: tuple[float, float], direction: float,
                  trigger_id: int) -> None:
         self.activated = False
-        super().__init__(coord, angle, "assets/textures/sensor.png", (97, 34))
+        super().__init__(coord, direction, "assets/textures/sensor.png", (97, 34))
         self.sideab.ignore = True
         self.sidecd.ignore = True
 
@@ -144,14 +144,14 @@ class Sensor(Block):
             image_pixel = pygame.PixelArray(temp_surface)
             image_pixel.replace((255, 0, 0), (0, 255, 0))
             del image_pixel
-        self.surface = screen.get_surface((self.a, self.b), temp_surface, self.angle)
+        self.surface = screen.get_surface((self.a, self.b), temp_surface, self.direction)
 
 # Blocs activables
 class TriggerableBlock(Block):
     """ Bloc activable par trigger """
-    def __init__(self, coord: tuple[float, float], angle: float, texture_path: str,
+    def __init__(self, coord: tuple[float, float], direction: float, texture_path: str,
         size: tuple, trigger_id: int) -> None:
-        super().__init__(coord, angle, texture_path, size)
+        super().__init__(coord, direction, texture_path, size)
 
         self.trigger_id = trigger_id
         self.type = "TriggerableBlock"
@@ -162,8 +162,8 @@ class TriggerableBlock(Block):
 # Générateur laser
 class LaserGenerator(Block):
     """ Pointeur laser """
-    def __init__(self, coord: tuple[float,float], angle: float, color: dict, trigger_id: int) -> None:
-        super().__init__(coord, angle, "assets/textures/laser_generator.png", (42,147), antialiased=False)
+    def __init__(self, coord: tuple[float,float], direction: float, color: dict, trigger_id: int) -> None:
+        super().__init__(coord, direction, "assets/textures/laser_generator.png", (42,147), antialiased=False)
         self.trigger_id = trigger_id
 
         # Couleur du laser qui sort
@@ -173,7 +173,7 @@ class LaserGenerator(Block):
         self.type = "LaserGenerator"
 
     def set_corners(self) -> None:
-        """ Trouve les coordonnées des 4 coins du rectangle et du point de génération de laser """
+        """ Trouve les coordonnées des 4 coins du rectdirection et du point de génération de laser """
         super().set_corners()
         self.generator_point = Point(
             (self.pointb.x + self.pointc.x) / 2,
@@ -182,8 +182,8 @@ class LaserGenerator(Block):
 
 class DisappearingBlock(TriggerableBlock):
     """ Bloc qui devient traversable """
-    def __init__(self, coord: tuple[float, float], angle: float, trigger_id: int) -> None:
-        super().__init__(coord, angle, "assets/textures/disappearing_block.png", (128,128) ,trigger_id)
+    def __init__(self, coord: tuple[float, float], direction: float, trigger_id: int) -> None:
+        super().__init__(coord, direction, "assets/textures/disappearing_block.png", (128,128) ,trigger_id)
 
         self.type = "DisappearingBlock"
         self.image_normal_path = "assets/textures/disappearing_block.png" # Image originale
@@ -207,8 +207,8 @@ class DisappearingBlock(TriggerableBlock):
 class MovingBlock(TriggerableBlock):
     """ Block qui bouge quand il est activé """
     def __init__(self, coord1: tuple[float, float], coord2: tuple[float, float],
-                 angle: float, trigger_id: int) -> None:
-        super().__init__(coord1, angle, "assets/textures/moving_block.png", (128,128),trigger_id)
+                 direction: float, trigger_id: int) -> None:
+        super().__init__(coord1, direction, "assets/textures/moving_block.png", (128,128),trigger_id)
 
         self.coord1 = coord1
         self.coord2 = coord2
@@ -225,14 +225,14 @@ class MovingBlock(TriggerableBlock):
 # Overlay
 class Overlay(Block):
     """ Surbrillance """
-    def __init__(self, coord: tuple[float,float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, "assets/textures/overlay.png", size, antialiased=False)
+    def __init__(self, coord: tuple[float,float], direction: float, size: tuple) -> None:
+        super().__init__(coord, direction, "assets/textures/overlay.png", size, antialiased=False)
 
-    def set_attributes(self, coord: tuple[float,float], angle: float, size: tuple) -> None:
+    def set_attributes(self, coord: tuple[float,float], direction: float, size: tuple) -> None:
         """ Changer les attributs de l'overlay """
         self.x = coord[0]
         self.y = coord[1]
-        self.angle = angle
+        self.direction = direction
         self.a = size[0]
         self.b = size[1]
         self.set_corners()
