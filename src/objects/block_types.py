@@ -16,7 +16,7 @@ class PlainBlock(Block):
 class OpticalMedium(Block):
     """ Milieu optique différent de l'air """
     def __init__(self, coord: tuple[float, float], angle: float, size: tuple, rgb_color: tuple[int,int,int], cauchys_coefficients: tuple[float, float]) -> None:
-        super().__init__(coord, angle, "assets/textures/optical_medium.png", size)
+        super().__init__(coord, angle, "assets/textures/optical_medium.png", size, antialiased=False)
 
         self.rgb_color = rgb_color
         self.type = "OpticalMedium"
@@ -162,7 +162,7 @@ class TriggerableBlock(Block):
 class LaserGenerator(Block):
     """ Pointeur laser """
     def __init__(self, coord: tuple[float,float], angle: float, color: dict, trigger_id: int) -> None:
-        super().__init__(coord, angle, "assets/textures/laser_generator.png", (42,147))
+        super().__init__(coord, angle, "assets/textures/laser_generator.png", (42,147), antialiased=False)
         self.trigger_id = trigger_id
 
         # Couleur du laser qui sort
@@ -225,5 +225,12 @@ class MovingBlock(TriggerableBlock):
 class Overlay(Block):
     """ Surbrillance """
     def __init__(self, coord: tuple[float,float], angle: float, size: tuple) -> None:
-        super().__init__(coord, angle, "assets/textures/overlay.png", size)
-        self.type = "Overlay"
+        super().__init__(coord, angle, "assets/textures/overlay.png", size, antialiased=False)
+
+    def set_attributes(self, coord: tuple[float,float], angle: float, size: tuple) -> None:
+        self.x = coord[0]
+        self.y = coord[1]
+        self.angle = angle
+        self.a = size[0]
+        self.b = size[1]
+        self.update_surface()

@@ -99,7 +99,7 @@ class Text:
 
         self.font = pygame.font.Font(self.font_path, self.size) # Créer un objet de texte
         self.text_surface = self.font.render(self.text, True, self.color) # Créer la surface affichable
-        self.final_surface = screen.get_surface((self.text_surface.get_width(), self.text_surface.get_height()),
+        self.final_surface = screen.get_surface((self.text_surface.get_width()*2, self.text_surface.get_height()*2),
                                                 self.text_surface, antialiasing=False)
 
     def update_text(self, new_text:str=None, new_color:pygame.ColorLike=None, new_font:pygame.FileLike=None,

@@ -95,6 +95,7 @@ button_list = button_main_menu_list
 
 # Initialisation des variables
 control_selected_block = None
+old_selected_block = None
 drag_selected_block = None
 mode = 0 # Control : 0, Drag : 1, Build : 2
 text_entry_selected = None
@@ -103,10 +104,12 @@ do_object_moved = True
 did_object_moved = False
 is_mouse_on_button = False
 current_screen = "main_menu"
-is_overlay_reseted = True
+is_overlay_reset = True
 
 left_pressed = False
 right_pressed = False
+
+frame_counter = 0 # Compteur de frame pour ne pas afficher les FPS à chaque frame
 
 fullscreen = False
 grid_visible = False
@@ -157,6 +160,10 @@ update_zone_surfaces()
 while running:
     # Delta time en secondes (aled c de la physique)
     dt = clock.tick(60) / 1000.0
+
+    frame_counter += 1 # frame counter entre 1 et 10 pour le FPS counter
+    if frame_counter > 10:
+        frame_counter = 0
 
     # ********** ÉVÉNEMENTS **********
     for event in pygame.event.get():
@@ -290,15 +297,16 @@ while running:
         # ---------- Contrôles de blocs ----------
 
         # Surbrillance control_selected_block
-        if control_selected_block is not None:
-            overlay = Overlay((control_selected_block.x, control_selected_block.y),
+        if control_selected_block is not None and old_selected_block != control_selected_block:
+            old_selected_block = control_selected_block
+            overlay.set_attributes((control_selected_block.x, control_selected_block.y),
                             control_selected_block.angle,
                             (control_selected_block.a, control_selected_block.b))
-            is_overlay_reseted = False
+            is_overlay_reset = False
         else:
-            if not is_overlay_reseted:
+            if not is_overlay_reset:
                 overlay = Overlay((0,0), 0, (1,1))
-                is_overlay_reseted = True
+                is_overlay_reset = True
 
         # Selection d'un bloc
         for ui in ui_list:
@@ -619,7 +627,8 @@ while running:
 
     # Fenêtre actualisée
     pygame.display.flip()
-    fps_text.update_text(new_text=f"FPS : {int(1 / dt)}")
+    if frame_counter == 0:
+        fps_text.update_text(new_text=f"FPS : {int(1 / dt)}")
 
 # Nettoyage
 current_level.save()

@@ -115,7 +115,7 @@ class Screen:
              
     def get_surface(self, size: tuple, image: pygame.Surface,
                         angle: float = 0, antialiasing=True) -> pygame.Surface:
-        """ Renvoie la surface à garder en mémoire, qui est redimentionnée et tournée correctement """
+        """ Renvoie la surface à garder en mémoire, qui est redimensionnée et tournée correctement """
         if antialiasing:
             return pygame.transform.rotate(
                     pygame.transform.smoothscale(
@@ -145,9 +145,9 @@ class Screen:
             int(width))
             
     def update_surfaces(self) -> None:
-        """ Met à jour les surfaces en mémoire """
-        self.background_surf = self.get_surface((1618, 1000), self.background_image)
-        self.laser_surf = self.get_surface((1618, 1000), self.laser_image)
+        """ Met à jour les surfaces en mémoire (fond et lasers) """
+        self.background_surf = self.get_surface((1618, 1000), self.background_image, antialiasing=False)
+        self.laser_surf = self.get_surface((1618, 1000), self.laser_image, antialiasing=False)
         
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """

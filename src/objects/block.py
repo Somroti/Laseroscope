@@ -14,7 +14,7 @@ class Block:
     - taille a et b
     """
     def __init__(self, coord: tuple[float,float], angle: float, texture_path: str,
-                 size: tuple) -> None:
+                 size: tuple, antialiased=True) -> None:
         self.trigger_id = None
         self.color = None
         self.type = None
@@ -29,6 +29,7 @@ class Block:
         self.set_drawing_point()
         self.set_sides()
         self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
+        self.antialiased = antialiased
         
         self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
         self.update_surface()
@@ -174,7 +175,7 @@ class Block:
     def update_surface(self) -> None:
         """ Met à jour la surface en mémoire """
         if self.type != "Overlay":
-            self.surface = screen.get_surface((self.a, self.b), self.image, self.angle)
+            self.surface = screen.get_surface((self.a, self.b), self.image, self.angle, antialiasing=self.antialiased)
             print(f"Surface recreated for block {self.type}, {self.texture_path}")
 
     def set_attribute_with_edit_interface(self, button_id: int, button_value: str) -> bool:
