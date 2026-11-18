@@ -114,14 +114,21 @@ class Screen:
              coord[1] / 1000 * self.height))
              
     def get_surface(self, size: tuple, image: pygame.Surface,
-                        angle: float = 0) -> pygame.Surface:
+                        angle: float = 0, antialiasing=True) -> pygame.Surface:
         """ Renvoie la surface à garder en mémoire, qui est redimentionnée et tournée correctement """
+        if antialiasing:
+            return pygame.transform.rotate(
+                    pygame.transform.smoothscale(
+                        image,
+                        (size[0] / 1618 * (self.height * 1.618),
+                        size[1] / 1000 * self.height)),
+                    angle)
         return pygame.transform.rotate(
-                pygame.transform.smoothscale(
-                    image,
-                    (size[0] / 1618 * (self.height * 1.618),
-                    size[1] / 1000 * self.height)),
-                angle)
+            pygame.transform.scale(
+                image,
+                (size[0] / 1618 * (self.height * 1.618),
+                 size[1] / 1000 * self.height)),
+            angle)
             
 
     def draw_line(self, color: tuple[int,int,int], start_pos: tuple[float,float],
