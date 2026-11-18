@@ -15,7 +15,8 @@ class PlainBlock(Block):
 # Bloc de milieu
 class OpticalMedium(Block):
     """ Milieu optique différent de l'air """
-    def __init__(self, coord: tuple[float, float], angle: float, size: tuple, rgb_color: tuple[int,int,int], cauchys_coefficients: tuple[float, float]) -> None:
+    def __init__(self, coord: tuple[float, float], angle: float, size: tuple,
+                 rgb_color: tuple[int,int,int], cauchys_coefficients: tuple[float, float]) -> None:
         super().__init__(coord, angle, "assets/textures/optical_medium.png", size, antialiased=False)
 
         self.rgb_color = rgb_color
@@ -228,9 +229,15 @@ class Overlay(Block):
         super().__init__(coord, angle, "assets/textures/overlay.png", size, antialiased=False)
 
     def set_attributes(self, coord: tuple[float,float], angle: float, size: tuple) -> None:
+        """ Changer les attributs de l'overlay """
         self.x = coord[0]
         self.y = coord[1]
         self.angle = angle
         self.a = size[0]
         self.b = size[1]
         self.update_surface()
+
+    def draw(self):
+        """ Dessiner l'overlay"""
+        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y), self.image)
+        print("Overlay drew")

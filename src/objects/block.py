@@ -174,9 +174,8 @@ class Block:
        
     def update_surface(self) -> None:
         """ Met à jour la surface en mémoire """
-        if self.type != "Overlay":
-            self.surface = screen.get_surface((self.a, self.b), self.image, self.angle, antialiasing=self.antialiased)
-            print(f"Surface recreated for block {self.type}, {self.texture_path}")
+        self.surface = screen.get_surface((self.a, self.b), self.image, self.angle, antialiasing=self.antialiased)
+        print(f"Surface recreated for block {self.type}, {self.texture_path}")
 
     def set_attribute_with_edit_interface(self, button_id: int, button_value: str) -> bool:
         """ Permet de changer un attribut via le bouton EDIT"""

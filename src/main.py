@@ -120,6 +120,7 @@ clock = pygame.time.Clock()
 # Boucle principale
 running = True
 
+window_before_fullscreen = (screen.width, screen.height) # Définir la taille de la fenêtre pour le plein écran
 try: # Ouvrir les paramètres
     with open(to_absolute_path("user/settings.json"), "r", encoding="utf-8") as f:
         settings = json.load(f)
@@ -154,6 +155,7 @@ def update_zone_surfaces() -> None:
         button.update_surface()
     for ui in ui_list:
         ui.update_surface()
+    overlay.update_surface()
 update_zone_surfaces()
 
 # ---------- Boucle principale ----------
@@ -305,7 +307,7 @@ while running:
             is_overlay_reset = False
         else:
             if not is_overlay_reset:
-                overlay = Overlay((0,0), 0, (1,1))
+                overlay.set_attributes((0,0), 0, (1,1))
                 is_overlay_reset = True
 
         # Selection d'un bloc
@@ -610,8 +612,9 @@ while running:
     for block in block_list:
         block.draw()
 
-    # Overlay par-dessus
-    overlay.draw()
+    # Overlay par-dessus que si un bloc est sélectionné
+    if control_selected_block is not None:
+        overlay.draw()
 
     # UI, puis boutons, puis texte, puis fond
     for ui in ui_list:
@@ -627,7 +630,7 @@ while running:
 
     # Fenêtre actualisée
     pygame.display.flip()
-    if frame_counter == 0:
+    if frame_counter == 0: # Compteur de FPS toutes les 10 frames pour pas faire trop laguer
         fps_text.update_text(new_text=f"FPS : {int(1 / dt)}")
 
 # Nettoyage

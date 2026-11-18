@@ -145,8 +145,9 @@ class Screen:
             int(width))
             
     def update_surfaces(self) -> None:
-        """ Met à jour les surfaces en mémoire (fond et lasers) """
+        """ Met à jour les surfaces en mémoire (fond, grille et lasers) """
         self.background_surf = self.get_surface((1618, 1000), self.background_image, antialiasing=False)
+        self.grid_surf = self.get_surface((1618, 1000), self.grid, antialiasing=False)
         self.laser_surf = self.get_surface((1618, 1000), self.laser_image, antialiasing=False)
         
     def get_real_mouse_pos(self):
@@ -168,7 +169,7 @@ class Screen:
 
     def draw_grid(self):
         """ Dessine la grille """
-        self.universal_drawing((0,0), self.grid)
+        self.universal_drawing((0,0), self.grid_surf)
         
     def draw_borders(self):
         """ Colore les bordures en noir pour forcer le format "rectangle d'or" """
