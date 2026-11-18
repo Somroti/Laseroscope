@@ -87,7 +87,7 @@ class TextEntryButton(Button):
 
 class Text:
     """ Texte visible en jeu avec une taille et une methode de dessin"""
-    def __init__(self, coord: tuple[float, float], text: str, size: int, color: pygame.ColorLike,
+    def __init__(self, coord: tuple[float, float], text: str, size: int, color: pygame.Color | tuple[int,int,int],
                  id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf") -> None:
         self.text = text
         self.coord = coord
@@ -102,7 +102,7 @@ class Text:
         self.final_surface = screen.get_surface((self.text_surface.get_width()*2, self.text_surface.get_height()*2),
                                                 self.text_surface, antialiasing=False)
 
-    def update_text(self, new_text:str=None, new_color:pygame.ColorLike=None, new_font:pygame.FileLike=None,
+    def update_text(self, new_text:str=None, new_color:pygame.Color | tuple[int,int,int]=None, new_font=None,
                     new_size:int=None) -> None:
         """ Mettre à jour le texte avec du nouveau texte et/ou une nouvelle couleur """
         if new_text is not None:

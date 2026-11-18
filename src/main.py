@@ -306,7 +306,7 @@ while running:
                             (control_selected_block.a, control_selected_block.b))
             is_overlay_reset = False
         else:
-            if not is_overlay_reset:
+            if not is_overlay_reset and control_selected_block is None:
                 overlay.set_attributes((0,0), 0, (1,1))
                 is_overlay_reset = True
 
@@ -615,8 +615,9 @@ while running:
     # Overlay par-dessus que si un bloc est sélectionné
     if control_selected_block is not None:
         overlay.draw()
+        print(overlay.x, overlay.y)
 
-    # UI, puis boutons, puis texte, puis fond
+    # UI, puis boutons, puis texte, puis bordures
     for ui in ui_list:
         if not ui.hidden:
             ui.draw()

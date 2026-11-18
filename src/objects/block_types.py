@@ -235,9 +235,7 @@ class Overlay(Block):
         self.angle = angle
         self.a = size[0]
         self.b = size[1]
+        self.set_corners()
+        self.set_drawing_point()
+        self.set_sides()
         self.update_surface()
-
-    def draw(self):
-        """ Dessiner l'overlay"""
-        screen.universal_drawing((self.drawing_point.x, self.drawing_point.y), self.image)
-        print("Overlay drew")
