@@ -1,15 +1,16 @@
 """ Jeu NSI """
 
 # Imports
-import pygame
+import json
 from importlib import util
+import pygame
+
 from objects.block_types import *
 from objects.button import *
 from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import Color, screen, to_absolute_path
 from objects.level import Level
-import json
 
 # Initialisation pygame
 pygame.init()

@@ -28,7 +28,7 @@
 ### Sources :
 
 #### De nombreuses recherches, surtout mathématiques et de physique, ont été effectuées pour réaliser ce projet :
- - [Formule pour obtenir les coins d'un rectangle penché](Laseroscope/src/objects/schéma%20de%20la%20mort.png)
+ - [Formule pour obtenir les coins d'un rectangle penché](src/objects/schéma%20de%20la%20mort.png)
  - Loi de Sneil-Descartes sur la réflexion et réfraction : cours de physique-chimie:
  - [Loi de Cauchy sur l'optique](https://fr.wikipedia.org/wiki/Loi_de_Cauchy_(optique))
  - [Coefficients de Fresnel](https://fr.wikipedia.org/wiki/Coefficients_de_Fresnel)
