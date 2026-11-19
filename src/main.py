@@ -155,6 +155,8 @@ def update_zone_surfaces() -> None:
         button.update_surface()
     for ui in ui_list:
         ui.update_surface()
+    for text in text_list:
+        text.update_surface()
     overlay.update_surface()
 update_zone_surfaces()
 

@@ -119,6 +119,12 @@ class Text:
         self.final_surface = screen.get_surface((self.text_surface.get_width(), self.text_surface.get_height()),
                                                 self.text_surface, antialiasing=False)
                                                 # mettre la surface à la bonne taille
+    
+    def update_surface(self):
+        """ Met à jour la surface en mémoire """
+        self.final_surface = screen.get_surface((self.text_surface.get_width(), self.text_surface.get_height()),
+                                                        self.text_surface, antialiasing=False)
+                                                        # mettre la surface à la bonne taille
 
     def draw(self) -> None:
         """ Dessiner le texte"""
