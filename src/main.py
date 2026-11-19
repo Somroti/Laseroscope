@@ -510,7 +510,7 @@ while running:
                         running = False
 
             left_pressed = False
-            print("Button Clicked")
+            # print("Button Clicked")
 
     for b in button_list:
         if current_screen == "editor":
@@ -635,7 +635,7 @@ while running:
     # Fenêtre actualisée
     pygame.display.flip()
     if frame_counter == 0: # Compteur de FPS toutes les 10 frames pour pas faire trop laguer
-        fps_text.update_text(new_text=f"FPS : {int(1 / dt)}")
+        fps_text.update_text(new_text=f"FPS : {int(round((1 / dt), 0))}")
 
 # Nettoyage
 current_level.save()
