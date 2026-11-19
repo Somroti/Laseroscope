@@ -618,7 +618,7 @@ while running:
     # Overlay par-dessus que si un bloc est sélectionné
     if control_selected_block is not None:
         overlay.draw()
-        print(overlay.x, overlay.y)
+        # print(overlay.x, overlay.y)
 
     # UI, puis boutons, puis texte, puis bordures
     for ui in ui_list:
