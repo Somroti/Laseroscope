@@ -59,8 +59,8 @@ button_editor_list = [
     ]
 # Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
-text_list = [
-    fps_text,
+debug_text_list = [fps_text]
+editor_text_list = [
     Text((125, 105), "Position x:", 34, Color.dict["black"], id=101, hidden=True), # x
     Text((125, 155), "Position y:", 34, Color.dict["black"], id=103, hidden=True), # y
     Text((125, 205), "Direction:", 34, Color.dict["black"], id=105, hidden=True), # direction
@@ -76,6 +76,7 @@ text_list = [
     Text((800, 105), "Position x2:", 34, Color.dict["black"], id=123, hidden=True), # coord2[0]
     Text((800, 155), "Position y2:", 34, Color.dict["black"], id=123, hidden=True), # coord2[1]
 ]
+text_list = editor_text_list
 for i in range(14):
     x = 618
     y = i * 50
@@ -106,6 +107,7 @@ did_object_moved = False
 is_mouse_on_button = False
 current_screen = "main_menu"
 is_overlay_reset = True
+show_debug_screen = False
 
 left_pressed = False
 right_pressed = False
@@ -216,6 +218,10 @@ while running:
                 if event.key == pygame.K_c and control_selected_block is not None:
                     control_selected_block.set_direction(0)
                     do_object_moved = True
+
+                # Debug screen
+                if event.key == pygame.K_F3:
+                    show_debug_screen = not show_debug_screen
 
                 # Fullscreen
                 if event.key == pygame.K_F11:
@@ -491,8 +497,11 @@ while running:
             elif current_screen == "main_menu":
                 match button.id:
                     case 1:
-                        pass
+                        current_screen = "play_menu"
+                        current_level = None
+                        block_list = None
                     case 2:
+                        screen.set_background("assets/textures/fond.png")
                         current_screen = "editor"
                         current_level = main_1
                         current_level.load()
@@ -526,102 +535,104 @@ while running:
 
 
     # ********** MISES À JOUR **********
-    if do_object_moved or did_object_moved:
-        did_object_moved = do_object_moved # Laisse 1 image supplémentaire actualisée après arrêt de mouvement
-        do_object_moved = False
+    if current_level is not None:
+        if do_object_moved or did_object_moved:
+            did_object_moved = do_object_moved # Laisse 1 image supplémentaire actualisée après arrêt de mouvement
+            do_object_moved = False
 
-        # ---------- Mise à jour des lasers ----------
+            # ---------- Mise à jour des lasers ----------
 
-        laser_list = [] # Liste réinitialisée
+            laser_list = [] # Liste réinitialisée
 
-        # Pointeur laser
-        for block in block_list:
-            if isinstance(block, LaserGenerator):
-                if block.trigger_id in activated_trigger_list:
-                    # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
-                    laser_list.append(Laser((block.generator_point.x, block.generator_point.y),
-                                            block.direction, block.color, block.sidebc, 20000))
+            # Pointeur laser
+            for block in block_list:
+                if isinstance(block, LaserGenerator):
+                    if block.trigger_id in activated_trigger_list:
+                        # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
+                        laser_list.append(Laser((block.generator_point.x, block.generator_point.y),
+                                                block.direction, block.color, block.sidebc, 20000))
 
-        waiting_lasers = []
-        for laser in laser_list:
-            previous_laser = laser
+            waiting_lasers = []
+            for laser in laser_list:
+                previous_laser = laser
 
-            redo = True
-            while redo:
-                redo = False
+                redo = True
+                while redo:
+                    redo = False
 
-                added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
-                for added_laser in added_lasers:
-                    waiting_lasers.append(added_laser)
-                    # print(added_laser.direction)
-                # print(added_lasers)
+                    added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
+                    for added_laser in added_lasers:
+                        waiting_lasers.append(added_laser)
+                        # print(added_laser.direction)
+                    # print(added_lasers)
 
-                if len(waiting_lasers) != 0:
+                    if len(waiting_lasers) != 0:
 
-                    # Si le nouveau laser est le doublon d'un existant,
-                    # on l'oublie (pour éviter les crashs ^^)
-                    do_same_laser_exist = False
-                    for laser2 in laser_list:
-                        if laser2 == waiting_lasers[0]:
-                            do_same_laser_exist = True
+                        # Si le nouveau laser est le doublon d'un existant,
+                        # on l'oublie (pour éviter les crashs ^^)
+                        do_same_laser_exist = False
+                        for laser2 in laser_list:
+                            if laser2 == waiting_lasers[0]:
+                                do_same_laser_exist = True
 
-                    # On change la liste ou pas
-                    if not do_same_laser_exist:
-                        laser_list.append(waiting_lasers[0]) # La liste change
-                        redo = True
-                        previous_laser = waiting_lasers.pop(0)
+                        # On change la liste ou pas
+                        if not do_same_laser_exist:
+                            laser_list.append(waiting_lasers[0]) # La liste change
+                            redo = True
+                            previous_laser = waiting_lasers.pop(0)
 
-                    # input("Pass") # Stopper pour les tests
-        
-        screen.reset_surface()
+                        # input("Pass") # Stopper pour les tests
+            
+            screen.reset_surface()
 
-        # ---------- Mise à jour des capteurs et blocs activables ----------
+            # ---------- Mise à jour des capteurs et blocs activables ----------
 
-        activated_trigger_list = [0] # Liste réinitialisée
-        for block in block_list:
-            # Capteur
-            if isinstance(block, Sensor):
-                block.activated = False
+            activated_trigger_list = [0] # Liste réinitialisée
+            for block in block_list:
+                # Capteur
+                if isinstance(block, Sensor):
+                    block.activated = False
 
-                for side in block.sides:
-                    for laser in laser_list:
-                        if side.get_collision_with_line(laser) is not None:
-                            block.activated = True
-                
-                block.update_surface()
+                    for side in block.sides:
+                        for laser in laser_list:
+                            if side.get_collision_with_line(laser) is not None:
+                                block.activated = True
+                    
+                    block.update_surface()
 
-                if block.activated:
-                    if not block.trigger_id in activated_trigger_list:
-                        activated_trigger_list.append(block.trigger_id)            
+                    if block.activated:
+                        if not block.trigger_id in activated_trigger_list:
+                            activated_trigger_list.append(block.trigger_id)            
 
-            # Bloc activable
-            if isinstance(block, TriggerableBlock):
-                block.activate(activated_trigger_list)
+                # Bloc activable
+                if isinstance(block, TriggerableBlock):
+                    block.activate(activated_trigger_list)
 
     # ---------- Rendu ----------
 
     # Fond
     screen.draw()
 
-    # Grille
-    if grid_visible:
-        screen.draw_grid()
+    if current_level is not None:
+        # Grille
+        if grid_visible:
+            screen.draw_grid()
 
-    # Lasers et blocs
-    for laser in laser_list:
-        laser.draw()
-    screen.update_surfaces()
-    screen.draw_lasers()
+        # Lasers et blocs
+        for laser in laser_list:
+            laser.draw()
+        screen.update_surfaces()
+        screen.draw_lasers()
 
-    for block in block_list:
-        block.draw()
+        for block in block_list:
+            block.draw()
 
-    # Overlay par-dessus que si un bloc est sélectionné
-    if control_selected_block is not None:
-        overlay.draw()
-        # print(overlay.x, overlay.y)
+        # Overlay par-dessus que si un bloc est sélectionné
+        if control_selected_block is not None:
+            overlay.draw()
+            # print(overlay.x, overlay.y)
 
-    # UI, puis boutons, puis texte, puis bordures
+    # UI, puis boutons, puis texte, puis texte de debug, puis bordures
     for ui in ui_list:
         if not ui.hidden:
             ui.draw()
@@ -631,6 +642,9 @@ while running:
     for text in text_list:
         if not text.hidden:
             text.draw()
+    for debug_text in debug_text_list:
+        if show_debug_screen:
+            debug_text.draw()
     screen.draw_borders()
 
     # Fenêtre actualisée

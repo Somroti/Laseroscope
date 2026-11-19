@@ -36,7 +36,7 @@
 
 > [!WARNING]
 > **SEULE LA FONCTION "barycentric formula" EST UN MORCEAU DE CODE PRÉLEVÉ SUR INTERNET**
-
 ###### Source: https://www.geeksforgeeks.org/dsa/check-whether-a-given-point-lies-inside-a-triangle-or-not 
+
 > [!TIP]
 > __Python 3.15__ est recommandé avec __Pygame-ce__. __Pypresence__ est optionnel :).

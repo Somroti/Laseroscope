@@ -2,7 +2,7 @@
     "name": "Main menu",
     "block_list": [
         {
-            "x": 1135.39545884579,
+            "x": 1210.39545884579,
             "y": 88.93093661305582,
             "direction": 325,
             "type": "LaserGenerator",
@@ -118,10 +118,18 @@
             "trigger_id": 0
         },
         {
-            "x": 511.00693756194255,
-            "y": 193.92963330029733,
+            "x": 479.77,
+            "y": 181.65,
             "direction": 315,
             "type": "Mirror"
+        },
+        {
+            "x": 492.07,
+            "y": -156.62,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
         }
     ],
     "background_color": [
