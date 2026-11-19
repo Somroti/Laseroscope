@@ -327,6 +327,7 @@ while running:
                                     break
                             elif mode == 0:
                                 control_selected_block = None
+                                old_selected_block = None
 
         # Appliquer le drag
         if drag_selected_block is not None:
