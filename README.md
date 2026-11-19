@@ -1,15 +1,35 @@
 # Laseroscope
 ## Le meilleur jeu de lasers avec plein de mécaniques intéressantes !
-![Static Badge](https://img.shields.io/badge/Python-3.15)
+[![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)](https://www.python.org/downloads/release/python-3150/) ![Static Badge](https://img.shields.io/badge/pygame--ce-2.5.8-red.svg?style=flat&link=https%3A%2F%2Fpyga.me%2F)
 
+**Rejoignez le [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/qg3JYXRdvQ)**
+---
+
+### Formules :
+#### Voici de nombreuses formules tirées de divers endroits mentionnés dans nos sources :
+- __Loi de Sneil-Descartes sur la réflexion :__ $$\theta_1 = \theta_r$$
+- __Loi de Sneil-Descartes sur la réfraction :__ $$n_1 \times sin(\theta_1) = n_2 \times sin(\theta_2) $$
+- __Angle limite :__ $$\theta_l = arcsin \left(\frac{n_2}{n_1}\right)$$
+- __Loi de Cauchy simplifiée sur l'optique :__ $$n = A + \frac{B}{\lambda ^ 2}$$
+- __Coefficients de Fresnel :__ $$r_s = \frac{n_1 \times cos(\theta_1) - n_2 \times cos(\theta_2)} {n_1 \times cos(\theta_1) + n_2 \times cos(\theta_2)}$$ et $$r_p = \frac {n_2 \times cos(\theta_1) - n_1 \times cos(\theta_2)} {n_2 \times cos(\theta_1) + n_1 \times cos(\theta_2)}$$ et $$R = \frac{{r_s} ^ 2 + {r_p} ^ 2}{2}$$
+- __Calcul des intensités :__ $$I_r = R \times I_i$$ et $$I_t = I_i - I_r$$
+
+---
+### Pourquoi ce jeu est-il super ?
+
+| Fonctionnalité                                    | Laseroscope | Autres jeux |
+|:--------------------------------------------------|:-----------:|:-----------:|
+| Éditeur                                           | ✔️         | ❌          |
+| Optimisations de rendu                            | ✔️         | ❌          |
+| Manière ludique d'apprendre l'optique géométrique | ✔️         | ❌          |
+| Très peu de modules (seul pygame est obligatoire) | ✔️         | ❌          |
+
+---
 ### Sources :
 
 #### De nombreuses recherches, surtout mathématiques et de physique, ont été effectuées pour réaliser ce projet :
  - [Formule pour obtenir les coins d'un rectangle penché](Laseroscope/src/objects/schéma%20de%20la%20mort.png)
- - Loi de Sneil-Descartes : cours de physique-chimie:
-
-   __Réflexion :__ $$\theta_{i1} = \theta_r$$
-   __Réfraction :__ $$n1 \times sin(\theta_{i1}) = n2 \times sin(\theta_{i2}) $$
+ - Loi de Sneil-Descartes sur la réflexion et réfraction : cours de physique-chimie:
  - [Loi de Cauchy sur l'optique](https://fr.wikipedia.org/wiki/Loi_de_Cauchy_(optique))
  - [Coefficients de Fresnel](https://fr.wikipedia.org/wiki/Coefficients_de_Fresnel)
  - [Angle limite (rélexion totale)](https://fr.wikipedia.org/wiki/R%C3%A9flexion_totale)
