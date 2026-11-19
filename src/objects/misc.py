@@ -135,7 +135,7 @@ class Screen:
                   end_pos: tuple[float,float], opacity: int = 255, width = 3):
         """ Dessine un segment en fonction de la hauteur de l'écran """
         
-        pygame.draw.aaline(
+        pygame.draw.line(
             self.laser_image,
             (color[0], color[1], color[2], int(opacity)),
             (start_pos[0],
@@ -149,7 +149,12 @@ class Screen:
         self.background_surf = self.get_surface((1618, 1000), self.background_image, antialiasing=False)
         self.grid_surf = self.get_surface((1618, 1000), self.grid, antialiasing=False)
         self.laser_surf = self.get_surface((1618, 1000), self.laser_image, antialiasing=False)
-        
+
+    def set_background(self, new_background_path: str) -> None:
+        """ Change le fond """
+        self.background_image = pygame.image.load(to_absolute_path(new_background_path)).convert_alpha()
+        self.update_surfaces()
+
     def get_real_mouse_pos(self):
         """ Trouve la coordonnée du curseur interprétable par le programme """
         return (round((pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618), 2),
@@ -182,4 +187,4 @@ class Screen:
 
 # Fenêtre
 # La fenêtre commence petite pour ne pas prendre tout l'écran
-screen = Screen(854, 480, "assets/textures/fond.png", "assets/textures/grid.png")
+screen = Screen(854, 480, "assets/textures/main_menu_background.png", "assets/textures/grid.png")
