@@ -26,7 +26,7 @@ current_level = main_menu # À modifier dynamiquement
 current_level.load()
 block_list = current_level.block_list
 
-# UI menu principal
+# UI et boutons menu principal
 ui_main_menu_list = []
 button_main_menu_list = [
     Button((809, 350), "assets/textures/play.png", (600, 100), id=1),
@@ -35,8 +35,11 @@ button_main_menu_list = [
     Button((969, 650), "assets/textures/credits.png", (275, 100), id=4),
     Button((809, 800), "assets/textures/quit.png", (600, 100), id=5)
 ]
+# UI et boutons éditeur
+ui_play_menu_list = []
+button_play_menu_list = []
 
-# UI éditeur
+# UI, boutons et textes éditeur
 ui_editor_list = [
     # Fond d'éditeur : n'a pas de comportement
     UI((810, 900), "assets/textures/editor_background.png", (1620, 220)),
@@ -57,10 +60,7 @@ button_editor_list = [
     # Bouton save
     Button((1520, 180), "assets/textures/save.png", (90, 90), id=8)
     ]
-# Textes constants
-fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
-debug_text_list = [fps_text]
-editor_text_list = [
+text_editor_list = [
     Text((125, 105), "Position x:", 34, Color.dict["black"], id=101, hidden=True), # x
     Text((125, 155), "Position y:", 34, Color.dict["black"], id=103, hidden=True), # y
     Text((125, 205), "Direction:", 34, Color.dict["black"], id=105, hidden=True), # direction
@@ -76,7 +76,8 @@ editor_text_list = [
     Text((800, 105), "Position x2:", 34, Color.dict["black"], id=123, hidden=True), # coord2[0]
     Text((800, 155), "Position y2:", 34, Color.dict["black"], id=123, hidden=True), # coord2[1]
 ]
-text_list = editor_text_list
+
+# Logique de création de boutons se répète, donc automatisation:
 for i in range(14):
     x = 618
     y = i * 50
@@ -87,7 +88,13 @@ for i in range(14):
                                               id=(i+1) * 2 - 1 + 100, hidden=True))
     button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png",
                                      (45, 45), id=(i+1) * 2 + 100, hidden=True))
-    text_list.append(Text((x - 20, 105 + y), "", 34, Color.dict["black"], id=(i+1) * 2 + 100, hidden=True),)
+    text_editor_list.append(Text((x - 20, 105 + y), "", 34, Color.dict["black"], id=(i+1) * 2 + 100, hidden=True),)
+
+# Textes constants
+fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
+debug_text_list = [fps_text]
+
+text_list = text_editor_list
 
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
@@ -150,6 +157,8 @@ if start_on_fullscreen:
                                             | pygame.DOUBLEBUF)
     pygame.display.toggle_fullscreen()
 
+# Fonctions
+
 def update_zone_surfaces() -> None:
     """ Met à jour les surfaces en mémoire des éléments """
     for block in block_list:
@@ -162,6 +171,34 @@ def update_zone_surfaces() -> None:
         text.update_surface()
     overlay.update_surface()
 update_zone_surfaces()
+
+def change_current_screen(new_screen: str, new_background_path: str, new_ui_list: list[UI],
+                          new_button_list: list[Button], new_level: Level() | None = None) -> None:
+    """ Change l'écran et le niveau chargé """
+    # Variables globales
+    global current_screen
+    global current_level
+    global block_list
+    global ui_list
+    global button_list
+
+    current_screen = new_screen
+    screen.set_background(new_background_path)
+
+    if new_level is not None:
+        current_level = new_level
+        current_level.load()
+        block_list = current_level.block_list
+    else:
+        current_level = None
+        block_list = []
+    
+    ui_list = new_ui_list[:]
+    button_list = new_button_list[:]
+    for b in button_list:
+        b.update_surface()
+    for ui in ui_list:
+        ui.update_surface()
 
 # ---------- Boucle principale ----------
 while running:
@@ -245,6 +282,11 @@ while running:
                 if current_screen == "editor":
                     if event.key == pygame.K_LALT:
                         grid_visible = not grid_visible
+                
+                    # Retour au menu principal
+                    if event.key == pygame.K_ESCAPE:
+                        current_level.save()
+                        change_current_screen("main_menu", "assets/textures/main_menu_background.png", ui_main_menu_list, button_main_menu_list, main_menu)
 
                 # Changer de mode
                 # Control : 0, Drag : 1, Build : 2
@@ -308,7 +350,8 @@ while running:
         # ---------- Contrôles de blocs ----------
 
         # Surbrillance control_selected_block
-        if control_selected_block is not None and old_selected_block != control_selected_block:
+        if control_selected_block is not None and \
+        (old_selected_block != control_selected_block or do_object_moved):
             old_selected_block = control_selected_block
             overlay.set_attributes((control_selected_block.x, control_selected_block.y),
                             control_selected_block.direction,
@@ -497,21 +540,9 @@ while running:
             elif current_screen == "main_menu":
                 match button.id:
                     case 1:
-                        current_screen = "play_menu"
-                        current_level = None
-                        block_list = None
+                        change_current_screen("play_menu", "assets/textures/fond.png", ui_play_menu_list, button_play_menu_list)
                     case 2:
-                        screen.set_background("assets/textures/fond.png")
-                        current_screen = "editor"
-                        current_level = main_1
-                        current_level.load()
-                        block_list = current_level.block_list
-                        ui_list = ui_editor_list
-                        button_list = button_editor_list
-                        for b in button_list:
-                            b.update_surface()
-                        for ui in ui_list:
-                            ui.update_surface()
+                        change_current_screen("editor", "assets/textures/fond.png", ui_editor_list, button_editor_list, main_1)
                     case 3:
                         pass
                     case 4:
@@ -653,7 +684,8 @@ while running:
         fps_text.update_text(new_text=f"FPS : {int(1 / dt)}")
 
 # Nettoyage
-current_level.save()
+if current_level is not None:
+    current_level.save()
 pygame.quit()
 if drpc is not None:
     drpc.close()

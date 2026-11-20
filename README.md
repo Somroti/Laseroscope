@@ -20,6 +20,8 @@
 | Fonctionnalité                                    | Laseroscope | Autres jeux |
 |:--------------------------------------------------|:-----------:|:-----------:|
 | Éditeur                                           | ✔️         | ❌          |
+| Sauvegarde niveaux                                | ✔️         | ❌          |
+| Sauvegarde paramètres                             | ✔️         | ❌          |
 | Optimisations de rendu                            | ✔️         | ❌          |
 | Manière ludique d'apprendre l'optique géométrique | ✔️         | ❌          |
 | Très peu de modules (seul pygame est obligatoire) | ✔️         | ❌          |
