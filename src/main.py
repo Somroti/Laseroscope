@@ -52,6 +52,7 @@ button_editor_list = [
     Button((440, 900), "assets/textures/bifacial_mirror_item.png", (140, 140), id=4),
     Button((600, 900), "assets/textures/laser_generator_item.png", (140, 140), id=5),
     Button((760, 900), "assets/textures/mirror_cube_item.png", (140, 140), id=6),
+    Button((920, 900), "assets/textures/sensor_item.png", (140, 140), id=9),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
@@ -410,6 +411,8 @@ while running:
                         block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, Color.RED, 0))
                     case "Mirror Cube":
                         block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
+                    case "Sensor":
+                        block_list.append(Sensor(screen.get_real_mouse_pos(), 0, 1))
                 left_pressed = False
                 do_object_moved = True
 
@@ -487,6 +490,8 @@ while running:
                         placing_block = "Laser Generator"
                     case 6:
                         placing_block = "Mirror Cube"
+                    case 9:
+                        placing_block = "Sensor"
 
                     # Changer de mode
                     case 2:
