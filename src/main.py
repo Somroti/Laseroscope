@@ -173,7 +173,7 @@ def update_zone_surfaces() -> None:
 update_zone_surfaces()
 
 def change_current_screen(new_screen: str, new_background_path: str, new_ui_list: list[UI],
-                          new_button_list: list[Button], new_level: Level | None = None) -> None:
+                          new_button_list: list[Button], new_text_list: list[Text] = [], new_level: Level | None = None) -> None:
     """ Change l'écran et le niveau chargé """
     # Variables globales
     global current_screen
@@ -181,6 +181,7 @@ def change_current_screen(new_screen: str, new_background_path: str, new_ui_list
     global block_list
     global ui_list
     global button_list
+    global text_list
 
     current_screen = new_screen
     screen.set_background(new_background_path)
@@ -195,6 +196,7 @@ def change_current_screen(new_screen: str, new_background_path: str, new_ui_list
     
     ui_list = new_ui_list[:]
     button_list = new_button_list[:]
+    text_list = new_text_list[:]
     for b in button_list:
         b.update_surface()
     for ui in ui_list:
@@ -283,10 +285,14 @@ while running:
                     if event.key == pygame.K_LALT:
                         grid_visible = not grid_visible
                 
-                    # Retour au menu principal
+                # Retour au menu principal
+                if current_screen == "editor" or current_screen == "play_menu":
                     if event.key == pygame.K_ESCAPE:
-                        current_level.save()
-                        change_current_screen("main_menu", "assets/textures/main_menu_background.png", ui_main_menu_list, button_main_menu_list, main_menu)
+                        overlay.set_attributes((0,0), 0, (1,1))
+                        is_overlay_reset = True
+                        if current_level is not None:
+                            current_level.save()
+                        change_current_screen("main_menu", "assets/textures/main_menu_background.png", ui_main_menu_list, button_main_menu_list, [], main_menu)
 
                 # Changer de mode
                 # Control : 0, Drag : 1, Build : 2
@@ -542,7 +548,7 @@ while running:
                     case 1:
                         change_current_screen("play_menu", "assets/textures/fond.png", ui_play_menu_list, button_play_menu_list)
                     case 2:
-                        change_current_screen("editor", "assets/textures/fond.png", ui_editor_list, button_editor_list, main_1)
+                        change_current_screen("editor", "assets/textures/fond.png", ui_editor_list, button_editor_list, text_editor_list, main_1)
                     case 3:
                         pass
                     case 4:
