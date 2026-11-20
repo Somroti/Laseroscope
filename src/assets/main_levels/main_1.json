@@ -18,15 +18,15 @@
             "trigger_id": 1
         },
         {
-            "x": 901.71,
-            "y": 128.12,
+            "x": 923.74,
+            "y": 147.36,
             "direction": 310,
             "type": "Sensor",
             "trigger_id": 1
         },
         {
-            "x": 913.17,
-            "y": 415.62,
+            "x": 932.73,
+            "y": 394.83,
             "direction": 230,
             "type": "Sensor",
             "trigger_id": 2
@@ -40,13 +40,13 @@
         },
         {
             "x": 150.0,
-            "y": 650.0,
+            "y": 620.0,
             "direction": 0,
             "type": "MovingBlock",
             "trigger_id": 1,
             "coord2": [
                 150.0,
-                650.0
+                620.0
             ]
         },
         {
@@ -157,8 +157,8 @@
             "type": "Mirror"
         },
         {
-            "x": 866.37,
-            "y": 699.66,
+            "x": 852.87,
+            "y": 686.16,
             "direction": 135,
             "type": "Sensor",
             "trigger_id": 1
@@ -169,6 +169,17 @@
             "direction": 0,
             "type": "DisappearingBlock",
             "trigger_id": 1
+        },
+        {
+            "x": 0,
+            "y": 0,
+            "direction": 0,
+            "type": "MovingBlock",
+            "trigger_id": 2,
+            "coord2": [
+                0,
+                0
+            ]
         }
     ],
     "background_color": [

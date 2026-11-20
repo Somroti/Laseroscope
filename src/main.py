@@ -54,6 +54,7 @@ button_editor_list = [
     Button((760, 900), "assets/textures/mirror_cube_item.png", (140, 140), id=6),
     Button((920, 900), "assets/textures/sensor_item.png", (140, 140), id=9),
     Button((1080, 900), "assets/textures/disappearing_block_item.png", (140, 140), id=10),
+    Button((1240, 900), "assets/textures/moving_block_item.png", (140, 140), id=11),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
@@ -416,6 +417,8 @@ while running:
                         block_list.append(Sensor(screen.get_real_mouse_pos(), 0, 1))
                     case "Disappearing Block":
                         block_list.append(DisappearingBlock(screen.get_real_mouse_pos(), 0, 1))
+                    case "Moving Block":
+                        block_list.append(MovingBlock(screen.get_real_mouse_pos(), (0, 0), 0, 1))
                 left_pressed = False
                 do_object_moved = True
 
@@ -497,6 +500,8 @@ while running:
                         placing_block = "Sensor"
                     case 10:
                         placing_block = "Disappearing Block"
+                    case 11:
+                        placing_block = "Moving Block"
 
                     # Changer de mode
                     case 2:
