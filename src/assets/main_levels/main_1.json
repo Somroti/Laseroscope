@@ -157,10 +157,17 @@
             "type": "Mirror"
         },
         {
-            "x": 867.49,
-            "y": 695.16,
+            "x": 866.37,
+            "y": 699.66,
             "direction": 135,
             "type": "Sensor",
+            "trigger_id": 1
+        },
+        {
+            "x": 244.32,
+            "y": 199.1,
+            "direction": 0,
+            "type": "DisappearingBlock",
             "trigger_id": 1
         }
     ],
