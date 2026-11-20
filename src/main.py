@@ -173,7 +173,7 @@ def update_zone_surfaces() -> None:
 update_zone_surfaces()
 
 def change_current_screen(new_screen: str, new_background_path: str, new_ui_list: list[UI],
-                          new_button_list: list[Button], new_level: Level() | None = None) -> None:
+                          new_button_list: list[Button], new_level: Level | None = None) -> None:
     """ Change l'écran et le niveau chargé """
     # Variables globales
     global current_screen
