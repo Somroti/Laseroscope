@@ -64,20 +64,20 @@ button_editor_list = [
     Button((1520, 180), "assets/textures/save.png", (90, 90), id=8)
     ]
 text_editor_list = [
-    Text((125, 105), "Position x:", 34, Color.dict["black"], id=101, hidden=True), # x
-    Text((125, 155), "Position y:", 34, Color.dict["black"], id=103, hidden=True), # y
-    Text((125, 205), "Direction:", 34, Color.dict["black"], id=105, hidden=True), # direction
-    Text((125, 255), "Defined color:", 34, Color.dict["black"], id=107, hidden=True), # color
-    Text((125, 305), "Trigger ID:", 34, Color.dict["black"], id=109, hidden=True), # trigger id
-    Text((125, 355), "Size a:", 34, Color.dict["black"], id=111, hidden=True), # sizea
-    Text((125, 405), "Size b:", 34, Color.dict["black"], id=113, hidden=True), # sizeb
-    Text((125, 455), "R color:", 34, Color.dict["black"], id=115, hidden=True), # r color
-    Text((125, 505), "G color:", 34, Color.dict["black"], id=117, hidden=True), # g color
-    Text((125, 555), "B color:", 34, Color.dict["black"], id=119, hidden=True), # b color
-    Text((125, 605), "Cauchy's coefficient A:", 34, Color.dict["black"], id=121, hidden=True), # cauchy's coefficients[0]
-    Text((125, 655), "Cauchy's coefficient B:", 34, Color.dict["black"], id=123, hidden=True), # cauchy's coefficients[1]
-    Text((800, 105), "Position x2:", 34, Color.dict["black"], id=123, hidden=True), # coord2[0]
-    Text((800, 155), "Position y2:", 34, Color.dict["black"], id=123, hidden=True), # coord2[1]
+    Text((125, 105), "Position x:", 34, "black", id=101, hidden=True), # x
+    Text((125, 155), "Position y:", 34, "black", id=103, hidden=True), # y
+    Text((125, 205), "Direction:", 34, "black", id=105, hidden=True), # direction
+    Text((125, 255), "Defined color:", 34, "black", id=107, hidden=True), # color
+    Text((125, 305), "Trigger ID:", 34, "black", id=109, hidden=True), # trigger id
+    Text((125, 355), "Size a:", 34, "black", id=111, hidden=True), # size a
+    Text((125, 405), "Size b:", 34, "black", id=113, hidden=True), # size b
+    Text((125, 455), "R color:", 34, "black", id=115, hidden=True), # r color
+    Text((125, 505), "G color:", 34, "black", id=117, hidden=True), # g color
+    Text((125, 555), "B color:", 34, "black", id=119, hidden=True), # b color
+    Text((125, 605), "Cauchy's coefficient A:", 34, "black", id=121, hidden=True), # cauchy's coefficients[0]
+    Text((125, 655), "Cauchy's coefficient B:", 34, "black", id=123, hidden=True), # cauchy's coefficients[1]
+    Text((800, 105), "Position x2:", 34, "black", id=123, hidden=True), # coord2[0]
+    Text((800, 155), "Position y2:", 34, "black", id=123, hidden=True), # coord2[1]
 ]
 
 # Logique de création de boutons se répète, donc automatisation :
@@ -91,10 +91,10 @@ for i in range(14):
                                               id=(i+1) * 2 - 1 + 100, hidden=True))
     button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png",
                                      (45, 45), id=(i+1) * 2 + 100, hidden=True))
-    text_editor_list.append(Text((x - 20, 105 + y), "", 34, Color.dict["black"], id=(i+1) * 2 + 100, hidden=True),)
+    text_editor_list.append(Text((x - 20, 105 + y), "", 34, "black", id=(i+1) * 2 + 100, hidden=True),)
 
 # Textes constants
-fps_text = Text((10, 10), "FPS : 0", 34, Color.dict["black"])
+fps_text = Text((10, 10), "FPS : 0", 34, "black")
 debug_text_list = [fps_text]
 
 text_list = text_editor_list
