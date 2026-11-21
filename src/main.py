@@ -300,6 +300,7 @@ while running:
                         if current_level is not None:
                             current_level.save()
                         change_current_screen("main_menu", "assets/textures/main_menu_background.png", ui_main_menu_list, button_main_menu_list, [], main_menu)
+                        screen.set_caption()
 
                 # Changer de mode
                 # Control : 0, Drag : 1, Build : 2
@@ -568,6 +569,7 @@ while running:
                         change_current_screen("play_menu", "assets/textures/fond.png", ui_play_menu_list, button_play_menu_list)
                     case 2:
                         change_current_screen("editor", "assets/textures/fond.png", ui_editor_list, button_editor_list, text_editor_list, main_1)
+                        screen.set_caption("Édition " + main_1.name)
                     case 3:
                         pass
                     case 4:
