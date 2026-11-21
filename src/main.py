@@ -306,22 +306,23 @@ while running:
 
                 # Changer de mode
                 # Control : 0, Drag : 1, Build : 2
-                if event.key == pygame.K_LSHIFT:
-                    mode += 1
-                    if mode == 3:
-                        mode = 0
-                    if mode != 0:
-                        control_selected_block = None
-                    # Changer la texture
-                    for button in button_list:
-                        if button.id == 2:
-                            match mode:
-                                case 0:
-                                    button.set_image("assets/textures/control_mode.png")
-                                case 1:
-                                    button.set_image("assets/textures/drag_mode.png")
-                                case 2:
-                                    button.set_image("assets/textures/build_mode.png")
+                if current_screen == "editor":
+                    if event.key == pygame.K_LSHIFT:
+                        mode += 1
+                        if mode == 3:
+                            mode = 0
+                        if mode != 0:
+                            control_selected_block = None
+                        # Changer la texture
+                        for button in button_list:
+                            if button.id == 2:
+                                match mode:
+                                    case 0:
+                                        button.set_image("assets/textures/control_mode.png")
+                                    case 1:
+                                        button.set_image("assets/textures/drag_mode.png")
+                                    case 2:
+                                        button.set_image("assets/textures/build_mode.png")
 
                 # Supprimer un bloc
                 if event.key == pygame.K_DELETE and control_selected_block is not None:
@@ -687,8 +688,6 @@ while running:
 
         for block in block_list:
             block.draw()
-            if isinstance(block, MovingBlock):
-                print(block.coord1)
 
         # Overlay par-dessus que si un bloc est sélectionné
         if control_selected_block is not None:

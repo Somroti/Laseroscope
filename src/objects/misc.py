@@ -89,6 +89,8 @@ class Screen:
         self.window.set_alpha(None)
         self.background_image = pygame.image.load(to_absolute_path(self.background_path)).convert_alpha()
         pygame.display.set_caption("Laseroscope")
+        self.icon = pygame.image.load(to_absolute_path("assets/textures/logo.png"))
+        pygame.display.set_icon(self.icon)
 
         # Surface laser
         self.laser_image = pygame.Surface((1618, 1000), pygame.SRCALPHA)
