@@ -1,6 +1,7 @@
 # Laseroscope
 ## Le meilleur jeu de lasers avec plein de mécaniques intéressantes !
-[![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)](https://www.python.org/downloads/release/python-3150/) ![Static Badge](https://img.shields.io/badge/pygame--ce-2.5.8-red.svg?style=flat&link=https%3A%2F%2Fpyga.me%2F) [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/qg3JYXRdvQ)
+[![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)](https://www.python.org/downloads/release/python-3150/) ![PyPI Version](https://img.shields.io/pypi/v/pygame-ce?style=for-the-badge&label=pygame-ce)
+ [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/qg3JYXRdvQ)
 ---
 
 ### Formules :
