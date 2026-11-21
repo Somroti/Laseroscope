@@ -464,7 +464,7 @@ while running:
                     text_entry_selected = button
 
     # Animation menu principal (besoin d'actualiser)
-    if current_screen == "main_menu" and was_mouse_on_button == is_mouse_on_button:
+    if current_screen == "main_menu" and was_mouse_on_button:
         do_object_moved = True
 
     # ---------- Mise à jour des textes dans l'interface "EDIT" ----------
@@ -595,6 +595,7 @@ while running:
         if do_object_moved or did_object_moved:
             did_object_moved = do_object_moved # Laisse 1 image supplémentaire actualisée après arrêt de mouvement
             do_object_moved = False
+            screen.update_surfaces()
 
             # ---------- Mise à jour des lasers ----------
 
@@ -678,7 +679,6 @@ while running:
         # Lasers et blocs
         for laser in laser_list:
             laser.draw()
-        screen.update_surfaces()
         screen.draw_lasers()
 
         for block in block_list:
