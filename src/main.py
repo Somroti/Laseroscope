@@ -80,7 +80,7 @@ text_editor_list = [
     Text((800, 155), "Position y2:", 34, Color.dict["black"], id=123, hidden=True), # coord2[1]
 ]
 
-# Logique de création de boutons se répète, donc automatisation:
+# Logique de création de boutons se répète, donc automatisation :
 for i in range(14):
     x = 618
     y = i * 50
@@ -118,6 +118,7 @@ is_mouse_on_button = False
 current_screen = "main_menu"
 is_overlay_reset = True
 show_debug_screen = False
+placing_help = False # Aide pour placer des blocs précisément
 
 left_pressed = False
 right_pressed = False
@@ -283,6 +284,9 @@ while running:
                         pygame.display.toggle_fullscreen()
                     update_zone_surfaces()
 
+                if event.key == pygame.K_SPACE: # Aide pour placer des blocs toggle
+                    placing_help = not placing_help
+
                 # Afficher la grille
                 if current_screen == "editor":
                     if event.key == pygame.K_LALT:
@@ -404,21 +408,21 @@ while running:
             if left_pressed and mode == 2:
                 match placing_block:
                     case "Mirror":
-                        block_list.append(Mirror(screen.get_real_mouse_pos(), 0))
+                        block_list.append(Mirror(screen.get_real_mouse_pos(placing_help=placing_help), 0))
                     case "Plain Block":
-                        block_list.append(PlainBlock(screen.get_real_mouse_pos(), 0))
+                        block_list.append(PlainBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0))
                     case "Bifacial Mirror":
-                        block_list.append(BifacialMirror(screen.get_real_mouse_pos(), 0))
+                        block_list.append(BifacialMirror(screen.get_real_mouse_pos(placing_help=placing_help), 0))
                     case "Laser Generator":
-                        block_list.append(LaserGenerator(screen.get_real_mouse_pos(), 0, Color.RED, 0))
+                        block_list.append(LaserGenerator(screen.get_real_mouse_pos(placing_help=placing_help), 0, Color.RED, 0))
                     case "Mirror Cube":
-                        block_list.append(MirrorCube(screen.get_real_mouse_pos(), 0))
+                        block_list.append(MirrorCube(screen.get_real_mouse_pos(placing_help=placing_help), 0))
                     case "Sensor":
-                        block_list.append(Sensor(screen.get_real_mouse_pos(), 0, 1))
+                        block_list.append(Sensor(screen.get_real_mouse_pos(placing_help=placing_help), 0, 1))
                     case "Disappearing Block":
-                        block_list.append(DisappearingBlock(screen.get_real_mouse_pos(), 0, 1))
+                        block_list.append(DisappearingBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, 1))
                     case "Moving Block":
-                        block_list.append(MovingBlock(screen.get_real_mouse_pos(), (0, 0), 0, 1))
+                        block_list.append(MovingBlock(screen.get_real_mouse_pos(placing_help=placing_help), (0, 0), 0, 1))
                 left_pressed = False
                 do_object_moved = True
 

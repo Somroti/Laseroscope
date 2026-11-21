@@ -155,10 +155,14 @@ class Screen:
         self.background_image = pygame.image.load(to_absolute_path(new_background_path)).convert_alpha()
         self.update_surfaces()
 
-    def get_real_mouse_pos(self):
+    def get_real_mouse_pos(self, placing_help=False):
         """ Trouve la coordonnée du curseur interprétable par le programme """
-        return (round((pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618), 2),
-                round(pygame.mouse.get_pos()[1] * 1000 / self.height, 2))
+        if not placing_help:
+            return (round((pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618), 2),
+                    round(pygame.mouse.get_pos()[1] * 1000 / self.height, 2))
+        return (round(
+            (pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618), -2),
+                round(pygame.mouse.get_pos()[1] * 1000 / self.height, -2))
 
     def draw(self):
         """ Se dessine (le fond) """
