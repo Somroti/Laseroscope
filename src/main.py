@@ -656,6 +656,7 @@ while running:
                         if not block.trigger_id in activated_trigger_list:
                             activated_trigger_list.append(block.trigger_id)            
 
+            for block in block_list:
                 # Bloc activable
                 if isinstance(block, TriggerableBlock):
                     block.activate(activated_trigger_list)
@@ -678,6 +679,8 @@ while running:
 
         for block in block_list:
             block.draw()
+            if isinstance(block, MovingBlock):
+                print(block.coord1)
 
         # Overlay par-dessus que si un bloc est sélectionné
         if control_selected_block is not None:
