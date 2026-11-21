@@ -55,6 +55,7 @@ class Block:
             dict_res["cauchys_coefficients"] = self.cauchys_coefficients
 
         if self.type == "MovingBlock":
+            dict_res["x"], dict_res["y"] = self.coord1
             dict_res["coord2"] = self.coord2
         return dict_res
 
