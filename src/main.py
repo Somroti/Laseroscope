@@ -140,9 +140,10 @@ try: # Ouvrir les paramètres
         settings = json.load(f)
         start_on_fullscreen = settings["fullscreen"]
         want_rpc = settings["rpc"]
+        max_fps = settings["max-fps"]
 except FileNotFoundError: # Créer un fichier de paramètres par défaut
     with open(to_absolute_path("user/settings.json"), "w", encoding="utf-8") as f:
-        json.dump({"fullscreen": False, "rpc": False}, f, indent=4)
+        json.dump({"fullscreen": False, "rpc": False, "max-fps": 60}, f, indent=4)
 
 # Initialisation Discord RPC
 if util.find_spec("pypresence", package=None) and want_rpc:
@@ -209,7 +210,7 @@ def change_current_screen(new_screen: str, new_background_path: str, new_ui_list
 # ---------- Boucle principale ----------
 while running:
     # Delta time en secondes (aled c de la physique)
-    dt = clock.tick(60) / 1000.0
+    dt = clock.tick(max_fps) / 1000.0
 
     frame_counter += 1 # frame counter entre 1 et 10 pour le FPS counter
     if frame_counter > 10:
@@ -301,6 +302,7 @@ while running:
                             current_level.save()
                         change_current_screen("main_menu", "assets/textures/main_menu_background.png", ui_main_menu_list, button_main_menu_list, [], main_menu)
                         screen.set_caption()
+                        do_object_moved = True
 
                 # Changer de mode
                 # Control : 0, Drag : 1, Build : 2
@@ -569,7 +571,7 @@ while running:
                         change_current_screen("play_menu", "assets/textures/fond.png", ui_play_menu_list, button_play_menu_list)
                     case 2:
                         change_current_screen("editor", "assets/textures/fond.png", ui_editor_list, button_editor_list, text_editor_list, main_1)
-                        screen.set_caption("Édition " + main_1.name)
+                        screen.set_caption("Édition " + current_level.name)
                     case 3:
                         pass
                     case 4:
