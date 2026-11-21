@@ -155,6 +155,13 @@ class Screen:
         self.background_image = pygame.image.load(to_absolute_path(new_background_path)).convert_alpha()
         self.update_surfaces()
 
+    def set_caption(self, caption: str | None = None) -> None:
+        """ Change le nom de la fenêtre """
+        if caption is None:
+            pygame.display.set_caption("Laseroscope")
+        else:
+            pygame.display.set_caption("Laseroscope - " + caption)
+
     def get_real_mouse_pos(self, placing_help=False):
         """ Trouve la coordonnée du curseur interprétable par le programme """
         if not placing_help:
