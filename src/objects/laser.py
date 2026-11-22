@@ -177,10 +177,7 @@ class Laser(Line):
                     else:
                         reflection_intensity = 0
 
-                if self.actual_medium is None:
-                    medium = None
-                else:
-                    medium = block
+                medium = self.actual_medium
 
                 # print(f"Réflexion {reflection_intensity}")
                 if 1000 <= reflection_intensity <= 20000: # Intensité < 1000 ou > 20000: laser n'apparait pas (trop faible ou trop fort))

@@ -303,6 +303,7 @@ while running:
                             current_level.save()
                         change_current_screen("main_menu", "assets/textures/main_menu_background.png", ui_main_menu_list, button_main_menu_list, [], main_menu)
                         screen.set_caption()
+                        grid_visible = False
                         do_object_moved = True
 
                 # Changer de mode
