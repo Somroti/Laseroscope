@@ -30,7 +30,7 @@
             "y": 897.8240302743613,
             "direction": 225,
             "type": "LaserGenerator",
-            "color": "RED",
+            "color": "MAGENTA",
             "trigger_id": 4
         },
         {
@@ -108,7 +108,7 @@
             "y": 424.7871333964049,
             "direction": 315,
             "type": "LaserGenerator",
-            "color": "BLUE",
+            "color": "ORANGE",
             "trigger_id": 5
         },
         {
