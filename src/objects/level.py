@@ -50,8 +50,14 @@ class Level:
                 case "WaterMedium":
                     new_block_list.append(WaterMedium((block["x"], block["y"]), block["direction"], tuple(block["size"])))
                 case "OpticalMedium":
+                    blocked_colors = []
+                    for blocked_color in block["blocked_colors"]:
+                        for i in Color.COLORLIST:
+                            if i["name"] == blocked_color:
+                                blocked_colors.append(i)
                     new_block_list.append(OpticalMedium((block["x"], block["y"]), block["direction"],
-                                                        tuple(block["size"]), tuple(block["rgb_color"]), tuple(block["cauchys_coefficients"])))
+                                                        tuple(block["size"]), tuple(block["rgb_color"]),
+                                                        tuple(block["cauchys_coefficients"]), blocked_colors))
 
         self.block_list = new_block_list[:]
 

@@ -93,6 +93,7 @@ class Laser(Line):
             self.end = end
 
             do_refraction = False
+
             # RÉFLEXION (si présente)
             if side.reflective:
                 #    (side.direction + 180) - (self.direction + 180) + side.direction
@@ -101,7 +102,7 @@ class Laser(Line):
                 # =  2 * side.direction - self.direction
 
                 # direction -> direction
-                # != i1 ou i2 etc -> écartement
+                # != i1 ou i2 etc -> écartement même si même unité
                 direction = 2 * side.direction - self.direction
 
                 # Miroir: réflexion TOTALE
@@ -109,66 +110,72 @@ class Laser(Line):
                     reflection_intensity = self.intensity
 
                 else:
-                    do_refraction = True
-                    # Soit Ii et Ir les intensités lumineuses des rayons incidents et réfléchit respectivement,
-                    # R le coefficient de réflexion en intensité, n1 et n2 les indices de réfraction des 2 milieux,
-                    # et i1 et i2 les angles incidents et de réfraction respectivement
+                    if not block.is_color_blocked(self.color):
+                        do_refraction = True
+                        # Soit Ii et Ir les intensités lumineuses des rayons incidents et réfléchit respectivement,
+                        # R le coefficient de réflexion en intensité, n1 et n2 les indices de réfraction des 2 milieux,
+                        # et i1 et i2 les angles incidents et de réfraction respectivement
 
-                    if self.actual_medium is None: # None = air
-                        n1 = 1 # Approximation de l'air
-                        n2 = block.get_refraction_index(self.wavelength)
-                    else:
-                        n1 = block.get_refraction_index(self.wavelength)
-                        n2 = 1 # Approximation de l'air
-
-                    # print(self.direction, side.direction)
-                    if (self.direction + 180) % 360 == (side.direction + 90) % 360 or (self.direction + 180) % 360 == (side.direction - 90) % 360:
-                        i1 = 0
-                    elif is_direction_superior((self.direction + 180) % 360, side.direction):
-                        if is_direction_superior((self.direction + 180) % 360, (side.direction + 90) % 360):
-                            i1 = ((self.direction + 180) % 360 - (side.direction + 90) % 360) % 360
+                        if self.actual_medium is None: # None = air
+                            n1 = 1 # Approximation de l'air
+                            n2 = block.get_refraction_index(self.wavelength)
                         else:
-                            i1 = ((side.direction + 90) % 360 - (self.direction + 180) % 360) % 360
-                    else:
-                        if is_direction_superior((self.direction + 180) % 360, (side.direction - 90) % 360):
-                            i1 = ((self.direction + 180) % 360 - (side.direction - 90) % 360) % 360
+                            n1 = block.get_refraction_index(self.wavelength)
+                            n2 = 1 # Approximation de l'air
+
+                        # print(self.direction, side.direction)
+                        if (self.direction + 180) % 360 == (side.direction + 90) % 360 or (self.direction + 180) % 360 == (side.direction - 90) % 360:
+                            i1 = 0
+                        elif is_direction_superior((self.direction + 180) % 360, side.direction):
+                            if is_direction_superior((self.direction + 180) % 360, (side.direction + 90) % 360):
+                                i1 = ((self.direction + 180) % 360 - (side.direction + 90) % 360) % 360
+                            else:
+                                i1 = ((side.direction + 90) % 360 - (self.direction + 180) % 360) % 360
                         else:
-                            i1 = ((side.direction - 90) % 360 - (self.direction + 180) % 360) % 360
-                    # print(i1)
+                            if is_direction_superior((self.direction + 180) % 360, (side.direction - 90) % 360):
+                                i1 = ((self.direction + 180) % 360 - (side.direction - 90) % 360) % 360
+                            else:
+                                i1 = ((side.direction - 90) % 360 - (self.direction + 180) % 360) % 360
+                        # print(i1)
 
-                    # angle limite, par défaut inexistant
-                    ilim = 1000 # Valeur abusée (pas de ilim)
-                    if n2/n1 < 1: # Condition d'existence
-                        #     sin(ilim) = n2 / n1
-                        # <=> ilim = arcsin(n2/n1)
-                        ilim = degrees(asin(n2/n1))
+                        # angle limite, par défaut inexistant
+                        ilim = 1000 # Valeur abusée (pas de ilim)
+                        if n2/n1 < 1: # Condition d'existence
+                            #     sin(ilim) = n2 / n1
+                            # <=> ilim = arcsin(n2/n1)
+                            ilim = degrees(asin(n2/n1))
 
-                    if i1 > ilim:
-                        # Réflexion totale:
-                        reflection_intensity = self.intensity
+                        if i1 > ilim:
+                            # Réflexion totale:
+                            reflection_intensity = self.intensity
 
-                        # Pas de réfraction
-                        do_refraction = False
+                            # Pas de réfraction
+                            do_refraction = False
+
+                        else:
+                            if i1 == 0:
+                                reflection_intensity = 0
+                            else:
+                                #     n1 * sin(i1) = n2 * sin(i2)
+                                # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
+                                # <=> i2 = arcsin(n1 * sin(i1) / n2)
+                                i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
+                                # print(i2)
+
+                                # On a Ir = R * Ii
+                                # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
+                                # rp = (n2 * cos(i1) - n1 * cos(i2)) / (n2 * cos(i1) + n1 * cos(i2))
+                                # R = (rs² + rp²) / 2
+
+                                # Polarisation s
+                                rs = (n1 * cos(radians(i1)) - n2 * cos(radians(i2))) / (n1 * cos(radians(i1)) + n2 * cos(radians(i2)))
+                                # Polarisation p
+                                rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
+                                R = (rs ** 2 + rp ** 2) / 2
+                                reflection_intensity = R * self.intensity
 
                     else:
-                        if i1 == 0:
-                            reflection_intensity = 0
-                        else:
-                            #     n1 * sin(i1) = n2 * sin(i2)
-                            # <=> (n1 * sin(i1)) / n2 = sin(i2)            (n2 != 0)
-                            # <=> i2 = arcsin(n1 * sin(i1) / n2)
-                            i2 = degrees(asin(n1 * sin(radians(i1)) / n2))
-                            # print(i2)
-
-                            # On a Ir = R * Ii
-                            # rs = (n1 * cos(i1) - n2 * cos(i2)) / (n1 * cos(i1) + n2 * cos(i2))
-                            # rp = (n2 * cos(i1) - n1 * cos(i2)) / (n2 * cos(i1) + n1 * cos(i2))
-                            # R = (rs² + rp²) / 2
-
-                            rs = (n1 * cos(radians(i1)) - n2 * cos(radians(i2))) / (n1 * cos(radians(i1)) + n2 * cos(radians(i2)))
-                            rp = (n2 * cos(radians(i1)) - n1 * cos(radians(i2))) / (n2 * cos(radians(i1)) + n1 * cos(radians(i2)))
-                            R = (rs ** 2 + rp ** 2) / 2
-                            reflection_intensity = R * self.intensity
+                        reflection_intensity = 0
 
                 if self.actual_medium is None:
                     medium = None

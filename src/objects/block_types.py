@@ -16,11 +16,13 @@ class PlainBlock(Block):
 class OpticalMedium(Block):
     """ Milieu optique différent de l'air """
     def __init__(self, coord: tuple[float, float], direction: float, size: tuple,
-                 rgb_color: tuple[int,int,int], cauchys_coefficients: tuple[float, float]) -> None:
+                 rgb_color: tuple[int,int,int],
+                 cauchys_coefficients: tuple[float, float], blocked_colors: list[dict] = []) -> None:
         super().__init__(coord, direction, "assets/textures/optical_medium.png", size, antialiased=False)
 
         self.rgb_color = rgb_color
         self.type = "OpticalMedium"
+        self.blocked_colors = blocked_colors
 
         # Texture dynamique
         image = pygame.transform.scale(pygame.image.load(to_absolute_path(self.texture_path)).convert_alpha(), (150, 150))
@@ -54,6 +56,13 @@ class OpticalMedium(Block):
     def get_refraction_index(self, wavelength):
         """ Renvoie l'indice de réfraction du milieu à partir de la longueur d'onde de la lumière """
         return self.cauchys_coefficients[0] + (self.cauchys_coefficients[1] / (wavelength ** 2))
+
+    def is_color_blocked(self, color_to_test: dict) -> bool:
+        """ Vérifie si la couleur est bloquée par le milieu """
+        for color in self.blocked_colors:
+            if color["name"] == color_to_test["name"]:
+                return True
+        return False
 
     def set_size_and_colors(self, new_size: tuple[int, int], new_rgb_color: tuple[int,int,int]) -> None:
         """ Change la taille et change la texture car dynamique """

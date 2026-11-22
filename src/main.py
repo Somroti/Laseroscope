@@ -78,10 +78,11 @@ text_editor_list = [
     Text((125, 655), "Cauchy's coefficient B:", 34, "black", id=123, hidden=True), # cauchy's coefficients[1]
     Text((800, 105), "Position x2:", 34, "black", id=123, hidden=True), # coord2[0]
     Text((800, 155), "Position y2:", 34, "black", id=123, hidden=True), # coord2[1]
+    Text((800, 205), "Blocked colors:", 34, "black", id=123, hidden=True), # blocked colors
 ]
 
 # Logique de création de boutons se répète, donc automatisation :
-for i in range(14):
+for i in range(15):
     x = 618
     y = i * 50
     if i > 11:

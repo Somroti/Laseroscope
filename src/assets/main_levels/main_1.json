@@ -2,8 +2,8 @@
     "name": "Main 1",
     "block_list": [
         {
-            "x": 1099.6,
-            "y": 605.2,
+            "x": 1024.6,
+            "y": 530.2,
             "direction": 60,
             "type": "LaserGenerator",
             "color": "BLUE",
@@ -118,7 +118,7 @@
             "trigger_id": 0
         },
         {
-            "x": 918.15,
+            "x": 918.1500000000001,
             "y": 284.5,
             "direction": 315,
             "type": "LaserGenerator",
@@ -132,8 +132,8 @@
             "type": "PlainBlock"
         },
         {
-            "x": 1390.55,
-            "y": 611.92,
+            "x": 1465.55,
+            "y": 536.92,
             "direction": 235,
             "type": "OpticalMedium",
             "size": [
@@ -148,6 +148,9 @@
             "cauchys_coefficients": [
                 9.9,
                 1e-14
+            ],
+            "blocked_colors": [
+                "INDIGO"
             ]
         },
         {

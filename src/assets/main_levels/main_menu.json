@@ -80,7 +80,8 @@
             "cauchys_coefficients": [
                 6.1,
                 9.191e-15
-            ]
+            ],
+            "blocked_colors": []
         },
         {
             "x": 809,
@@ -99,7 +100,8 @@
             "cauchys_coefficients": [
                 1.1,
                 1.91e-16
-            ]
+            ],
+            "blocked_colors": []
         },
         {
             "x": 1495.8495742667928,

@@ -53,6 +53,10 @@ class Block:
         if self.type == "OpticalMedium":
             dict_res["rgb_color"] = self.rgb_color
             dict_res["cauchys_coefficients"] = self.cauchys_coefficients
+            blocked_colors = []
+            for i in self.blocked_colors:
+                blocked_colors.append(i["name"])
+            dict_res["blocked_colors"] = blocked_colors
 
         if self.type == "MovingBlock":
             dict_res["x"], dict_res["y"] = self.coord1
@@ -222,6 +226,15 @@ class Block:
                     self.coord2 = (float(button_value), self.coord2[1])
                 case 127:
                     self.coord2 = (self.coord2[0], float(button_value))
+                case 129:
+                    blocked_colors = []
+                    for c in button_value:
+                        if c != " ":
+                            for color in Color.COLORLIST:
+                                if c.upper() == color["name"][0]:
+                                    blocked_colors.append(color)
+                    self.blocked_colors = blocked_colors
+
 
             if self.type == "OpticalMedium" \
                 or self.type == "DiamondMedium" \
@@ -241,7 +254,7 @@ class Block:
 
         
 
-    def get_attribute_id_for_edit_interface(self) -> list[int]:
+    def get_attribute_id_for_edit_interface(self) -> tuple[list[int], dict]:
         """ Renvoie la liste des id de boutons qui doivent apparaître,
         car ils correspondent à des attributs """
         returned_list = [101, 102, 103, 104, 105, 106] # Coords xy + direction toujours là
@@ -291,6 +304,14 @@ class Block:
                     returned_list.append(127)
                     returned_list.append(128)
                     returned_dict[127] = self.coord2[1]
+                case "blocked_colors":
+                    returned_list.append(129)
+                    returned_list.append(130)
+                    blocked_colors = ""
+                    for color in self.blocked_colors:
+                        blocked_colors += color["name"][0] + " "
+                    returned_dict[129] = blocked_colors
+
         return returned_list, returned_dict
                     
 
