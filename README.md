@@ -35,9 +35,14 @@
  - [Coefficients de Fresnel](https://fr.wikipedia.org/wiki/Coefficients_de_Fresnel)
  - [Angle limite (rélexion totale)](https://fr.wikipedia.org/wiki/R%C3%A9flexion_totale)
 
+#### D'autres ont été faites via la documentation de modules:
+ - [Pygame](https://www.pygame.org/docs/)
+ - [Pygame-ce](https://pyga.me/docs/)
+
 > [!WARNING]
 > **SEULE LA FONCTION "barycentric formula" EST UN MORCEAU DE CODE PRÉLEVÉ SUR INTERNET**
-###### Source: https://www.geeksforgeeks.org/dsa/check-whether-a-given-point-lies-inside-a-triangle-or-not 
+> ###### Source: https://www.geeksforgeeks.org/dsa/check-whether-a-given-point-lies-inside-a-triangle-or-not 
+> Le code a été fait **SANS IA** bien-sûr :D
 
 > [!TIP]
 > __Python 3.15__ est recommandé avec __Pygame-ce__. __Pypresence__ est optionnel :).
