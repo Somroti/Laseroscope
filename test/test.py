@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 
 from objects.block import Block
 from objects.laser import Laser
-from objects.line import Line
+from objects.geometry import Line
 from objects.block_types import *
 from objects.misc import Color, is_direction_superior
 

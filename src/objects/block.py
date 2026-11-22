@@ -1,6 +1,6 @@
 """ Bloc de base """
 from math import sqrt, sin, cos, atan, radians
-from objects.line import Point, Side
+from objects.geometry import Point, Side
 from objects.misc import Color, screen, barycentric_formula, to_absolute_path
 from pygame.image import load
 from objects.block_types import *

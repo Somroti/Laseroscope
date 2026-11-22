@@ -1,7 +1,7 @@
 """ Divers """
 import os
 import pygame
-from objects.line import Point
+from objects.geometry import Point
 
 # Unité de mesure des blocs
 U = 75

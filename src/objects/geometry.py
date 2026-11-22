@@ -1,5 +1,5 @@
 """ L'aspect purement géométrique: les points et les lignes """
-from math import tan, atan, radians, degrees
+from math import cos, sin, tan, atan, radians, degrees, isclose
 
 class Point:
     """ Point :
@@ -28,7 +28,7 @@ class Line:
     — le point d'arrivée, si segment (x, y)
     """
 
-    def __init__(self, slope, y_intercept, go_right: bool, start = None, end = None) -> None:
+    def __init__(self, slope: float, y_intercept: float, go_right: bool, start = None, end = None) -> None:
         self.slope = slope
         self.y_intercept = y_intercept
         self.go_right = go_right
@@ -197,6 +197,17 @@ class Line:
 
         self.update_direction()
 
+    def set_equation_from_slope_and_point(self, slope: float, point: Point) -> None:
+        """ Trouve l'équation de droite en fonction de la position d'un direction et d'un point lui appartenant """
+        self.slope = slope
+        self.update_direction()
+
+        if self.slope is not None:
+            self.y_intercept = point.y - (self.slope * point.x)
+        else:
+            self.y_intercept = point.x
+
+
 class Side(Line):
     """ Côté, réfléchissant ou non """
     def __init__(self, slope: float|None, y_intercept: float|None, go_right: bool, start=None, end=None) -> None:
@@ -204,3 +215,37 @@ class Side(Line):
         self.reflective = False
         self.refractive = False
         self.ignore = False
+
+
+class ArcOfACircle:
+    """ Arc de cercle:
+     - rayon
+     - centre
+     - intervalle direction """
+    def __init__(self, radius: float, center: Point, start_direction: float, end_direction: float) -> None:
+        self.radius = radius
+        self.center = center
+        self.start_direction = start_direction
+        self.end_direction = end_direction
+
+    def get_tangente_of_a_point(self, pointa: Point) -> Line | None:
+        """ Trouve la tangente à un point du cercle
+        Précondition: le point est sur l'arc """
+
+        # Si A appartient à l'arc,
+        # xa = r * cos(t) + x
+        # ya = r * sin(t) + y
+        # Avec t = direction du verteur OA,
+        # x = xo et y = yo du centre O(xo, yo)
+        oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
+        oa.set_equation_from_points(self.center, pointa, True)
+        t = oa.direction + 270
+
+        if not (isclose(pointa.x, self.radius * cos(radians(t)) + self.center.x) \
+        or isclose(pointa.y, self.radius * sin(radians(t)) + self.center.y) \
+        or self.start_direction < t < self.end_direction):
+            return None
+
+        tangente = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_slope_and_point()
+        tangente.set_equation_from_slope_and_point(tan(radians(360-(t+90))), pointa)
+        return tangente

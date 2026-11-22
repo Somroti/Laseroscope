@@ -2,7 +2,7 @@
 import pygame
 from math import cos, sin, radians
 from objects.block import Block
-from objects.line import Point
+from objects.geometry import Point
 from objects.misc import to_absolute_path, screen
 
 # Bloc Plein

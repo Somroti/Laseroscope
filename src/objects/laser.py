@@ -2,7 +2,7 @@
 from math import sqrt, cos, sin, asin, radians, degrees
 from objects.block import Block
 from objects.block_types import *
-from objects.line import *
+from objects.geometry import *
 from objects.misc import screen, Color, is_direction_superior
 
 
