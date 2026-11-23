@@ -142,6 +142,7 @@ class Line:
         """ Trouve le coefficient directeur de la droite en fonction d'un direction
         Précondition: direction >= 0 """
         assert direction >= 0
+        direction = round(direction, 2)
 
         if 0 <= direction < 180:
             self.go_right = True # En bas considéré à droite

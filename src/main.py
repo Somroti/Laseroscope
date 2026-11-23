@@ -20,6 +20,7 @@ music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
+main_2 = Level("assets/main_levels/main_2.json")
 main_menu = Level("assets/main_levels/main_menu.json")
 # Charger le menu principal
 current_level = main_menu # À modifier dynamiquement
@@ -573,7 +574,7 @@ while running:
                     case 1:
                         change_current_screen("play_menu", "assets/textures/fond.png", ui_play_menu_list, button_play_menu_list)
                     case 2:
-                        change_current_screen("editor", "assets/textures/fond.png", ui_editor_list, button_editor_list, text_editor_list, main_1)
+                        change_current_screen("editor", "assets/textures/fond.png", ui_editor_list, button_editor_list, text_editor_list, main_2)
                         screen.set_caption("Édition " + current_level.name)
                     case 3:
                         pass
@@ -627,7 +628,6 @@ while running:
                     added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
                     for added_laser in added_lasers:
                         waiting_lasers.append(added_laser)
-                        # print(added_laser.direction)
                     # print(added_lasers)
 
                     if len(waiting_lasers) != 0:
@@ -644,10 +644,9 @@ while running:
                             laser_list.append(waiting_lasers[0]) # La liste change
                             redo = True
                             previous_laser = waiting_lasers.pop(0)
-
-                        # input("Pass") # Stopper pour les tests
-            
-            screen.reset_surface()
+                        
+                        # if current_screen == "editor":
+                            # input("Pass") # Stopper pour les tests
 
             # ---------- Mise à jour des capteurs et blocs activables ----------
 
@@ -684,6 +683,7 @@ while running:
             screen.draw_grid()
 
         # Lasers et blocs
+        screen.reset_surface()
         for laser in laser_list:
             laser.draw()
         screen.draw_lasers()

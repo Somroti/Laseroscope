@@ -1,0 +1,838 @@
+{
+    "name": "Main 2",
+    "block_list": [
+        {
+            "x": 116.23,
+            "y": 187.31,
+            "direction": 85,
+            "type": "LaserGenerator",
+            "color": "YELLOW",
+            "trigger_id": 0
+        },
+        {
+            "x": 1373.92,
+            "y": 83.25,
+            "direction": 300,
+            "type": "LaserGenerator",
+            "color": "GREEN",
+            "trigger_id": 0
+        },
+        {
+            "x": 755.48,
+            "y": 576.81,
+            "direction": 330,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 992.37,
+            "y": 93.47999999999999,
+            "direction": 0,
+            "type": "PlainBlock"
+        },
+        {
+            "x": 361.03,
+            "y": 434.09,
+            "direction": 265,
+            "type": "Mirror"
+        },
+        {
+            "x": 960.64,
+            "y": 324.08,
+            "direction": 95,
+            "type": "BifacialMirror"
+        },
+        {
+            "x": 1354.09,
+            "y": 457.88,
+            "direction": 335,
+            "type": "Sensor",
+            "trigger_id": 1
+        },
+        {
+            "x": 96.41,
+            "y": 324.08,
+            "direction": 80,
+            "type": "LaserGenerator",
+            "color": "BLUE",
+            "trigger_id": 0
+        },
+        {
+            "x": 1532.49,
+            "y": 762.14,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 35.96,
+            "y": 37.66,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 55.78,
+            "y": 38.65,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 95.42,
+            "y": 43.61,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 111.28,
+            "y": 41.63,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 111.28,
+            "y": 41.63,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 120.2,
+            "y": 41.63,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 136.06,
+            "y": 42.62,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 154.89,
+            "y": 44.6,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 163.81,
+            "y": 46.58,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 165.79,
+            "y": 47.57,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 212.37,
+            "y": 47.57,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 212.37,
+            "y": 47.57,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 233.18,
+            "y": 46.58,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 295.62,
+            "y": 43.61,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 351.12,
+            "y": 41.63,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 429.42,
+            "y": 41.63,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 508.7,
+            "y": 41.63,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 608.8,
+            "y": 368.68,
+            "direction": 45,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 1
+        },
+        {
+            "x": 628.62,
+            "y": 41.63,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 704.94,
+            "y": 42.62,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "INDIGO",
+            "trigger_id": 0
+        },
+        {
+            "x": 778.28,
+            "y": 42.62,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "MAGENTA",
+            "trigger_id": 0
+        },
+        {
+            "x": 822.88,
+            "y": 34.69,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 850.63,
+            "y": 31.71,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 894.23,
+            "y": 29.73,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 934.87,
+            "y": 27.75,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 994.33,
+            "y": 23.79,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1067.67,
+            "y": 33.7,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1115.24,
+            "y": 39.64,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1140.02,
+            "y": 36.67,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1282.74,
+            "y": 1.98,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1297.6,
+            "y": 1.98,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1317.42,
+            "y": 3.96,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1463.11,
+            "y": 26.76,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1564.2,
+            "y": 25.77,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1582.04,
+            "y": 25.77,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1518.61,
+            "y": 28.74,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1495.82,
+            "y": 32.71,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1429.42,
+            "y": 27.75,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1428.43,
+            "y": 27.75,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1370.94,
+            "y": 27.75,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1337.25,
+            "y": 30.72,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1314.45,
+            "y": 32.71,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1226.24,
+            "y": 34.69,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1226.24,
+            "y": 34.69,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1163.81,
+            "y": 43.61,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1245.08,
+            "y": 35.68,
+            "direction": 0,
+            "type": "LaserGenerator",
+            "color": "RED",
+            "trigger_id": 0
+        },
+        {
+            "x": 1078.57,
+            "y": 379.58,
+            "direction": 0,
+            "type": "MovingBlock",
+            "trigger_id": 1,
+            "coord2": [
+                0,
+                0
+            ]
+        },
+        {
+            "x": 819.9,
+            "y": 531.22,
+            "direction": 0,
+            "type": "MovingBlock",
+            "trigger_id": 1,
+            "coord2": [
+                0,
+                0
+            ]
+        },
+        {
+            "x": 287.69,
+            "y": 362.74,
+            "direction": 0,
+            "type": "MovingBlock",
+            "trigger_id": 1,
+            "coord2": [
+                0,
+                0
+            ]
+        },
+        {
+            "x": 143.99,
+            "y": 671.95,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 161.82,
+            "y": 676.91,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 227.24,
+            "y": 669.97,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 300.58,
+            "y": 666.01,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 300.58,
+            "y": 666.01,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 403.65,
+            "y": 662.04,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 501.77,
+            "y": 654.11,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 581.05,
+            "y": 653.12,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 782.24,
+            "y": 650.15,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 800.08,
+            "y": 660.06,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 922.97,
+            "y": 666.01,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 1132.09,
+            "y": 583.75,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 1187.59,
+            "y": 538.16,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 1294.63,
+            "y": 529.24,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 1327.33,
+            "y": 597.62,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 427.43,
+            "y": 326.07,
+            "direction": 0,
+            "type": "DisappearingBlock",
+            "trigger_id": 1
+        },
+        {
+            "x": 1241.11,
+            "y": 240.83,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1278.77,
+            "y": 240.83,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1310.49,
+            "y": 237.86,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1335.26,
+            "y": 247.77,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1339.23,
+            "y": 274.53,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1338.24,
+            "y": 302.28,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1338.24,
+            "y": 338.95,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1342.2,
+            "y": 375.62,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1377.88,
+            "y": 383.55,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1407.61,
+            "y": 377.6,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1435.36,
+            "y": 379.58,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1456.18,
+            "y": 234.89,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1423.47,
+            "y": 227.95,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1384.82,
+            "y": 237.86,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1365.0,
+            "y": 258.67,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1365.0,
+            "y": 284.44,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1337.25,
+            "y": 353.82,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1327.33,
+            "y": 375.62,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1257.96,
+            "y": 384.54,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1235.16,
+            "y": 207.14,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1243.09,
+            "y": 156.59,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1465.1,
+            "y": 401.39,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1468.07,
+            "y": 450.94,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1468.07,
+            "y": 453.91,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1289.67,
+            "y": 371.66,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1454.19,
+            "y": 188.31,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1453.2,
+            "y": 145.69,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1262.91,
+            "y": 398.41,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1272.83,
+            "y": 428.15,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1245.08,
+            "y": 352.82,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1228.23,
+            "y": 300.3,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1235.16,
+            "y": 288.4,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1280.75,
+            "y": 291.38,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1282.74,
+            "y": 300.3,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1286.7,
+            "y": 314.17,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1287.69,
+            "y": 319.13,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1306.52,
+            "y": 317.15,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1316.43,
+            "y": 310.21,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1331.3,
+            "y": 312.19,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1424.46,
+            "y": 314.17,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1425.45,
+            "y": 313.18,
+            "direction": 0,
+            "type": "MirrorCube"
+        },
+        {
+            "x": 1425.45,
+            "y": 313.18,
+            "direction": 0,
+            "type": "MirrorCube"
+        }
+    ],
+    "background_color": [
+        0,
+        0,
+        0
+    ]
+}

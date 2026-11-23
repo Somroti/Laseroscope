@@ -57,6 +57,7 @@ class Laser(Line):
                             collision_point_list.append(collision_point)
                             collision_side_list.append(side)
                             collision_block_list.append(element)
+
         return collision_point_list, collision_side_list, collision_block_list
 
     def get_closest_point(self, point_list: list[Point], side_list: list[Side], block_list: list[Block]) -> tuple[Point, Side, Block] | tuple[None, None, None]:
