@@ -1,7 +1,10 @@
 # Laseroscope
 ## Le meilleur jeu de lasers avec plein de mécaniques intéressantes !
-[![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)](https://www.python.org/downloads/release/python-3150/) ![PyPI Version](https://img.shields.io/pypi/v/pygame-ce?style=for-the-badge&label=pygame-ce)
- [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/qg3JYXRdvQ)
+[![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)](https://www.python.org/downloads/release/python-3150/) [![PyPI Version](https://img.shields.io/pypi/v/pygame-ce?style=for-the-badge&label=pygame-ce)](https://pyga.me) [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/qg3JYXRdvQ)
+---
+
+> [!TIP]
+> __Python 3.15__ est recommandé avec __Pygame-ce__. __Pypresence__ est optionnel :).
 ---
 
 ### Formules :
@@ -12,6 +15,17 @@
 - __Loi de Cauchy simplifiée sur l'optique :__ $$n = A + \frac{B}{\lambda ^ 2}$$
 - __Coefficients de Fresnel :__ $$r_s = \frac{n_1 \times cos(\theta_1) - n_2 \times cos(\theta_2)} {n_1 \times cos(\theta_1) + n_2 \times cos(\theta_2)}$$ et $$r_p = \frac {n_2 \times cos(\theta_1) - n_1 \times cos(\theta_2)} {n_2 \times cos(\theta_1) + n_1 \times cos(\theta_2)}$$ et $$R = \frac{{r_s} ^ 2 + {r_p} ^ 2}{2}$$
 - __Calcul des intensités :__ $$I_r = R \times I_i$$ et $$I_t = I_i - I_r$$
+
+---
+### Mécanisme de rendu
+
+```mermaid
+flowchart LR
+A[Chemin relatif de l'image] -->|Fonction to_absolute_path| B[Chemin absolu de l'image]
+    B --> |Chargement de l'image| C[Image brute]
+    C --> |Méthode de Screen| D[Surface tournée et redimensionnée à partir de la taille de l'écran]
+    D --> |Méthode draw| E[Affichage]
+```
 
 ---
 ### Pourquoi ce jeu est-il super ?
@@ -28,6 +42,11 @@
 ---
 ### Sources :
 
+> [!WARNING]
+> **SEULE LA FONCTION "barycentric formula" EST UN MORCEAU DE CODE PRÉLEVÉ SUR INTERNET**
+> ###### Source: https://www.geeksforgeeks.org/dsa/check-whether-a-given-point-lies-inside-a-triangle-or-not 
+> Le code a été fait **SANS IA** bien-sûr :D
+
 #### De nombreuses recherches, surtout mathématiques et de physique, ont été effectuées pour réaliser ce projet :
  - [Formule pour obtenir les coins d'un rectangle penché](src/objects/schéma%20de%20la%20mort.png)
  - Loi de Sneil-Descartes sur la réflexion et réfraction : cours de physique-chimie:
@@ -38,11 +57,3 @@
 #### D'autres ont été faites via la documentation de modules:
  - [Pygame](https://www.pygame.org/docs/)
  - [Pygame-ce](https://pyga.me/docs/)
-
-> [!WARNING]
-> **SEULE LA FONCTION "barycentric formula" EST UN MORCEAU DE CODE PRÉLEVÉ SUR INTERNET**
-> ###### Source: https://www.geeksforgeeks.org/dsa/check-whether-a-given-point-lies-inside-a-triangle-or-not 
-> Le code a été fait **SANS IA** bien-sûr :D
-
-> [!TIP]
-> __Python 3.15__ est recommandé avec __Pygame-ce__. __Pypresence__ est optionnel :).
