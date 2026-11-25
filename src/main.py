@@ -60,6 +60,7 @@ button_editor_list = [
     Button((920, 900), "assets/textures/diamond_medium_item.png", (90, 90), id=12),
     Button((1020, 900), "assets/textures/glass_medium_item.png", (90, 90), id=13),
     Button((1120, 900), "assets/textures/water_medium_item.png", (90, 90), id=14),
+    Button((1120, 900), "assets/textures/custom_medium_item.png", (90, 90), id=15),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
@@ -444,6 +445,8 @@ while running:
                         block_list.append(GlassMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
                     case "Water Medium":
                         block_list.append(WaterMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
+                    case "Custom Medium":
+                        block_list.append(OpticalMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100), (255, 20, 20), (1.5, 3e-14), [])) # Valeurs par défaut un peu random mais j'ai pas d'ordre d'idée
                 left_pressed = False
                 do_object_moved = True
 
@@ -533,6 +536,8 @@ while running:
                         placing_block = "Glass Medium"
                     case 14:
                         placing_block = "Water Medium"
+                    case 15:
+                        placing_block = "Custom Medium"
 
                     # Changer de mode
                     case 2:
