@@ -1,6 +1,6 @@
 """ Bloc de base """
 from math import sqrt, sin, cos, atan, radians
-from objects.geometry import Point, Side
+from objects.geometry import Point, Side, Line
 from objects.misc import Color, screen, barycentric_formula, to_absolute_path
 from pygame.image import load
 from objects.block_types import *
@@ -14,7 +14,7 @@ class Block:
     - taille a et b
     """
     def __init__(self, coord: tuple[float,float], direction: float, texture_path: str,
-                 size: tuple, antialiased=True) -> None:
+                 size: tuple, can_be_rotated = False, line_direction: float|None = None, antialiased=True) -> None:
         self.trigger_id = None
         self.color = None
         self.type = None
@@ -30,13 +30,19 @@ class Block:
         self.set_sides()
         self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
         self.antialiased = antialiased
+        self.can_be_rotated = can_be_rotated # Décide si l'objet peut être bougé par le joueur ou non
+        if line_direction is not None: # ligne associée au bloc si il peut être modifié
+            self.line = Line(None, None, True)
+            self.line.set_equation_from_direction_and_point(float(line_direction), Point(self.x, self.y))
+        else:
+            self.line = None 
         
         self.surface = screen.get_surface((self.a, self.b), self.image, self.direction)
         self.update_surface()
 
     def to_dict(self):
         """ Renvoie un dictionnaire des attributs du bloc """
-        dict_res = {"x": self.x, "y": self.y, "direction": self.direction, "type": self.type}
+        dict_res = {"x": self.x, "y": self.y, "direction": self.direction, "type": self.type, "can_be_rotated": self.can_be_rotated}
         if self.type == "LaserGenerator":
             dict_res["color"] = self.color["name"]
 
@@ -61,6 +67,11 @@ class Block:
         if self.type == "MovingBlock":
             dict_res["x"], dict_res["y"] = self.coord1
             dict_res["coord2"] = self.coord2
+            
+        if self.line is not None:
+            dict_res["line"] = self.line.direction
+        else:
+            dict_res["line"] = None
         return dict_res
 
     def set_corners(self) -> None:
@@ -234,6 +245,14 @@ class Block:
                                 if c.upper() == color["name"][0]:
                                     blocked_colors.append(color)
                     self.blocked_colors = blocked_colors
+                case 131:
+                    self.can_be_rotated = bool(button_value)
+                case 133:
+                    if button_value != "":
+                        self.line = Line(None, None, True)
+                        self.line.set_equation_from_direction_and_point(float(button_value), Point(self.x, self.y))
+                    else:
+                        self.line = None
 
 
             if self.type == "OpticalMedium" \
@@ -250,18 +269,23 @@ class Block:
             return True
 
         except ValueError:
-            return False
-
-        
+            return False   
 
     def get_attribute_id_for_edit_interface(self) -> tuple[list[int], dict]:
         """ Renvoie la liste des id de boutons qui doivent apparaître,
         car ils correspondent à des attributs """
-        returned_list = [101, 102, 103, 104, 105, 106] # Coords xy + direction toujours là
-        if self.type == "MovingBlock":
-            returned_dict = {101: self.coord1[0], 103: self.coord1[1], 105: self.direction}
+        returned_list = [101, 102, 103, 104, 105, 106, 131, 132, 133, 134] # Coords xy + direction toujours là
+        
+        if self.line is not None:
+            line = self.line.direction
         else:
-            returned_dict = {101: self.x, 103: self.y, 105: self.direction}
+            line = None
+        
+        
+        if self.type == "MovingBlock":
+            returned_dict = {101: self.coord1[0], 103: self.coord1[1], 105: self.direction, 131: self.can_be_rotated, 133: line}
+        else:
+            returned_dict = {101: self.x, 103: self.y, 105: self.direction, 131: self.can_be_rotated, 133: line}
         dict_attribute = self.to_dict()
         for attribute in dict_attribute:
             match attribute:

@@ -23,32 +23,32 @@ class Level:
         for block in block_list:
             match block["type"]:
                 case "Mirror":
-                    new_block_list.append(Mirror((block["x"], block["y"]), block["direction"]))
+                    new_block_list.append(Mirror((block["x"], block["y"]), block["direction"], block["can_be_rotated"], block["line"]))
                 case "BifacialMirror":
-                    new_block_list.append(BifacialMirror((block["x"], block["y"]), block["direction"]))
+                    new_block_list.append(BifacialMirror((block["x"], block["y"]), block["direction"], block["can_be_rotated"], block["line"]))
                 case "MirrorCube":
-                    new_block_list.append(MirrorCube((block["x"], block["y"]), block["direction"]))
+                    new_block_list.append(MirrorCube((block["x"], block["y"]), block["direction"], block["can_be_rotated"], block["line"]))
                 case "Sensor":
-                    new_block_list.append(Sensor((block["x"], block["y"]), block["direction"], block["trigger_id"]))
+                    new_block_list.append(Sensor((block["x"], block["y"]), block["direction"], block["trigger_id"], block["can_be_rotated"], block["line"]))
                 case "LaserGenerator":
                     for i in Color.COLORLIST:
                         if i["name"] == block["color"]:
                             color = i
-                    new_block_list.append(LaserGenerator((block["x"], block["y"]), block["direction"], color, block["trigger_id"]))
+                    new_block_list.append(LaserGenerator((block["x"], block["y"]), block["direction"], color, block["trigger_id"], block["can_be_rotated"], block["line"]))
                 case "DisappearingBlock":
                     new_block_list.append(DisappearingBlock((block["x"], block["y"]),
-                                                            block["direction"], block["trigger_id"]))
+                                                            block["direction"], block["trigger_id"], block["can_be_rotated"], block["line"]))
                 case "MovingBlock":
                     new_block_list.append(MovingBlock((block["x"], block["y"]), block["coord2"],
-                                                      block["direction"], block["trigger_id"]))
+                                                      block["direction"], block["trigger_id"], block["can_be_rotated"], block["line"]))
                 case "PlainBlock":
-                    new_block_list.append(PlainBlock((block["x"], block["y"]), block["direction"]))
+                    new_block_list.append(PlainBlock((block["x"], block["y"]), block["direction"], block["can_be_rotated"], block["line"]))
                 case "DiamondMedium":
-                    new_block_list.append(DiamondMedium((block["x"], block["y"]), block["direction"], tuple(block["size"])))
+                    new_block_list.append(DiamondMedium((block["x"], block["y"]), block["direction"], tuple(block["size"]), block["can_be_rotated"], block["line"]))
                 case "GlassMedium":
-                    new_block_list.append(GlassMedium((block["x"], block["y"]), block["direction"], tuple(block["size"])))
+                    new_block_list.append(GlassMedium((block["x"], block["y"]), block["direction"], tuple(block["size"]), block["can_be_rotated"], block["line"]))
                 case "WaterMedium":
-                    new_block_list.append(WaterMedium((block["x"], block["y"]), block["direction"], tuple(block["size"])))
+                    new_block_list.append(WaterMedium((block["x"], block["y"]), block["direction"], tuple(block["size"]), block["can_be_rotated"], block["line"]))
                 case "OpticalMedium":
                     blocked_colors = []
                     for blocked_color in block["blocked_colors"]:
@@ -57,7 +57,7 @@ class Level:
                                 blocked_colors.append(i)
                     new_block_list.append(OpticalMedium((block["x"], block["y"]), block["direction"],
                                                         tuple(block["size"]), tuple(block["rgb_color"]),
-                                                        tuple(block["cauchys_coefficients"]), blocked_colors))
+                                                        tuple(block["cauchys_coefficients"]), blocked_colors, block["can_be_rotated"], block["line"]))
 
         self.block_list = new_block_list[:]
 
