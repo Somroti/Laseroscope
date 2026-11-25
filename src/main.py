@@ -49,14 +49,16 @@ ui_editor_list = [
     ]
 button_editor_list = [
     # Boutons pour créer des objets
-    Button((120, 900), "assets/textures/mirror_item.png", (140, 140), id=1),
-    Button((280, 900), "assets/textures/plain_block_item.png", (140, 140), id=3),
-    Button((440, 900), "assets/textures/bifacial_mirror_item.png", (140, 140), id=4),
-    Button((600, 900), "assets/textures/laser_generator_item.png", (140, 140), id=5),
-    Button((760, 900), "assets/textures/mirror_cube_item.png", (140, 140), id=6),
-    Button((920, 900), "assets/textures/sensor_item.png", (140, 140), id=9),
-    Button((1080, 900), "assets/textures/disappearing_block_item.png", (140, 140), id=10),
-    Button((1240, 900), "assets/textures/moving_block_item.png", (140, 140), id=11),
+    Button((120, 900), "assets/textures/mirror_item.png", (90, 90), id=1),
+    Button((220, 900), "assets/textures/plain_block_item.png", (90, 90), id=3),
+    Button((320, 900), "assets/textures/bifacial_mirror_item.png", (90, 90), id=4),
+    Button((420, 900), "assets/textures/laser_generator_item.png", (90, 90), id=5),
+    Button((520, 900), "assets/textures/mirror_cube_item.png", (90, 90), id=6),
+    Button((620, 900), "assets/textures/sensor_item.png", (90, 90), id=9),
+    Button((720, 900), "assets/textures/disappearing_block_item.png", (90, 90), id=10),
+    Button((820, 900), "assets/textures/moving_block_item.png", (90, 90), id=11),
+    Button((920, 900), "assets/textures/diamond_medium_item.png", (90, 90), id=12),
+    Button((1020, 900), "assets/textures/glass_medium_item.png", (90, 90), id=13),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
@@ -435,6 +437,10 @@ while running:
                         block_list.append(DisappearingBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, 1))
                     case "Moving Block":
                         block_list.append(MovingBlock(screen.get_real_mouse_pos(placing_help=placing_help), (0, 0), 0, 1))
+                    case "Diamond Medium":
+                        block_list.append(DiamondMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
+                    case "Glass Medium":
+                        block_list.append(GlassMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
                 left_pressed = False
                 do_object_moved = True
 
@@ -518,6 +524,10 @@ while running:
                         placing_block = "Disappearing Block"
                     case 11:
                         placing_block = "Moving Block"
+                    case 12:
+                        placing_block = "Diamond Medium"
+                    case 13:
+                        placing_block = "Glass Medium"
 
                     # Changer de mode
                     case 2:
