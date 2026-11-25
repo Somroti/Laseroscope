@@ -59,6 +59,7 @@ button_editor_list = [
     Button((820, 900), "assets/textures/moving_block_item.png", (90, 90), id=11),
     Button((920, 900), "assets/textures/diamond_medium_item.png", (90, 90), id=12),
     Button((1020, 900), "assets/textures/glass_medium_item.png", (90, 90), id=13),
+    Button((1120, 900), "assets/textures/water_medium_item.png", (90, 90), id=14),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
@@ -441,6 +442,8 @@ while running:
                         block_list.append(DiamondMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
                     case "Glass Medium":
                         block_list.append(GlassMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
+                    case "Water Medium":
+                        block_list.append(WaterMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
                 left_pressed = False
                 do_object_moved = True
 
@@ -528,6 +531,8 @@ while running:
                         placing_block = "Diamond Medium"
                     case 13:
                         placing_block = "Glass Medium"
+                    case 14:
+                        placing_block = "Water Medium"
 
                     # Changer de mode
                     case 2:
