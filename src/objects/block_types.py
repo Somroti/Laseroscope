@@ -93,7 +93,7 @@ class DiamondMedium(OpticalMedium):
         self.type = "DiamondMedium"
 
 class GlassMedium(OpticalMedium):
-    """ Milieu: Verre (verre le plus courant en optique) """
+    """ Milieu: Verre (verre le plus courant en optique: verre crown dur (K5)) """
     def __init__(self, coord: tuple[float, float], direction: float, size: tuple, can_be_rotated = False, line_direction: float|None = None) -> None:
         super().__init__(coord, direction, size, (205, 205, 205), (1.522, 4.59e-15), [], can_be_rotated, line_direction)
         self.size = size
