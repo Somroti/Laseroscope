@@ -1,168 +1,168 @@
 {
     "name": "Main menu",
-    "block_list": [
+    "room_list": [
         {
-            "x": 1210.39545884579,
-            "y": 88.93093661305582,
-            "direction": 325,
-            "type": "LaserGenerator",
-            "can_be_rotated": false,
-            "color": "RED",
-            "trigger_id": 1,
-            "line": null
-        },
-        {
-            "x": 133.5033112582782,
-            "y": 246.92526017029329,
-            "direction": 65,
-            "type": "LaserGenerator",
-            "can_be_rotated": false,
-            "color": "BLUE",
-            "trigger_id": 2,
-            "line": null
-        },
-        {
-            "x": 211.08136234626303,
-            "y": 831.5988647114475,
-            "direction": 120,
-            "type": "LaserGenerator",
-            "can_be_rotated": false,
-            "color": "GREEN",
-            "trigger_id": 3,
-            "line": null
-        },
-        {
-            "x": 1341.639545884579,
-            "y": 897.8240302743613,
-            "direction": 225,
-            "type": "LaserGenerator",
-            "can_be_rotated": false,
-            "color": "MAGENTA",
-            "trigger_id": 4,
-            "line": null
-        },
-        {
-            "x": 809,
-            "y": 350,
-            "direction": 0,
-            "type": "DiamondMedium",
-            "can_be_rotated": false,
-            "size": [
-                600,
-                100
+            "block_list": [
+                {
+                    "x": 1210.39545884579,
+                    "y": 88.93093661305582,
+                    "direction": 325,
+                    "type": "LaserGenerator",
+                    "can_be_rotated": false,
+                    "color": "RED",
+                    "trigger_id": 1,
+                    "line": null
+                },
+                {
+                    "x": 133.5033112582782,
+                    "y": 246.92526017029329,
+                    "direction": 65,
+                    "type": "LaserGenerator",
+                    "can_be_rotated": false,
+                    "color": "BLUE",
+                    "trigger_id": 2,
+                    "line": null
+                },
+                {
+                    "x": 211.08136234626303,
+                    "y": 831.5988647114475,
+                    "direction": 120,
+                    "type": "LaserGenerator",
+                    "can_be_rotated": false,
+                    "color": "GREEN",
+                    "trigger_id": 3,
+                    "line": null
+                },
+                {
+                    "x": 1341.639545884579,
+                    "y": 897.8240302743613,
+                    "direction": 225,
+                    "type": "LaserGenerator",
+                    "can_be_rotated": false,
+                    "color": "MAGENTA",
+                    "trigger_id": 4,
+                    "line": null
+                },
+                {
+                    "x": 809,
+                    "y": 350,
+                    "direction": 0,
+                    "type": "DiamondMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        600,
+                        100
+                    ],
+                    "line": null
+                },
+                {
+                    "x": 649,
+                    "y": 650,
+                    "direction": 0,
+                    "type": "GlassMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        275,
+                        100
+                    ],
+                    "line": null
+                },
+                {
+                    "x": 969,
+                    "y": 650,
+                    "direction": 0,
+                    "type": "WaterMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        275,
+                        100
+                    ],
+                    "line": null
+                },
+                {
+                    "x": 809,
+                    "y": 800,
+                    "direction": 0,
+                    "type": "OpticalMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        600,
+                        100
+                    ],
+                    "rgb_color": [
+                        255,
+                        0,
+                        0
+                    ],
+                    "cauchys_coefficients": [
+                        6.1,
+                        9.191e-15
+                    ],
+                    "blocked_colors": [],
+                    "line": null
+                },
+                {
+                    "x": 809,
+                    "y": 500,
+                    "direction": 0,
+                    "type": "OpticalMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        600,
+                        100
+                    ],
+                    "rgb_color": [
+                        0,
+                        255,
+                        0
+                    ],
+                    "cauchys_coefficients": [
+                        1.1,
+                        1.91e-16
+                    ],
+                    "blocked_colors": [],
+                    "line": null
+                },
+                {
+                    "x": 1495.8495742667928,
+                    "y": 424.7871333964049,
+                    "direction": 315,
+                    "type": "LaserGenerator",
+                    "can_be_rotated": false,
+                    "color": "ORANGE",
+                    "trigger_id": 5,
+                    "line": null
+                },
+                {
+                    "x": 1511.7502477700693,
+                    "y": 164.5193260654113,
+                    "direction": 270,
+                    "type": "LaserGenerator",
+                    "can_be_rotated": false,
+                    "color": "RED",
+                    "trigger_id": 0,
+                    "line": null
+                },
+                {
+                    "x": 479.77,
+                    "y": 181.65,
+                    "direction": 315,
+                    "type": "Mirror",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 492.07,
+                    "y": -156.62,
+                    "direction": 0,
+                    "type": "LaserGenerator",
+                    "can_be_rotated": false,
+                    "color": "RED",
+                    "trigger_id": 0,
+                    "line": null
+                }
             ],
-            "line": null
-        },
-        {
-            "x": 649,
-            "y": 650,
-            "direction": 0,
-            "type": "GlassMedium",
-            "can_be_rotated": false,
-            "size": [
-                275,
-                100
-            ],
-            "line": null
-        },
-        {
-            "x": 969,
-            "y": 650,
-            "direction": 0,
-            "type": "WaterMedium",
-            "can_be_rotated": false,
-            "size": [
-                275,
-                100
-            ],
-            "line": null
-        },
-        {
-            "x": 809,
-            "y": 800,
-            "direction": 0,
-            "type": "OpticalMedium",
-            "can_be_rotated": false,
-            "size": [
-                600,
-                100
-            ],
-            "rgb_color": [
-                255,
-                0,
-                0
-            ],
-            "cauchys_coefficients": [
-                6.1,
-                9.191e-15
-            ],
-            "blocked_colors": [],
-            "line": null
-        },
-        {
-            "x": 809,
-            "y": 500,
-            "direction": 0,
-            "type": "OpticalMedium",
-            "can_be_rotated": false,
-            "size": [
-                600,
-                100
-            ],
-            "rgb_color": [
-                0,
-                255,
-                0
-            ],
-            "cauchys_coefficients": [
-                1.1,
-                1.91e-16
-            ],
-            "blocked_colors": [],
-            "line": null
-        },
-        {
-            "x": 1495.8495742667928,
-            "y": 424.7871333964049,
-            "direction": 315,
-            "type": "LaserGenerator",
-            "can_be_rotated": false,
-            "color": "ORANGE",
-            "trigger_id": 5,
-            "line": null
-        },
-        {
-            "x": 1511.7502477700693,
-            "y": 164.5193260654113,
-            "direction": 270,
-            "type": "LaserGenerator",
-            "can_be_rotated": false,
-            "color": "RED",
-            "trigger_id": 0,
-            "line": null
-        },
-        {
-            "x": 479.77,
-            "y": 181.65,
-            "direction": 315,
-            "type": "Mirror",
-            "can_be_rotated": false,
-            "line": null
-        },
-        {
-            "x": 492.07,
-            "y": -156.62,
-            "direction": 0,
-            "type": "LaserGenerator",
-            "can_be_rotated": false,
-            "color": "RED",
-            "trigger_id": 0,
-            "line": null
+            "background_path": "assets/textures/main_menu_background.png"
         }
-    ],
-    "background_color": [
-        255,
-        255,
-        255
     ]
 }

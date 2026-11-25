@@ -25,7 +25,8 @@ main_menu = Level("assets/main_levels/main_menu.json")
 # Charger le menu principal
 current_level = main_menu # À modifier dynamiquement
 current_level.load()
-block_list = current_level.block_list
+current_room = current_level.room_list[0]
+block_list = current_room.block_list
 
 # UI et boutons menu principal
 ui_main_menu_list = []
@@ -192,16 +193,18 @@ def change_current_screen(new_screen: str, new_background_path: str, new_ui_list
     global button_list
     global text_list
 
-    current_screen = new_screen
-    screen.set_background(new_background_path)
-
     if new_level is not None:
         current_level = new_level
         current_level.load()
-        block_list = current_level.block_list
+        current_room = current_level.room_list[0]
+        block_list = current_room.block_list
+        screen.set_background(current_level.room_list[0].background_path)
     else:
         current_level = None
+        current_room = None
         block_list = []
+    
+    current_screen = new_screen
     
     ui_list = new_ui_list[:]
     button_list = new_button_list[:]
