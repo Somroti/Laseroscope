@@ -53,7 +53,8 @@ class Block:
         if self.type == "DiamondMedium" \
         or self.type == "GlassMedium" \
         or self.type == "WaterMedium" \
-        or self.type == "OpticalMedium":
+        or self.type == "OpticalMedium" \
+        or self.type == "FinishBlock":
             dict_res["size"] = (self.a, self.b)
 
         if self.type == "OpticalMedium":

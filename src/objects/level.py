@@ -71,7 +71,7 @@ class Level:
                                                             tuple(block["size"]), tuple(block["rgb_color"]),
                                                             tuple(block["cauchys_coefficients"]), blocked_colors, block["can_be_rotated"], block["line"]))
                     case "FinishBlock":
-                        new_block_list.append(FinishBlock(((block["x"], block["y"]), block["direction"])))
+                        new_block_list.append(FinishBlock((block["x"], block["y"]), block["direction"], block["size"], block["can_be_rotated"], block["line"]))
 
             new_room_list.append(Room(new_block_list, background_path))
             self.room_list = new_room_list[:]
@@ -97,3 +97,4 @@ class Level:
     def create(self, name: str) -> None:
         """ Créer un niveau dans le chemin """
         self.name = name
+

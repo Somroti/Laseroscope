@@ -249,3 +249,22 @@ class Overlay(Block):
         self.set_drawing_point()
         self.set_sides()
         self.update_surface()
+
+# Bloc de fin de salle
+class FinishBlock(Sensor):
+    def __init__(self, coord: tuple[float, float], direction: float, size: tuple[int,int], can_be_rotated = False, line_direction: float|None = None) -> None:
+        super().__init__(coord, direction, 999, can_be_rotated, line_direction)
+        self.a, self.b = size
+        self.set_corners()
+        self.set_drawing_point()
+        self.set_sides()
+        
+        self.sidebc.ignore = True
+        self.sideda.ignore = True
+        self.set_image("assets/textures/image.png")
+        self.type = "FinishBlock"
+    
+    def update_surface(self):
+        """ Se dessine """
+        self.surface = screen.get_surface((self.a, self.b), self.image, self.direction)
+        

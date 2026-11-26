@@ -5,37 +5,37 @@
             "block_list": [
                 {
                     "x": 116.23,
-                    "y": 187.31,
+                    "y": 188.31,
                     "direction": 85,
                     "type": "LaserGenerator",
                     "can_be_rotated": false,
-                    "color": "YELLOW",
+                    "color": "RED",
                     "trigger_id": 0,
                     "line": null
                 },
                 {
-                    "x": 379.86,
-                    "y": 170.47,
-                    "direction": 137,
+                    "x": 475.67,
+                    "y": 191.28,
+                    "direction": 272,
                     "type": "Mirror",
-                    "can_be_rotated": false,
+                    "can_be_rotated": true,
                     "line": null
                 },
                 {
-                    "x": 923.97,
-                    "y": 671.95,
-                    "direction": 40,
+                    "x": 898.2,
+                    "y": 427.45000000000005,
+                    "direction": 45,
                     "type": "Mirror",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": 0.0
                 },
                 {
-                    "x": 949.73,
-                    "y": 143.71,
-                    "direction": 220,
+                    "x": 1214.72,
+                    "y": 94.13,
+                    "direction": 230,
                     "type": "Mirror",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": 90.0
                 },
                 {
                     "x": 699.98,
@@ -246,11 +246,55 @@
                     "line": null
                 },
                 {
-                    "x": 518.61,
-                    "y": 708.62,
-                    "direction": 0,
+                    "x": 457.17,
+                    "y": 725.47,
+                    "direction": 315,
                     "type": "Mirror",
                     "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 200.0,
+                    "y": 900.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 200.0,
+                    "y": 1000.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1075.0,
+                    "y": 900.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1075.0,
+                    "y": 1000.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1418.86,
+                    "y": 109.02,
+                    "direction": 0,
+                    "type": "FinishBlock",
+                    "can_be_rotated": false,
+                    "size": [
+                        120,
+                        200
+                    ],
                     "line": null
                 }
             ],

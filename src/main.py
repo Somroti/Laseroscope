@@ -26,6 +26,7 @@ main_menu = Level("assets/main_levels/main_menu.json")
 current_level = main_menu # À modifier dynamiquement
 current_level.load()
 current_room = current_level.room_list[0]
+index_current_room = 0
 block_list = current_room.block_list
 
 # UI et boutons menu principal
@@ -37,14 +38,15 @@ button_main_menu_list = [
     Button((969, 650), "assets/textures/credits.png", (275, 100), id=4),
     Button((809, 800), "assets/textures/quit.png", (600, 100), id=5)
 ]
-# UI et boutons éditeur
+
+# UI et boutons menu jouer
 ui_play_menu_list = []
 button_play_menu_list = []
 
 # UI, boutons et textes éditeur
 ui_editor_list = [
     # Fond d'éditeur : n'a pas de comportement
-    UI((810, 900), "assets/textures/editor_background.png", (1620, 220)),
+    UI((810, 900), "assets/textures/editor_background.png", (1620, 220), id=1),
     UI((809, 400), "assets/textures/edit_interface.png", (1418, 700), id=2, hidden=True)
     ]
 button_editor_list = [
@@ -60,7 +62,8 @@ button_editor_list = [
     Button((920, 900), "assets/textures/diamond_medium_item.png", (90, 90), id=12),
     Button((1020, 900), "assets/textures/glass_medium_item.png", (90, 90), id=13),
     Button((1120, 900), "assets/textures/water_medium_item.png", (90, 90), id=14),
-    Button((1120, 900), "assets/textures/custom_medium_item.png", (90, 90), id=15),
+    Button((1220, 900), "assets/textures/custom_medium_item.png", (90, 90), id=15),
+    Button((1320, 900), "assets/textures/finish_block_item.png", (90, 90), id=16),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
@@ -127,7 +130,9 @@ is_mouse_on_button = False
 current_screen = "main_menu"
 is_overlay_reset = True
 show_debug_screen = False
+f1_activated = False
 placing_help = False # Aide pour placer des blocs précisément
+rotation_speed = 5
 
 left_pressed = False
 right_pressed = False
@@ -186,7 +191,7 @@ def update_zone_surfaces() -> None:
     overlay.update_surface()
 update_zone_surfaces()
 
-def change_current_screen(new_screen: str, new_background_path: str, new_ui_list: list[UI],
+def change_current_screen(new_screen: str, new_ui_list: list[UI],
                           new_button_list: list[Button], new_text_list: list[Text] = [], new_level: Level | None = None) -> None:
     """ Change l'écran et le niveau chargé """
     # Variables globales
@@ -201,6 +206,7 @@ def change_current_screen(new_screen: str, new_background_path: str, new_ui_list
         current_level = new_level
         current_level.load()
         current_room = current_level.room_list[0]
+        index_current_room = 0
         block_list = current_room.block_list
         screen.set_background(current_level.room_list[0].background_path)
     else:
@@ -295,9 +301,29 @@ while running:
                                                                 | pygame.DOUBLEBUF)
                         pygame.display.toggle_fullscreen()
                     update_zone_surfaces()
-
+                
+                # Aligner
                 if event.key == pygame.K_SPACE: # Aide pour placer des blocs toggle
                     placing_help = not placing_help
+                
+                # Faire disparaître l'UI build_mode
+                if current_screen == "editor":
+                    if event.key == pygame.K_F1:
+                        f1_activated = not f1_activated
+                        if not f1_activated:
+                            for ui in ui_list:
+                                if ui.id == 1:
+                                    ui.hidden = True
+                            for button in button_list:
+                                if 1 <= button.id <= 16:
+                                    button.hidden = True
+                        else:
+                            for ui in ui_list:
+                                if ui.id == 1:
+                                    ui.hidden = False
+                            for button in button_list:
+                                if 1 <= button.id <= 16:
+                                    button.hidden = False
 
                 # Afficher la grille
                 if current_screen == "editor":
@@ -311,7 +337,16 @@ while running:
                         is_overlay_reset = True
                         if current_level is not None:
                             current_level.save()
-                        change_current_screen("main_menu", "assets/textures/main_menu_background.png", ui_main_menu_list, button_main_menu_list, [], main_menu)
+                        change_current_screen("main_menu", ui_main_menu_list, button_main_menu_list, [], main_menu)
+                        screen.set_caption()
+                        grid_visible = False
+                        do_object_moved = True
+                
+                if current_screen == "play":
+                    if event.key == pygame.K_ESCAPE:
+                        overlay.set_attributes((0,0), 0, (1,1))
+                        is_overlay_reset = True
+                        change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, [])
                         screen.set_caption()
                         grid_visible = False
                         do_object_moved = True
@@ -341,6 +376,15 @@ while running:
                     block_list.remove(control_selected_block)
                     control_selected_block = None
                     do_object_moved = True
+            
+            # Gérer la vitesse de rotation drag
+            if current_screen == "editor" or "play":
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_LCTRL:
+                        rotation_speed = 1
+                if event.type == pygame.KEYUP:
+                    if event.key == pygame.K_LCTRL:
+                        rotation_speed = 5
 
         # ---------- Entrée de texte de TextEntryButton ----------
         if text_entry_selected is not None:
@@ -407,17 +451,45 @@ while running:
                             elif mode == 0:
                                 control_selected_block = None
                                 old_selected_block = None
-
+    
+    if current_screen == "editor":
         # Appliquer le drag
         if drag_selected_block is not None:
             if left_pressed:
                 drag_selected_block.set_position(screen.get_real_mouse_pos())
                 do_object_moved = True
             if right_pressed:
-                drag_selected_block.set_direction(drag_selected_block.direction + 5)
+                drag_selected_block.set_direction(drag_selected_block.direction + rotation_speed)
+                do_object_moved = True
+    
+    # Drag play
+    if current_screen == "play":
+        
+        for block in block_list:
+            if not is_mouse_on_button:
+                if left_pressed or right_pressed:
+                    if block.is_point_in_block(
+                            screen.get_real_mouse_pos()):
+                        if drag_selected_block is None:
+                            drag_selected_block = block
+
+        # Appliquer le drag
+        if drag_selected_block is not None:
+            if left_pressed and drag_selected_block.line is not None:
+                if drag_selected_block.line.slope is not None:
+                    x = screen.get_real_mouse_pos()[0]
+                    y = drag_selected_block.line.slope * x + drag_selected_block.line.y_intercept
+                else:
+                    y = screen.get_real_mouse_pos()[1]
+                    x = drag_selected_block.line.y_intercept
+                if drag_selected_block.line.is_in_range(x, y):
+                    drag_selected_block.set_position((x, y))
+                    do_object_moved = True
+            if right_pressed and drag_selected_block.can_be_rotated:
+                drag_selected_block.set_direction(drag_selected_block.direction + rotation_speed)
                 do_object_moved = True
 
-
+    if current_screen == "editor":
         # ------- Placement des blocs dans l'éditeur -----
 
         if not is_mouse_on_button:
@@ -447,6 +519,8 @@ while running:
                         block_list.append(WaterMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
                     case "Custom Medium":
                         block_list.append(OpticalMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100), (255, 20, 20), (1.5, 3e-14), [])) # Valeurs par défaut un peu random mais j'ai pas d'ordre d'idée
+                    case "Finish Block":
+                        block_list.append(FinishBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, (120, 120)))
                 left_pressed = False
                 do_object_moved = True
 
@@ -538,6 +612,8 @@ while running:
                         placing_block = "Water Medium"
                     case 15:
                         placing_block = "Custom Medium"
+                    case 16:
+                        placing_block = "Finish Block"
 
                     # Changer de mode
                     case 2:
@@ -597,9 +673,10 @@ while running:
             elif current_screen == "main_menu":
                 match button.id:
                     case 1:
-                        change_current_screen("play_menu", "assets/textures/fond.png", ui_play_menu_list, button_play_menu_list)
+                        change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list)
+                        change_current_screen("play", [], [], [], main_2)
                     case 2:
-                        change_current_screen("editor", "assets/textures/fond.png", ui_editor_list, button_editor_list, text_editor_list, main_2)
+                        change_current_screen("editor", ui_editor_list, button_editor_list, text_editor_list, main_2)
                         screen.set_caption("Édition " + current_level.name)
                     case 3:
                         pass
@@ -696,12 +773,19 @@ while running:
                 # Bloc activable
                 if isinstance(block, TriggerableBlock):
                     block.activate(activated_trigger_list)
+            
+            if activated_trigger_list == 999:
+                if len(current_level.room_list) < index_current_room:
+                    index_current_room += 1
+                    current_room = current_level.room_list[index_current_room]
+                    block_list = current_room.block_list
+                    screen.set_background(current_level.room_list[index_current_room].background_path)
 
     # ---------- Rendu ----------
 
     # Fond
     screen.draw()
-
+    
     if current_level is not None:
         # Grille
         if grid_visible:
@@ -742,7 +826,7 @@ while running:
         fps_text.update_text(new_text=f"FPS : {int(round((1 / dt), 0))}")
 
 # Nettoyage
-if current_level is not None:
+if current_level is not None and current_screen != "play":
     current_level.save()
 pygame.quit()
 if drpc is not None:

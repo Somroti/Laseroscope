@@ -38,6 +38,7 @@ A[Chemin relatif de l'image] -->|Fonction to_absolute_path| B[Chemin absolu de l
 | Optimisations de rendu                            | ✔️         | ❌          |
 | Manière ludique d'apprendre l'optique géométrique | ✔️         | ❌          |
 | Très peu de modules (seul pygame est obligatoire) | ✔️         | ❌          |
+| Très beau README                                  | ✔️         | ❌          |
 
 ---
 ### Sources :
