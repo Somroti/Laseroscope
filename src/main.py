@@ -255,16 +255,16 @@ while running:
 
                 # Translater un bloc (control)
                 if event.key == pygame.K_d and control_selected_block is not None:
-                    control_selected_block.set_position((control_selected_block.x + 75, control_selected_block.y))
+                    control_selected_block.set_position((control_selected_block.x + 64, control_selected_block.y))
                     do_object_moved = True
                 if event.key == pygame.K_q and control_selected_block is not None:
-                    control_selected_block.set_position((control_selected_block.x - 75, control_selected_block.y))
+                    control_selected_block.set_position((control_selected_block.x - 64, control_selected_block.y))
                     do_object_moved = True
                 if event.key == pygame.K_z and control_selected_block is not None:
-                    control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 75))
+                    control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 64))
                     do_object_moved = True
                 if event.key == pygame.K_s and control_selected_block is not None:
-                    control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 75))
+                    control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 64))
                     do_object_moved = True
 
                 # Tourner un bloc (control)
