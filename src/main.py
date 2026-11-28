@@ -15,7 +15,7 @@ from objects.level import Level
 # Initialisation pygame
 pygame.init()
 
-# Initialisation objets
+#region Initialisation objets
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 laser_list = []
@@ -30,8 +30,8 @@ index_current_room = 0
 block_list = current_room.block_list
 
 text_color = "white"
-
-# UI et boutons menu principal
+#endregion
+#region UI et boutons menu principal
 ui_main_menu_list = []
 button_main_menu_list = [
     Button((809, 350), "assets/textures/play.png", (600, 100), id=1),
@@ -40,12 +40,12 @@ button_main_menu_list = [
     Button((969, 650), "assets/textures/credits.png", (275, 100), id=4),
     Button((809, 800), "assets/textures/quit.png", (600, 100), id=5)
 ]
-
-# UI et boutons menu jouer
+#endregion
+#region UI, boutons et menu jouer
 ui_play_menu_list = []
 button_play_menu_list = []
-
-# UI, boutons et textes éditeur
+#endregion
+#region UI, boutons et textes éditeur
 ui_editor_list = [
     # Fond d'éditeur : n'a pas de comportement
     UI((810, 900), "assets/textures/editor_background.png", (1620, 220), id=1),
@@ -93,7 +93,7 @@ text_editor_list = [
     Text((800, 255), "Can be rotated:", 34, text_color, id=131, hidden=True), # can be rotated
     Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True),
 ]
-
+#endregion
 # Logique de création de boutons se répète, donc automatisation :
 for i in range(len(text_editor_list)):
     x = 618
@@ -106,8 +106,7 @@ for i in range(len(text_editor_list)):
     button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png",
                                      (45, 45), id=(i+1) * 2 + 100, hidden=True))
     text_editor_list.append(Text((x - 20, 105 + y), "", 34, text_color, id=(i+1) * 2 + 100, hidden=True),)
-
-# Textes constants
+#region Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, "black")
 debug_text_list = [fps_text]
 
@@ -149,7 +148,7 @@ clock = pygame.time.Clock()
 
 # Boucle principale
 running = True
-
+#endregion
 window_before_fullscreen = (screen.width, screen.height) # Définir la taille de la fenêtre pour le plein écran
 try: # Ouvrir les paramètres
     with open(to_absolute_path("user/settings.json"), "r", encoding="utf-8") as f:
@@ -488,7 +487,7 @@ while running:
 
     if current_screen == "editor":
         # ------- Placement des blocs dans l'éditeur -----
-
+        #region Placement des blocs
         if not is_mouse_on_button:
             if left_pressed and mode == 2:
                 match placing_block:
@@ -520,7 +519,7 @@ while running:
                         block_list.append(FinishBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, (120, 120)))
                 left_pressed = False
                 do_object_moved = True
-
+        #endregion
 
     # ********** BOUTONS **********
 
@@ -584,7 +583,7 @@ while running:
             # ÉDITEUR
             if current_screen == "editor":
                 match button.id:
-                    # Placement de blocs
+                    #region Placement de blocs
                     case 1:
                         placing_block = "Mirror"
                     case 3:
@@ -611,7 +610,7 @@ while running:
                         placing_block = "Custom Medium"
                     case 16:
                         placing_block = "Finish Block"
-
+                    #endregion
                     # Changer de mode
                     case 2:
                         mode += 1
