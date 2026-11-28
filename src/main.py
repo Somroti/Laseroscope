@@ -197,14 +197,7 @@ def change_current_screen(new_screen: str, new_ui_list: list[UI],
                           new_button_list: list[Button], new_text_list: list[Text] = [], new_level: Level | None = None) -> None:
     """ Change l'écran et le niveau chargé """
     # Variables globales
-    global current_screen
-    global current_room
-    global index_current_room
-    global current_level
-    global block_list
-    global ui_list
-    global button_list
-    global text_list
+    global current_screen, current_room, index_current_room, current_level, block_list, ui_list, button_list, text_list
 
     if new_level is not None:
         current_level = new_level
