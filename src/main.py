@@ -29,6 +29,8 @@ current_room = current_level.room_list[0]
 index_current_room = 0
 block_list = current_room.block_list
 
+text_color = "white"
+
 # UI et boutons menu principal
 ui_main_menu_list = []
 button_main_menu_list = [
@@ -73,23 +75,23 @@ button_editor_list = [
     Button((1520, 180), "assets/textures/save.png", (90, 90), id=8)
     ]
 text_editor_list = [
-    Text((125, 105), "Position x:", 34, "black", id=101, hidden=True), # x
-    Text((125, 155), "Position y:", 34, "black", id=103, hidden=True), # y
-    Text((125, 205), "Direction:", 34, "black", id=105, hidden=True), # direction
-    Text((125, 255), "Defined color:", 34, "black", id=107, hidden=True), # color
-    Text((125, 305), "Trigger ID:", 34, "black", id=109, hidden=True), # trigger id
-    Text((125, 355), "Size a:", 34, "black", id=111, hidden=True), # size a
-    Text((125, 405), "Size b:", 34, "black", id=113, hidden=True), # size b
-    Text((125, 455), "R color:", 34, "black", id=115, hidden=True), # r color
-    Text((125, 505), "G color:", 34, "black", id=117, hidden=True), # g color
-    Text((125, 555), "B color:", 34, "black", id=119, hidden=True), # b color
-    Text((125, 605), "Cauchy's coefficient A:", 34, "black", id=121, hidden=True), # cauchy's coefficients[0]
-    Text((125, 655), "Cauchy's coefficient B:", 34, "black", id=123, hidden=True), # cauchy's coefficients[1]
-    Text((800, 105), "Position x2:", 34, "black", id=125, hidden=True), # coord2[0]
-    Text((800, 155), "Position y2:", 34, "black", id=127, hidden=True), # coord2[1]
-    Text((800, 205), "Blocked colors:", 34, "black", id=129, hidden=True), # blocked colors
-    Text((800, 255), "Can be rotated:", 34, "black", id=131, hidden=True), # can be rotated
-    Text((800, 305), "Axis direction:", 34, "black", id=133, hidden=True),
+    Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True), # x
+    Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True), # y
+    Text((125, 205), "Direction:", 34, text_color, id=105, hidden=True), # direction
+    Text((125, 255), "Defined color:", 34, text_color, id=107, hidden=True), # color
+    Text((125, 305), "Trigger ID:", 34, text_color, id=109, hidden=True), # trigger id
+    Text((125, 355), "Size a:", 34, text_color, id=111, hidden=True), # size a
+    Text((125, 405), "Size b:", 34, text_color, id=113, hidden=True), # size b
+    Text((125, 455), "R color:", 34, text_color, id=115, hidden=True), # r color
+    Text((125, 505), "G color:", 34, text_color, id=117, hidden=True), # g color
+    Text((125, 555), "B color:", 34, text_color, id=119, hidden=True), # b color
+    Text((125, 605), "Cauchy's coefficient A:", 34, text_color, id=121, hidden=True), # cauchy's coefficients[0]
+    Text((125, 655), "Cauchy's coefficient B:", 34, text_color, id=123, hidden=True), # cauchy's coefficients[1]
+    Text((800, 105), "Position x2:", 34, text_color, id=125, hidden=True), # coord2[0]
+    Text((800, 155), "Position y2:", 34, text_color, id=127, hidden=True), # coord2[1]
+    Text((800, 205), "Blocked colors:", 34, text_color, id=129, hidden=True), # blocked colors
+    Text((800, 255), "Can be rotated:", 34, text_color, id=131, hidden=True), # can be rotated
+    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True),
 ]
 
 # Logique de création de boutons se répète, donc automatisation :
@@ -103,7 +105,7 @@ for i in range(len(text_editor_list)):
                                               id=(i+1) * 2 - 1 + 100, hidden=True))
     button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png",
                                      (45, 45), id=(i+1) * 2 + 100, hidden=True))
-    text_editor_list.append(Text((x - 20, 105 + y), "", 34, "black", id=(i+1) * 2 + 100, hidden=True),)
+    text_editor_list.append(Text((x - 20, 105 + y), "", 34, text_color, id=(i+1) * 2 + 100, hidden=True),)
 
 # Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, "black")
@@ -196,6 +198,8 @@ def change_current_screen(new_screen: str, new_ui_list: list[UI],
     """ Change l'écran et le niveau chargé """
     # Variables globales
     global current_screen
+    global current_room
+    global index_current_room
     global current_level
     global block_list
     global ui_list
