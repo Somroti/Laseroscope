@@ -4,7 +4,7 @@ from objects.geometry import Point, Side, Line
 from objects.misc import Color, screen, barycentric_formula, to_absolute_path
 from pygame.image import load
 from objects.block_types import *
-from copy import copy
+from copy import deepcopy
 
 # Bloc
 class Block:
@@ -77,7 +77,7 @@ class Block:
         return dict_res
 
     def copy(self):
-        return copy(self)
+        return deepcopy(self)
 
     def set_corners(self) -> None:
         """ Trouve les coordonnées des 4 coins du rectangle """
