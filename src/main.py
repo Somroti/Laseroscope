@@ -72,7 +72,9 @@ button_editor_list = [
     Button((1520, 80), "assets/textures/edit.png", (90, 90), id=7),
     Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True),
     # Bouton save
-    Button((1520, 180), "assets/textures/save.png", (90, 90), id=8)
+    Button((1520, 180), "assets/textures/save.png", (90, 90), id=8),
+    # Bouton copier-coller
+    Button((1520, 280), "assets/textures/copy_paste.png", (90, 90), id=17, hidden=True),
     ]
 text_editor_list = [
     Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True), # x
@@ -650,6 +652,9 @@ while running:
 
                     case 8: # Bouton save
                         current_level.save()
+
+                    case 17: # Bouton de Copy-Paste
+                        block_list.append(control_selected_block.copy())
                     
                     case 100:
                         button.value = 0
@@ -686,7 +691,7 @@ while running:
 
     for b in button_list:
         if current_screen == "editor":
-            if b.id == 7:
+            if b.id == 7 or b.id == 17:
                 if mode == 0:
                     if control_selected_block is None:
                         b.hidden = True
