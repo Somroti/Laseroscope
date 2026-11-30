@@ -2,7 +2,7 @@
 import pygame
 from math import cos, sin, radians
 from objects.block import Block
-from objects.geometry import Point
+from objects.geometry import Point, ArcSide, LineSide
 from objects.misc import to_absolute_path, screen
 
 # Bloc Plein
@@ -84,6 +84,39 @@ class OpticalMedium(Block):
                 self.image.blit(image, (line * 150, column * 150))
 
         self.image.set_alpha(128)
+
+class Lens(OpticalMedium):
+    """ Lentille """
+    def __init__(self, coord: tuple[float, float], direction: float, size: tuple, rgb_color: tuple[int, int, int], cauchys_coefficients: tuple[float, float], blocked_colors: list[dict], radii: tuple[float,float], can_be_rotated=False, line_direction: float | None = None) -> None:
+        self.radius1, self.radius2 = radii
+        assert self.radius1 != 0 and self.radius2 != 0
+
+        if self.radius1 < 0:
+            self.is_concave1 = True
+        else:
+            self.is_concave1 = False
+        if self.radius2 < 0:
+            self.is_concave2 = True
+        else:
+            self.is_concave2 = False
+
+        super().__init__(coord, direction, size, rgb_color, cauchys_coefficients, blocked_colors, can_be_rotated, line_direction)
+        self.set_sides()
+        self.type = "Lens"
+
+    def set_sides(self) -> None:
+        """ Trouve les côtés de la lentille """
+        if self.sides is None:
+            self.sideab = LineSide(None, None, True)
+            self.sidebc = ArcSide(None, None, None, None)
+            self.sidecd = LineSide(None, None, True)
+            self.sideda = ArcSide(None, None, None, None)
+            
+        self.sideab.set_equation_from_points(self.pointa, self.pointb, True)
+        self.sidebc.set_equation_from_points(self.pointb, self.pointc, self.radius1, self.is_concave1)
+        self.sidecd.set_equation_from_points(self.pointc, self.pointd, True)
+        self.sideda.set_equation_from_points(self.pointd, self.pointa, self.radius2, self.is_concave2)
+        self.sides = [self.sideab, self.sidebc, self.sidecd, self.sideda]
 
 class DiamondMedium(OpticalMedium):
     """ Milieu: Diamant """

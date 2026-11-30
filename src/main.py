@@ -91,7 +91,9 @@ text_editor_list = [
     Text((800, 155), "Position y2:", 34, text_color, id=127, hidden=True), # coord2[1]
     Text((800, 205), "Blocked colors:", 34, text_color, id=129, hidden=True), # blocked colors
     Text((800, 255), "Can be rotated:", 34, text_color, id=131, hidden=True), # can be rotated
-    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True),
+    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True), # line direction
+    Text((800, 355), "Radius 1:", 34, text_color, id=135, hidden=True), # radius1
+    Text((800, 405), "Radius 2:", 34, text_color, id=137, hidden=True), # radius2
 ]
 
 # Logique de création de boutons se répète, donc automatisation :

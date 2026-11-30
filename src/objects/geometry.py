@@ -1,5 +1,6 @@
 """ L'aspect purement géométrique: les points et les lignes """
-from math import cos, sin, tan, atan, radians, degrees, isclose
+from math import cos, sin, tan, atan, radians, degrees, isclose, sqrt
+from objects.misc import is_direction_superior
 
 class Point:
     """ Point :
@@ -198,25 +199,6 @@ class Line:
 
         self.update_direction()
 
-    def set_equation_from_slope_and_point(self, slope: float, point: Point) -> None:
-        """ Trouve l'équation de droite en fonction de la position d'un direction et d'un point lui appartenant """
-        self.slope = slope
-        self.update_direction()
-
-        if self.slope is not None:
-            self.y_intercept = point.y - (self.slope * point.x)
-        else:
-            self.y_intercept = point.x
-
-
-class Side(Line):
-    """ Côté, réfléchissant ou non """
-    def __init__(self, slope: float|None, y_intercept: float|None, go_right: bool, start=None, end=None) -> None:
-        super().__init__(slope, y_intercept, go_right, start, end)
-        self.reflective = False
-        self.refractive = False
-        self.ignore = False
-
 
 class ArcOfACircle:
     """ Arc de cercle:
@@ -229,24 +211,185 @@ class ArcOfACircle:
         self.start_direction = start_direction
         self.end_direction = end_direction
 
-    def get_tangente_of_a_point(self, pointa: Point) -> Line | None:
-        """ Trouve la tangente à un point du cercle
-        Précondition: le point est sur l'arc """
+    def is_in_range(self, x: float, y: float) -> bool:
+        """ Vérifie que x soit bien sur la ligne """
+        oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
+        oa.set_equation_from_points(self.center, Point(x,y))
+        print(self.start_direction, oa.direction, oa.direction, self.end_direction)
+        if is_direction_superior(self.start_direction, oa.direction) and is_direction_superior(oa.direction, self.end_direction):
+            return True
+        return False
 
-        # Si A appartient à l'arc,
-        # xa = r * cos(t) + x
-        # ya = r * sin(t) + y
-        # Avec t = direction du verteur OA,
-        # x = xo et y = yo du centre O(xo, yo)
+    def get_collision_with_line(self, line: Line) -> list[Point] | None:
+        """ Trouve le point d'intersection entre l'arc et la ligne s'il existe """
+        # Équation de cercle (x - a)² + (y - b)² = r²
+        # Équation de droite y = mx + p droite non verticale
+        # Donc (x - a)² + (mx + p - b)² = r²
+        # x² - 2xa + a² + (mx)² + 2mx(p - b) + (p - b)² = r²
+        # (1 + m²)x² - (2a + 2m(p - b))x + a² + (p - b)² - r² = 0           ax² + bx + c
+        # delta = (-(2a + 2m(p - b)))² - 4 * (1 + m²) * (a² + (p - b)² - r²)
+        # On alors x (résolution d'un équation polynôme du second degré)
+        #
+        # Droite verticale:
+        # x = p
+        # Donc (p - a)² + (y - b)² = r²
+        # p² - 2pa + a² + y² - 2yb + b² - r² = 0
+        # y² - 2yb - 2pa + a² + b² - r² + p² = 0          ay² + by + c
+        # delta = (-2b)² - 4*1*(2pa + a² + b² - r² + p²)
+        # On alors y (résolution d'un équation polynôme du second degré)
+        if line.slope is not None:
+            a, b, c = (1 + line.slope**2), -(2*self.center.x + 2*line.slope*(line.y_intercept - self.center.y)), (self.center.x**2 + (line.y_intercept - self.center.y)**2 - self.radius**2)
+            delta = b**2 - 4*a*c
+            if delta < 0:
+                return None
+            if delta == 0:
+                x = -b/(2*a)
+                y = line.slope*x + line.y_intercept
+                if self.is_in_range(x, y) and line.is_in_range(x, y):
+                    return [Point(x, y)]
+                return None
+            x1 = (-b - sqrt(delta)) / (2*a)
+            y1 = line.slope*x1 + line.y_intercept
+            x2 = (-b + sqrt(delta)) / (2*a)
+            y2 = line.slope*x2 + line.y_intercept
+
+            returned_list = []
+            if self.is_in_range(x1, y1) and line.is_in_range(x1, y1):
+                returned_list.append(Point(x1,y1))
+            if self.is_in_range(x2, y2) and line.is_in_range(x2, y2):
+                returned_list.append(Point(x2,y2))
+            if len(returned_list) == 0:
+                returned_list = None
+            return returned_list
+        else:
+            a, b, c = 1, -2*self.center.y, (-2*line.y_intercept*self.center.x + self.center.x**2 + self.center.y**2 - self.radius**2 + line.y_intercept**2)
+            delta = b**2 - 4*a*c
+            if delta < 0:
+                return None
+            if delta == 0:
+                y = -b / (2*a)
+                x = line.y_intercept
+                if self.is_in_range(x, y) and line.is_in_range(x, y):
+                    return [Point(x, y)]
+                return None
+            y1 = (-b - sqrt(delta)) / (2*a)
+            x1 = line.y_intercept
+            y2 = (-b + sqrt(delta)) / (2*a)
+            x2 = line.y_intercept
+
+            returned_list = []
+            if self.is_in_range(x1, y1) and line.is_in_range(x1, y1):
+                returned_list.append(Point(x1,y1))
+            if self.is_in_range(x2, y2) and line.is_in_range(x2, y2):
+                returned_list.append(Point(x2,y2))
+            if len(returned_list) == 0:
+                returned_list = None
+            return returned_list
+
+    def set_equation_from_points(self, pointa: Point, pointb: Point, radius: float, is_concave: bool) -> None | bool:
+        """ Trouve l'équation à partir de deux points et d'un sens """
+        # Équation de cercle (x - a)² + (y - b)² = r² donc x² + y² - 2ax - 2by + c = 0
+        # Avec c = a² + b² - r²
+        # O est le centre du cercle
+        # Pour le trouver il faut prendre l'une des intersections entre les cercles de centre A et B, qui sont des points du cercle de centre O
+        # Alors il faut résoudre :
+        # x² + y² - 2a1x - 2b1y + c1 = x² + y² - 2a2x - 2b2y + c2
+        # x² + y² - 2a1x - 2b1y + c1 - (x² + y² - 2a2x - 2b2y + c2) = 0
+        # 2a2x - 2a1x + 2b2y - 2b1y + c1 - c2 = 0
+        # 2x(a2 - a1) + 2y(b2 - b1) + c1 - c2 = 0
+        # 2x(a2 - a1) = -2y(b2 - b1) - c1 + c2
+        # 2x = (-2y(b2 - b1) - c1 + c2) / (a2 - a1)                       ((a2 - a1) != 0)
+        # x = (-2y(b2 - b1) - c1 + c2) / 2(a2 - a1)
+        # On remplace:
+        # ((-2y(b2 - b1) - c1 + c2) / 2(a2 - a1)) - a1)² + (y - b1)² = r²
+        # ((-2y(b2 - b1) - c1 + c2 - 2a1(a2 - a1) / 2(a2 - a1)))² + (y - b1)² = r²
+        # On pose X1 = 2(a2 - a1) -> Dénominateur
+        #         X2 = -2(b2 - b1)
+        #         X3 = - c1 + c2 - 2a1(a2 - a1)
+        # Alors on a :
+        # ((X2y + X3) / X1)² + (y - b1)² = r²
+        # (X2y + X3)² + X1²(y - b1)² = X1²r²
+        # (X2y + X3)² + X1²(y - b1)² - X1²r² = 0                      (a+b)²
+        # X2²y² + 2X2X3y + X3² + X1²(y - b1)² - X1²r² = 0             a² + 2ab + b²
+        # X2²y² + 2X2X3y + X3² + X1²(y² - 2yb1 + b1²) - X1²r² = 0      (a-b)²
+        # X2²y² + 2X2X3y + X3² + X1²y² - 2X1²yb1 + X1²b1² - X1²r² = 0  a² - 2ab + b²
+        # X2²y² + X1²y² + 2X2X3y - 2X1²yb1 + X3² + X1²b1² - X1²r² = 0
+        # (X2² + X1²)y² + (2X2X3 - 2X1²b1)y + X3² + X1²(b1² - r²) = 0  ay² + by + c
+        # delta = b² - 4ac
+        # delta = (2X2X3 - 2X1²b1)² - 4 * (X2² + X1²) * (X3² + X1²(b1² - r²))
+        # On alors y (résolution d'un équation polynôme du second degré)
+        # On peut déterminer x.
+
+        a1, b1, a2, b2 = pointa.x, pointa.y, pointb.x, pointb.y
+        c1 = a1 ** 2 + b1 ** 2 - radius ** 2
+        c2 = a2 ** 2 + b2 ** 2 - radius ** 2
+        X1 = 2 * (a2 - a1)
+        X2 = -2 * (b2 - b1)
+        X3 = - c1 + c2 - 2*a1 * (a2 - a1)
+        a, b, c = (X2**2 + X1**2), (2*X2*X3 - 2*X1**2*b1), (X3**2 + X1**2*(b1**2 - radius**2))
+        delta = b**2 - 4 * a * c
+        self.radius = radius
+
+        if delta < 0:
+            return False
+        if delta == 0:
+            yo = -b / (2*a)
+            xo = (-2*yo*(b2 - b1) - c1 + c2) / X1
+            self.center = Point(xo, yo)
+        elif delta > 0:
+            yo1 = (-b - sqrt(delta)) / (2*a)
+            xo1 = (-2*yo1*(b2 - b1) - c1 + c2) / X1
+            yo2 = (-b + sqrt(delta)) / (2*a)
+            xo2 = (-2*yo2*(b2 - b1) - c1 + c2) / X1
+            ab = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
+            ab.set_equation_from_points(pointa, pointb)
+            ao1 = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
+            ao1.set_equation_from_points(pointa, Point(xo1, yo1))
+            if is_direction_superior(ab.direction, ao1.direction):
+                if is_concave:
+                    self.center = Point(xo1, yo1)
+                else:
+                    self.center = Point(xo2, yo2)
+            else:
+                if is_concave:
+                    self.center = Point(xo2, yo2)
+                else:
+                    self.center = Point(xo1, yo1)
+
+        oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
+        oa.set_equation_from_points(pointa, self.center)
+        self.start_direction = oa.direction
+        ob = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
+        ob.set_equation_from_points(pointa, self.center)
+        self.end_direction = ob.direction
+
+
+class LineSide(Line):
+    """ Côté ligne, réfléchissant ou non """
+    def __init__(self, slope: float|None, y_intercept: float|None, go_right: bool, start=None, end=None) -> None:
+        super().__init__(slope, y_intercept, go_right, start, end)
+        self.reflective = False
+        self.refractive = False
+        self.ignore = False
+
+
+class ArcSide(ArcOfACircle):
+    """ Côté arc, réfléchissant ou non """
+    def __init__(self, radius: float, center: Point, start_direction: float, end_direction: float) -> None:
+        super().__init__(radius, center, start_direction, end_direction)
+        self.reflective = False
+        self.refractive = False
+        self.ignore = False
+
+    def get_tangente_of_a_point(self, pointa: Point) -> Line | None:
+        """ Trouve la tangente à un point du cercle """
+
         oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
         oa.set_equation_from_points(self.center, pointa, True)
-        t = oa.direction + 270
-
-        if not (isclose(pointa.x, self.radius * cos(radians(t)) + self.center.x) \
-        or isclose(pointa.y, self.radius * sin(radians(t)) + self.center.y) \
-        or self.start_direction < t < self.end_direction):
-            return None
-
-        tangente = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_slope_and_point()
-        tangente.set_equation_from_slope_and_point(tan(radians(360-(t+90))), pointa)
+        t = (oa.direction + 90) % 360
+        tangente = LineSide(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_direction_and_point()
+        tangente.set_equation_from_direction_and_point(t, pointa)
+        tangente.reflective = self.reflective
+        tangente.refractive = self.refractive
+        tangente.ignore = self.ignore
         return tangente

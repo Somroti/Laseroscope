@@ -1,7 +1,10 @@
 """ Divers """
+from typing import TYPE_CHECKING
 import os
 import pygame
-from objects.geometry import Point
+
+if TYPE_CHECKING:
+    from objects.geometry import Point
 
 # Unité de mesure des blocs
 U = 75
@@ -11,7 +14,7 @@ def to_absolute_path(path: str) -> str:
     """ Convertit le chemin relatif à partir de l'emplacement de main.py en chemin absolu """
     return os.path.join(os.path.dirname(os.path.dirname(__file__)), path)
 
-def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
+def barycentric_formula(pa: "Point", pb: "Point", pc: "Point", pd: "Point") -> list:
     """ Applique la formule et renvoie a, b, c"""
     try:
         denominator = ((pb.y - pc.y) * (pa.x - pc.x) +
@@ -27,7 +30,7 @@ def barycentric_formula(pa: Point, pb: Point, pc: Point, pd: Point) -> list:
 
 def is_direction_superior(dir1: float, dir2: float) -> bool:
     """ Compare les directions de base 360 
-    Précondition: dir1 et dir2 entre 0 et 360 (0 inclu) """
+    Précondition: dir1 et dir2 entre 0 et 360 (0 inclus) """
     if isinstance(dir1, float):
         dir1 = int(round(dir1)) % 360
     if isinstance(dir2, float):
@@ -38,13 +41,11 @@ def is_direction_superior(dir1: float, dir2: float) -> bool:
     if (dir1 + 180) % 360 > dir1:
         if dir1 < dir2 < (dir1 + 180) % 360:
             return False
-        else:
-            return True
+        return True
     else:
         if dir1 < dir2 <= 360 or 0 <= dir2 < (dir1 + 180) % 360:
             return False
-        else:
-            return True
+        return True
 
 
 class Color:

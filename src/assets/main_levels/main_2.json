@@ -4,9 +4,9 @@
         {
             "block_list": [
                 {
-                    "x": 116.23,
-                    "y": 188.31,
-                    "direction": 85,
+                    "x": 313.17,
+                    "y": 333.33,
+                    "direction": 30,
                     "type": "LaserGenerator",
                     "can_be_rotated": false,
                     "color": "RED",
@@ -294,6 +294,58 @@
                     "size": [
                         120,
                         200
+                    ],
+                    "line": null
+                },
+                {
+                    "x": 500.0,
+                    "y": 500.0,
+                    "direction": 0,
+                    "type": "Lens",
+                    "can_be_rotated": false,
+                    "size": [
+                        100,
+                        100
+                    ],
+                    "rgb_color": [
+                        255,
+                        0,
+                        128
+                    ],
+                    "cauchys_coefficients": [
+                        1.522,
+                        4.59e-15
+                    ],
+                    "blocked_colors": [],
+                    "radii": [
+                        200.0,
+                        200.0
+                    ],
+                    "line": null
+                },
+                {
+                    "x": 975,
+                    "y": 150,
+                    "direction": 0,
+                    "type": "Lens",
+                    "can_be_rotated": false,
+                    "size": [
+                        200,
+                        100
+                    ],
+                    "rgb_color": [
+                        255,
+                        0,
+                        128
+                    ],
+                    "cauchys_coefficients": [
+                        1.522,
+                        4.59e-15
+                    ],
+                    "blocked_colors": [],
+                    "radii": [
+                        -1000.0,
+                        -1000.0
                     ],
                     "line": null
                 }

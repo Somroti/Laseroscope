@@ -1,6 +1,6 @@
 """ Bloc de base """
 from math import sqrt, sin, cos, atan, radians
-from objects.geometry import Point, Side, Line
+from objects.geometry import Point, LineSide, Line
 from objects.misc import Color, screen, barycentric_formula, to_absolute_path
 from pygame.image import load
 from objects.block_types import *
@@ -54,16 +54,21 @@ class Block:
         or self.type == "GlassMedium" \
         or self.type == "WaterMedium" \
         or self.type == "OpticalMedium" \
+        or self.type == "Lens" \
         or self.type == "FinishBlock":
             dict_res["size"] = (self.a, self.b)
 
-        if self.type == "OpticalMedium":
+        if self.type == "OpticalMedium" \
+        or self.type == "Lens":
             dict_res["rgb_color"] = self.rgb_color
             dict_res["cauchys_coefficients"] = self.cauchys_coefficients
             blocked_colors = []
             for i in self.blocked_colors:
                 blocked_colors.append(i["name"])
             dict_res["blocked_colors"] = blocked_colors
+
+        if self.type == "Lens":
+            dict_res["radii"] = (self.radius1, self.radius2)
 
         if self.type == "MovingBlock":
             dict_res["x"], dict_res["y"] = self.coord1
@@ -128,10 +133,10 @@ class Block:
     def set_sides(self) -> None:
         """ Trouve les côtés du rectangle """
         if self.sides is None:
-            self.sideab = Side(None, None, True)
-            self.sidebc = Side(None, None, True)
-            self.sidecd = Side(None, None, True)
-            self.sideda = Side(None, None, True)
+            self.sideab = LineSide(None, None, True)
+            self.sidebc = LineSide(None, None, True)
+            self.sidecd = LineSide(None, None, True)
+            self.sideda = LineSide(None, None, True)
             
         self.sideab.set_equation_from_points(self.pointa, self.pointb, True)
         self.sidebc.set_equation_from_points(self.pointb, self.pointc, True)
@@ -254,12 +259,17 @@ class Block:
                         self.line.set_equation_from_direction_and_point(float(button_value), Point(self.x, self.y))
                     else:
                         self.line = None
+                case 135:
+                    self.radius1 = float(button_value)
+                case 137:
+                    self.radius2 = float(button_value)
 
 
             if self.type == "OpticalMedium" \
                 or self.type == "DiamondMedium" \
                 or self.type == "GlassMedium" \
-                or self.type == "WaterMedium":
+                or self.type == "WaterMedium" \
+                or self.type == "Lens":
                 self.set_size_and_colors((self.a, self.b), self.rgb_color)
 
             self.set_corners()
@@ -336,6 +346,13 @@ class Block:
                     for color in self.blocked_colors:
                         blocked_colors += color["name"][0] + " "
                     returned_dict[129] = blocked_colors
+                case "radii":
+                    returned_list.append(135)
+                    returned_list.append(136)
+                    returned_dict[135] = self.radius1
+                    returned_list.append(137)
+                    returned_list.append(138)
+                    returned_dict[137] = self.radius2
 
         return returned_list, returned_dict
                     

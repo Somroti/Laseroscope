@@ -72,6 +72,15 @@ class Level:
                                                             tuple(block["cauchys_coefficients"]), blocked_colors, block["can_be_rotated"], block["line"]))
                     case "FinishBlock":
                         new_block_list.append(FinishBlock((block["x"], block["y"]), block["direction"], block["size"], block["can_be_rotated"], block["line"]))
+                    case "Lens":
+                        blocked_colors = []
+                        for blocked_color in block["blocked_colors"]:
+                            for i in Color.COLORLIST:
+                                if i["name"] == blocked_color:
+                                    blocked_colors.append(i)
+                        new_block_list.append(Lens((block["x"], block["y"]), block["direction"],
+                                                            tuple(block["size"]), tuple(block["rgb_color"]),
+                                                            tuple(block["cauchys_coefficients"]), blocked_colors, block["radii"], block["can_be_rotated"], block["line"]))
 
             new_room_list.append(Room(new_block_list, background_path))
             self.room_list = new_room_list[:]

@@ -16,7 +16,7 @@ class Laser(Line):
     - côté source ignoré
     - milieu actuel (None: air)
     """
-    def __init__(self, coord: tuple[float,float], direction: float, color: dict = Color.RED, source: Side = None, intensity: float = 20000, actual_medium: Block | None = None) -> None:
+    def __init__(self, coord: tuple[float,float], direction: float, color: dict = Color.RED, source: LineSide = None, intensity: float = 20000, actual_medium: Block | None = None) -> None:
         self.direction = direction % 360
 
         super().__init__(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_direction_and_point()
@@ -42,7 +42,7 @@ class Laser(Line):
             return super().__eq__(other)
         return False
 
-    def get_collision_points_in_zone(self, block_list: list[Block]) -> tuple[list[Point], list[Side], list[Block]]:
+    def get_collision_points_in_zone(self, block_list: list[Block]) -> tuple[list[Point], list[LineSide|ArcSide], list[Block]]:
         """ Trouve les points de la zone par lesquels le laser coupe les côtés des blocs de la zone """
         collision_point_list = []
         collision_side_list = []
@@ -52,15 +52,23 @@ class Laser(Line):
             if isinstance(element, Block):
                 for side in element.sides:
                     if not side.ignore and side != self.source:
-                        collision_point = self.get_collision_with_line(side)
+                        if isinstance(side, LineSide):
+                            collision_point = side.get_collision_with_line(self)
+                            if collision_point is not None:
+                                collision_point_list.append(collision_point)
+                        else:
+                            collision_points = side.get_collision_with_line(self)
+                            if collision_points is not None:
+                                for collision_point in collision_points:
+                                    collision_point_list.append(collision_point)
+
                         if collision_point is not None:
-                            collision_point_list.append(collision_point)
                             collision_side_list.append(side)
                             collision_block_list.append(element)
-
+                        
         return collision_point_list, collision_side_list, collision_block_list
 
-    def get_closest_point(self, point_list: list[Point], side_list: list[Side], block_list: list[Block]) -> tuple[Point, Side, Block] | tuple[None, None, None]:
+    def get_closest_point(self, point_list: list[Point], side_list: list[LineSide|ArcSide], block_list: list[Block]) -> tuple[Point, LineSide|ArcSide, Block] | tuple[None, None, None]:
         """ Trouve le point le plus proche de l'origine du laser """
         if len(point_list) > 1:
             selected_point = point_list[0]
@@ -88,9 +96,12 @@ class Laser(Line):
         """ Fait subir les collisions """
         collision_point_list, collision_side_list, collision_block_list = self.get_collision_points_in_zone(block_list)
         end, side, block = self.get_closest_point(collision_point_list, collision_side_list, collision_block_list)
-        
+
         added_lasers = []
         if end is not None and side is not None:
+            if isinstance(side, ArcSide):
+                side = side.get_tangente_of_a_point(end)
+
             self.end = end
 
             do_refraction = False
