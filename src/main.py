@@ -811,8 +811,8 @@ while running:
                 # Bloc activable
                 if isinstance(block, TriggerableBlock):
                     block.activate(activated_trigger_list)
-            
-            if activated_trigger_list == 999:
+
+            if 999 in activated_trigger_list:
                 if len(current_level.room_list) > index_current_room+1:
                     do_object_moved = True
                     index_current_room += 1
