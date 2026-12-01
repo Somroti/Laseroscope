@@ -10,7 +10,7 @@ from objects.button import *
 from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import Color, screen, to_absolute_path
-from objects.level import Level
+from objects.level import Level, Room
 
 # Initialisation pygame
 pygame.init()
@@ -75,6 +75,11 @@ button_editor_list = [
     Button((1520, 180), "assets/textures/save.png", (90, 90), id=8),
     # Bouton copier-coller
     Button((1520, 280), "assets/textures/copy_paste.png", (90, 90), id=17, hidden=True),
+    # Créer une salle
+    Button((1520, 380), "assets/textures/add_room.png", (90, 90), id=18),
+    Button((1520, 480), "assets/textures/back_room.png", (90, 90), id=19),
+    Button((1520, 580), "assets/textures/next_room.png", (90, 90), id=20),
+    Button((1520, 680), "assets/textures/remove_room.png", (90, 90), id=21)
     ]
 text_editor_list = [
     Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True), # x
@@ -655,6 +660,38 @@ while running:
 
                     case 17: # Bouton de Copy-Paste
                         block_list.append(control_selected_block.copy())
+                        
+                    case 18:
+                        current_level.room_list.append(Room([], "assets/textures/fond.png"))
+                    
+                    case 19:
+                        if not index_current_room-1 < 0:
+                            do_object_moved = True
+                            index_current_room -= 1
+                            current_room = current_level.room_list[index_current_room]
+                            block_list = current_room.block_list
+                            screen.set_background(current_level.room_list[index_current_room].background_path)
+                    
+                    case 20:
+                        if len(current_level.room_list) > index_current_room+1:
+                            do_object_moved = True
+                            index_current_room += 1
+                            current_room = current_level.room_list[index_current_room]
+                            block_list = current_room.block_list
+                            screen.set_background(current_level.room_list[index_current_room].background_path)
+
+                    case 21:
+                        if len(current_level.room_list) > 1:
+                            current_level.room_list.pop(index_current_room)
+                            if index_current_room == 0:
+                                index_current_room += 1
+                            else:
+                                index_current_room -= 1
+
+                            do_object_moved = True
+                            current_room = current_level.room_list[index_current_room]
+                            block_list = current_room.block_list
+                            screen.set_background(current_level.room_list[index_current_room].background_path)
                     
                     case 100:
                         button.value = 0
@@ -776,7 +813,8 @@ while running:
                     block.activate(activated_trigger_list)
             
             if activated_trigger_list == 999:
-                if len(current_level.room_list) < index_current_room:
+                if len(current_level.room_list) > index_current_room+1:
+                    do_object_moved = True
                     index_current_room += 1
                     current_room = current_level.room_list[index_current_room]
                     block_list = current_room.block_list
