@@ -72,16 +72,17 @@ button_editor_list = [
     Button((1520, 80), "assets/textures/edit.png", (90, 90), id=7),
     Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True),
     # Bouton save
-    Button((1520, 180), "assets/textures/save.png", (90, 90), id=8),
+    Button((80, 80), "assets/textures/save.png", (90, 90), id=8),
     # Bouton copier-coller
     Button((1520, 280), "assets/textures/copy_paste.png", (90, 90), id=17, hidden=True),
     # Créer une salle
-    Button((1520, 380), "assets/textures/add_room.png", (90, 90), id=18),
-    Button((1520, 480), "assets/textures/back_room.png", (90, 90), id=19),
-    Button((1520, 580), "assets/textures/next_room.png", (90, 90), id=20),
-    Button((1520, 680), "assets/textures/remove_room.png", (90, 90), id=21)
+    Button((80, 630), "assets/textures/add_room.png", (90, 90), id=18),
+    Button((80, 730), "assets/textures/back_room.png", (90, 90), id=19),
+    Button((180, 730), "assets/textures/next_room.png", (90, 90), id=20),
+    Button((180, 630), "assets/textures/remove_room.png", (90, 90), id=21)
     ]
 text_editor_list = [
+    Text((40, 530), "Salle ", 34, text_color, id=1),
     Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True), # x
     Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True), # y
     Text((125, 205), "Direction:", 34, text_color, id=105, hidden=True), # direction
@@ -117,7 +118,7 @@ for i in range(len(text_editor_list)):
 fps_text = Text((10, 10), "FPS : 0", 34, "black")
 debug_text_list = [fps_text]
 
-text_list = text_editor_list
+text_list = []
 
 activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
 overlay = Overlay((0,0), 0, (1,1))
@@ -200,10 +201,13 @@ def update_zone_surfaces() -> None:
 update_zone_surfaces()
 
 def change_current_screen(new_screen: str, new_ui_list: list[UI],
-                          new_button_list: list[Button], new_text_list: list[Text] = [], new_level: Level | None = None) -> None:
+                          new_button_list: list[Button], new_text_list: list[Text]|None = None, new_level: Level | None = None) -> None:
     """ Change l'écran et le niveau chargé """
     # Variables globales
     global current_screen, current_room, index_current_room, current_level, block_list, ui_list, button_list, text_list
+
+    if new_text_list is None:
+        new_text_list = []
 
     if new_level is not None:
         current_level = new_level
@@ -661,18 +665,25 @@ while running:
                     case 17: # Bouton de Copy-Paste
                         block_list.append(control_selected_block.copy())
                         
-                    case 18:
+                    case 18: # Ajout salle
                         current_level.room_list.append(Room([], "assets/textures/fond.png"))
+                        for text in text_list:
+                            if text.id == 1:
+                                text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
                     
-                    case 19:
+                    case 19: # Salle précédente
                         if not index_current_room-1 < 0:
                             do_object_moved = True
                             index_current_room -= 1
                             current_room = current_level.room_list[index_current_room]
                             block_list = current_room.block_list
                             screen.set_background(current_level.room_list[index_current_room].background_path)
+
+                            for text in text_list:
+                                if text.id == 1:
+                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
                     
-                    case 20:
+                    case 20: # Salle suivante
                         if len(current_level.room_list) > index_current_room+1:
                             do_object_moved = True
                             index_current_room += 1
@@ -680,7 +691,11 @@ while running:
                             block_list = current_room.block_list
                             screen.set_background(current_level.room_list[index_current_room].background_path)
 
-                    case 21:
+                            for text in text_list:
+                                if text.id == 1:
+                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
+
+                    case 21: # Suppr salle actuelle
                         if len(current_level.room_list) > 1:
                             current_level.room_list.pop(index_current_room)
                             if index_current_room == 0:
@@ -692,6 +707,10 @@ while running:
                             current_room = current_level.room_list[index_current_room]
                             block_list = current_room.block_list
                             screen.set_background(current_level.room_list[index_current_room].background_path)
+
+                            for text in text_list:
+                                if text.id == 1:
+                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
                     
                     case 100:
                         button.value = 0
@@ -716,6 +735,9 @@ while running:
                     case 2:
                         change_current_screen("editor", ui_editor_list, button_editor_list, text_editor_list, main_2)
                         screen.set_caption("Édition " + current_level.name)
+                        for text in text_list:
+                            if text.id == 1:
+                                text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
                     case 3:
                         pass
                     case 4:

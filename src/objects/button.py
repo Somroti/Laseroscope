@@ -87,45 +87,61 @@ class TextEntryButton(Button):
 
 class Text:
     """ Texte visible en jeu avec une taille et une methode de dessin"""
-    def __init__(self, coord: tuple[float, float], text: str, size: int, color: pygame.Color | tuple[int,int,int],
-                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf") -> None:
+    def __init__(self, coord: tuple[float, float], text: str, size: int, color: pygame.typing.ColorLike, outline_color: pygame.typing.ColorLike="black",
+                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf", outline: int=0) -> None:
         self.text = text
         self.coord = coord
         self.size = size
         self.color = color
+        self.outline_color = outline_color
         self.font_path = to_absolute_path(font_path)
         self.id = id
         self.hidden = hidden
 
         self.font = pygame.font.Font(self.font_path, self.size) # Créer un objet de texte
+        self.outline_font = pygame.font.Font(self.font_path, self.size)
+        self.outline_font.outline = outline
         self.text_surface = self.font.render(self.text, True, self.color) # Créer la surface affichable
-        self.final_surface = screen.get_surface((self.text_surface.get_width()*2, self.text_surface.get_height()*2),
-                                                self.text_surface, antialiasing=False)
+        self.outline_surface = self.outline_font.render(self.text, True, self.outline_color)
+        self.final_surface = screen.get_surface(self.text_surface.get_size(),
+                                                self.text_surface, antialiasing=False) 
+        self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
+                                                self.outline_surface, antialiasing=False)
 
-    def update_text(self, new_text:str=None, new_color:pygame.Color | tuple[int,int,int]=None, new_font=None,
-                    new_size:int=None) -> None:
+    def update_text(self, new_text:str|None=None, new_color:pygame.typing.ColorLike|None=None, new_outline_color:pygame.typing.ColorLike|None=None,
+                    new_font:pygame.typing.FileLike|None=None, new_size:int|None=None, outline: int=0) -> None:
         """ Mettre à jour le texte avec du nouveau texte et/ou une nouvelle couleur """
         if new_text is not None:
             self.text = new_text
         if new_color is not None:
             self.color = new_color
+        if new_outline_color is not None:
+            self.outline_color = new_outline_color
         if new_font is not None:
             self.font_path = to_absolute_path(new_font)
             self.font = pygame.font.Font(self.font_path, self.size)
+            self.outline_font = pygame.font.Font(self.font_path, self.size)
+        self.outline_font.outline = outline
         if new_size is not None:
             self.size = new_size
             self.font = pygame.font.Font(self.font_path, self.size)
         self.text_surface = self.font.render(self.text, True, self.color) # Mettre à jour la surface
-        self.final_surface = screen.get_surface((self.text_surface.get_width(), self.text_surface.get_height()),
+        self.outline_surface = self.outline_font.render(self.text, True, self.outline_color) # Mettre à jour la surface
+        self.final_surface = screen.get_surface(self.text_surface.get_size(),
                                                 self.text_surface, antialiasing=False)
                                                 # mettre la surface à la bonne taille
+        self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
+                                                self.outline_surface, antialiasing=False)
     
     def update_surface(self):
         """ Met à jour la surface en mémoire """
-        self.final_surface = screen.get_surface((self.text_surface.get_width(), self.text_surface.get_height()),
+        self.final_surface = screen.get_surface(self.text_surface.get_size(),
                                                         self.text_surface, antialiasing=False)
                                                         # mettre la surface à la bonne taille
+        self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
+                                                        self.outline_surface, antialiasing=False)
 
     def draw(self) -> None:
         """ Dessiner le texte"""
         screen.universal_drawing(self.coord, self.final_surface)
+        screen.universal_drawing(self.coord, self.final_outline_surface)

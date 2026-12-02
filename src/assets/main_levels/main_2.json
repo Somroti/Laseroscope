@@ -49,7 +49,7 @@
                     "direction": 90,
                     "type": "LaserGenerator",
                     "can_be_rotated": false,
-                    "color": "YELLOW",
+                    "color": "BLUE",
                     "trigger_id": 0,
                     "line": null
                 },
