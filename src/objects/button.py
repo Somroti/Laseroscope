@@ -117,14 +117,13 @@ class Text:
             self.color = new_color
         if new_outline_color is not None:
             self.outline_color = new_outline_color
+        if new_size is not None:
+            self.size = new_size
         if new_font is not None:
             self.font_path = to_absolute_path(new_font)
             self.font = pygame.font.Font(self.font_path, self.size)
             self.outline_font = pygame.font.Font(self.font_path, self.size)
         self.outline_font.outline = outline
-        if new_size is not None:
-            self.size = new_size
-            self.font = pygame.font.Font(self.font_path, self.size)
         self.text_surface = self.font.render(self.text, True, self.color) # Mettre à jour la surface
         self.outline_surface = self.outline_font.render(self.text, True, self.outline_color) # Mettre à jour la surface
         self.final_surface = screen.get_surface(self.text_surface.get_size(),
@@ -136,7 +135,7 @@ class Text:
     def update_surface(self):
         """ Met à jour la surface en mémoire """
         self.final_surface = screen.get_surface(self.text_surface.get_size(),
-                                                        self.text_surface, antialiasing=False)
+                                                    self.text_surface, antialiasing=False)
                                                         # mettre la surface à la bonne taille
         self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
                                                         self.outline_surface, antialiasing=False)

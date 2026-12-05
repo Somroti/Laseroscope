@@ -82,7 +82,7 @@ button_editor_list = [
     Button((180, 630), "assets/textures/remove_room.png", (90, 90), id=21)
     ]
 text_editor_list = [
-    Text((40, 530), "Salle ", 34, text_color, id=1),
+    Text((10, 520), "Salle ", 50, text_color, id=1),
     Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True), # x
     Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True), # y
     Text((125, 205), "Direction:", 34, text_color, id=105, hidden=True), # direction
@@ -669,7 +669,7 @@ while running:
                         current_level.room_list.append(Room([], "assets/textures/fond.png"))
                         for text in text_list:
                             if text.id == 1:
-                                text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
+                                text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
                     
                     case 19: # Salle précédente
                         if not index_current_room-1 < 0:
@@ -681,7 +681,7 @@ while running:
 
                             for text in text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
+                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
                     
                     case 20: # Salle suivante
                         if len(current_level.room_list) > index_current_room+1:
@@ -693,7 +693,7 @@ while running:
 
                             for text in text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
+                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
 
                     case 21: # Suppr salle actuelle
                         if len(current_level.room_list) > 1:
@@ -710,7 +710,7 @@ while running:
 
                             for text in text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
+                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
                     
                     case 100:
                         button.value = 0
@@ -737,7 +737,7 @@ while running:
                         screen.set_caption("Édition " + current_level.name)
                         for text in text_list:
                             if text.id == 1:
-                                text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, None, 1)
+                                text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
                     case 3:
                         pass
                     case 4:
