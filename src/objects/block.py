@@ -68,7 +68,18 @@ class Block:
             dict_res["blocked_colors"] = blocked_colors
 
         if self.type == "Lens":
-            dict_res["radii"] = (self.radius1, self.radius2)
+            radii = [0.0,0.0]
+            if self.is_concave1:
+                radii[0] = -self.radius1
+            else:
+                radii[0] = self.radius1
+
+            if self.is_concave2:
+                radii[1] = -self.radius2
+            else:
+                radii[1] = self.radius2
+
+            dict_res["radii"] = radii
 
         if self.type == "MovingBlock":
             dict_res["x"], dict_res["y"] = self.coord1

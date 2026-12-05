@@ -56,16 +56,16 @@ class Laser(Line):
                             collision_point = side.get_collision_with_line(self)
                             if collision_point is not None:
                                 collision_point_list.append(collision_point)
+                                collision_side_list.append(side)
+                                collision_block_list.append(element)
                         else:
                             collision_points = side.get_collision_with_line(self)
                             if collision_points is not None:
                                 for collision_point in collision_points:
                                     collision_point_list.append(collision_point)
+                                    collision_side_list.append(side)
+                                    collision_block_list.append(element)                       
 
-                        if collision_point is not None:
-                            collision_side_list.append(side)
-                            collision_block_list.append(element)
-                        
         return collision_point_list, collision_side_list, collision_block_list
 
     def get_closest_point(self, point_list: list[Point], side_list: list[LineSide|ArcSide], block_list: list[Block]) -> tuple[Point, LineSide|ArcSide, Block] | tuple[None, None, None]:

@@ -215,10 +215,7 @@ class ArcOfACircle:
         """ Vérifie que x soit bien sur la ligne """
         oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
         oa.set_equation_from_points(self.center, Point(x,y))
-        print(self.start_direction, oa.direction, oa.direction, self.end_direction)
-        if is_direction_superior(self.start_direction, oa.direction) and is_direction_superior(oa.direction, self.end_direction):
-            return True
-        return False
+        return (oa.direction - self.start_direction) % 360 <= (self.end_direction - self.start_direction) % 360
 
     def get_collision_with_line(self, line: Line) -> list[Point] | None:
         """ Trouve le point d'intersection entre l'arc et la ligne s'il existe """
@@ -228,15 +225,15 @@ class ArcOfACircle:
         # x² - 2xa + a² + (mx)² + 2mx(p - b) + (p - b)² = r²
         # (1 + m²)x² - (2a + 2m(p - b))x + a² + (p - b)² - r² = 0           ax² + bx + c
         # delta = (-(2a + 2m(p - b)))² - 4 * (1 + m²) * (a² + (p - b)² - r²)
-        # On alors x (résolution d'un équation polynôme du second degré)
+        # On a alors x (résolution d'un équation polynôme du second degré)
         #
         # Droite verticale:
         # x = p
         # Donc (p - a)² + (y - b)² = r²
         # p² - 2pa + a² + y² - 2yb + b² - r² = 0
         # y² - 2yb - 2pa + a² + b² - r² + p² = 0          ay² + by + c
-        # delta = (-2b)² - 4*1*(2pa + a² + b² - r² + p²)
-        # On alors y (résolution d'un équation polynôme du second degré)
+        # delta = (-2b)² - 4*1*(-2pa + a² + b² - r² + p²)
+        # On a alors y (résolution d'un équation polynôme du second degré)
         if line.slope is not None:
             a, b, c = (1 + line.slope**2), -(2*self.center.x + 2*line.slope*(line.y_intercept - self.center.y)), (self.center.x**2 + (line.y_intercept - self.center.y)**2 - self.radius**2)
             delta = b**2 - 4*a*c
@@ -252,15 +249,6 @@ class ArcOfACircle:
             y1 = line.slope*x1 + line.y_intercept
             x2 = (-b + sqrt(delta)) / (2*a)
             y2 = line.slope*x2 + line.y_intercept
-
-            returned_list = []
-            if self.is_in_range(x1, y1) and line.is_in_range(x1, y1):
-                returned_list.append(Point(x1,y1))
-            if self.is_in_range(x2, y2) and line.is_in_range(x2, y2):
-                returned_list.append(Point(x2,y2))
-            if len(returned_list) == 0:
-                returned_list = None
-            return returned_list
         else:
             a, b, c = 1, -2*self.center.y, (-2*line.y_intercept*self.center.x + self.center.x**2 + self.center.y**2 - self.radius**2 + line.y_intercept**2)
             delta = b**2 - 4*a*c
@@ -277,17 +265,21 @@ class ArcOfACircle:
             y2 = (-b + sqrt(delta)) / (2*a)
             x2 = line.y_intercept
 
-            returned_list = []
-            if self.is_in_range(x1, y1) and line.is_in_range(x1, y1):
-                returned_list.append(Point(x1,y1))
-            if self.is_in_range(x2, y2) and line.is_in_range(x2, y2):
-                returned_list.append(Point(x2,y2))
-            if len(returned_list) == 0:
-                returned_list = None
-            return returned_list
+        returned_list = []
+        if self.is_in_range(x1, y1) and line.is_in_range(x1, y1):
+            returned_list.append(Point(x1,y1))
+        if self.is_in_range(x2, y2) and line.is_in_range(x2, y2):
+            returned_list.append(Point(x2,y2))
+        if len(returned_list) == 0:
+            returned_list = None
+        return returned_list
 
     def set_equation_from_points(self, pointa: Point, pointb: Point, radius: float, is_concave: bool) -> None | bool:
-        """ Trouve l'équation à partir de deux points et d'un sens """
+        """ Trouve l'équation à partir de deux points et d'un sens
+        Précondition: r >= AB et A != B"""
+        if radius < sqrt((pointb.y - pointa.y)**2 + (pointb.x - pointa.x)**2) \
+        or pointa == pointb:
+            return False
         # Équation de cercle (x - a)² + (y - b)² = r² donc x² + y² - 2ax - 2by + c = 0
         # Avec c = a² + b² - r²
         # O est le centre du cercle
@@ -298,7 +290,7 @@ class ArcOfACircle:
         # 2a2x - 2a1x + 2b2y - 2b1y + c1 - c2 = 0
         # 2x(a2 - a1) + 2y(b2 - b1) + c1 - c2 = 0
         # 2x(a2 - a1) = -2y(b2 - b1) - c1 + c2
-        # 2x = (-2y(b2 - b1) - c1 + c2) / (a2 - a1)                       ((a2 - a1) != 0)
+        # 2x = (-2y(b2 - b1) - c1 + c2) / (a2 - a1)                       ((a2 - a1) != 0)*
         # x = (-2y(b2 - b1) - c1 + c2) / 2(a2 - a1)
         # On remplace:
         # ((-2y(b2 - b1) - c1 + c2) / 2(a2 - a1)) - a1)² + (y - b1)² = r²
@@ -320,47 +312,73 @@ class ArcOfACircle:
         # On alors y (résolution d'un équation polynôme du second degré)
         # On peut déterminer x.
 
+        # * Si a2 - a1 = 0,
+        # Alors on a:
+        # 2x(a2 - a1) = -2y(b2 - b1) - c1 + c2
+        # 0 = -2y(b2 - b1) - c1 + c2
+        # -2y(b2 - b1) = c1 - c2
+        # y = (c1 - c2) / (-2(b2 - b1))                                     (b2 != b1 car 2 points différents)
+        # Alors (x - a1)² + ((c1 - c2) / (-2(b2 - b1)) - b1)² = r²
+        # (x - a1)² = r² - ((c1 - c2) / (-2(b2 - b1)) - b1)²
+        # x - a1 = sqrt(r² - ((c1 - c2) / (-2(b2 - b1)) - b1)²)
+        # x = a1 +ou- sqrt(r² - ((c1 - c2) / (-2(b2 - b1)) - b1)²)
+
         a1, b1, a2, b2 = pointa.x, pointa.y, pointb.x, pointb.y
         c1 = a1 ** 2 + b1 ** 2 - radius ** 2
         c2 = a2 ** 2 + b2 ** 2 - radius ** 2
         X1 = 2 * (a2 - a1)
         X2 = -2 * (b2 - b1)
         X3 = - c1 + c2 - 2*a1 * (a2 - a1)
-        a, b, c = (X2**2 + X1**2), (2*X2*X3 - 2*X1**2*b1), (X3**2 + X1**2*(b1**2 - radius**2))
-        delta = b**2 - 4 * a * c
-        self.radius = radius
+        if X1 != 0:
+            a, b, c = (X2**2 + X1**2), (2*X2*X3 - 2*X1**2*b1), (X3**2 + X1**2*(b1**2 - radius**2))
+            delta = b**2 - 4 * a * c
 
-        if delta < 0:
-            return False
-        if delta == 0:
-            yo = -b / (2*a)
-            xo = (-2*yo*(b2 - b1) - c1 + c2) / X1
-            self.center = Point(xo, yo)
-        elif delta > 0:
-            yo1 = (-b - sqrt(delta)) / (2*a)
-            xo1 = (-2*yo1*(b2 - b1) - c1 + c2) / X1
-            yo2 = (-b + sqrt(delta)) / (2*a)
-            xo2 = (-2*yo2*(b2 - b1) - c1 + c2) / X1
+            if delta < 0:
+                return False
+            if delta == 0:
+                yo = -b / (2*a)
+                xo = (-2*yo*(b2 - b1) - c1 + c2) / X1
+                self.center = Point(xo, yo)
+                choose_center = False
+            elif delta > 0:
+                yo1 = (-b - sqrt(delta)) / (2*a)
+                xo1 = (-2*yo1*(b2 - b1) - c1 + c2) / X1
+                yo2 = (-b + sqrt(delta)) / (2*a)
+                xo2 = (-2*yo2*(b2 - b1) - c1 + c2) / X1
+                choose_center = True
+        else:
+            if b1 == b2:
+                return False
+            yo1 = (c1 - c2) / (-2*(b2 - b1))
+            yo2 = yo1
+            if radius**2 - ((c1 - c2) / (-2*(b2 - b1)) - b1)**2 < 0:
+                return False
+            xo1 = a1 + sqrt(radius**2 - ((c1 - c2) / (-2*(b2 - b1)) - b1)**2)
+            xo2 = a1 - sqrt(radius**2 - ((c1 - c2) / (-2*(b2 - b1)) - b1)**2)
+            choose_center = True
+
+        if choose_center:
             ab = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
             ab.set_equation_from_points(pointa, pointb)
             ao1 = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
             ao1.set_equation_from_points(pointa, Point(xo1, yo1))
             if is_direction_superior(ab.direction, ao1.direction):
                 if is_concave:
-                    self.center = Point(xo1, yo1)
-                else:
                     self.center = Point(xo2, yo2)
+                else:
+                    self.center = Point(xo1, yo1)
             else:
                 if is_concave:
-                    self.center = Point(xo2, yo2)
-                else:
                     self.center = Point(xo1, yo1)
+                else:
+                    self.center = Point(xo2, yo2)
 
+        self.radius = radius
         oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
         oa.set_equation_from_points(pointa, self.center)
         self.start_direction = oa.direction
         ob = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
-        ob.set_equation_from_points(pointa, self.center)
+        ob.set_equation_from_points(pointb, self.center)
         self.end_direction = ob.direction
 
 

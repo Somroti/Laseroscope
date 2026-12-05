@@ -99,9 +99,9 @@ class Lens(OpticalMedium):
             self.is_concave2 = True
         else:
             self.is_concave2 = False
+        self.radius1, self.radius2 = abs(self.radius1), abs(self.radius2)
 
         super().__init__(coord, direction, size, rgb_color, cauchys_coefficients, blocked_colors, can_be_rotated, line_direction)
-        self.set_sides()
         self.type = "Lens"
 
     def set_sides(self) -> None:
@@ -113,9 +113,11 @@ class Lens(OpticalMedium):
             self.sideda = ArcSide(None, None, None, None)
             
         self.sideab.set_equation_from_points(self.pointa, self.pointb, True)
-        self.sidebc.set_equation_from_points(self.pointb, self.pointc, self.radius1, self.is_concave1)
+        assert self.sidebc.set_equation_from_points(self.pointb, self.pointc, self.radius1, self.is_concave1) is not False
+        print(self.pointb.x, self.pointb.y, self.pointc.x, self.pointc.y, self.radius1, self.is_concave1, self.sidebc.center.x, self.sidebc.center.y)
         self.sidecd.set_equation_from_points(self.pointc, self.pointd, True)
-        self.sideda.set_equation_from_points(self.pointd, self.pointa, self.radius2, self.is_concave2)
+        assert self.sideda.set_equation_from_points(self.pointd, self.pointa, self.radius2, self.is_concave2) is not False
+        print(self.pointd.x, self.pointd.y, self.pointa.x, self.pointa.y, self.radius2, self.is_concave2, self.sideda.center.x, self.sideda.center.y)
         self.sides = [self.sideab, self.sidebc, self.sidecd, self.sideda]
 
 class DiamondMedium(OpticalMedium):
