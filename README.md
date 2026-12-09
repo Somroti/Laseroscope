@@ -38,7 +38,10 @@ A[Chemin relatif de l'image] -->|Fonction to_absolute_path| B[Chemin absolu de l
 | Optimisations de rendu                            | ✔️         | ❌          |
 | Manière ludique d'apprendre l'optique géométrique | ✔️         | ❌          |
 | Très peu de modules (seul pygame est obligatoire) | ✔️         | ❌          |
-| Très beau README                                  | ✔️         | ❌          |
+| Très beau README _x)_                             | ✔️         | ❌          |
+| Nom de jeu et logo très qualitatifs               | ✔️         | ❌          |
+| Le créateur n'a même pas pris spé Physique ;-;    | ✔️         | ❌          |
+| On a été 2<sup>èmes</sup> au concours Alkindi 2026| ✔️         | ❌          |
 
 ---
 ### Sources :
@@ -58,3 +61,5 @@ A[Chemin relatif de l'image] -->|Fonction to_absolute_path| B[Chemin absolu de l
 #### D'autres ont été faites via la documentation de modules:
  - [Pygame](https://www.pygame.org/docs/)
  - [Pygame-ce](https://pyga.me/docs/)
+
+#### Enfin, pour certaines parties strictement mathématiques telles que les équations de cercle, l'IA a aidé sur certains points, comme lors de la résolution d'équations.
