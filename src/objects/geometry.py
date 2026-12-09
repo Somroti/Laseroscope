@@ -39,13 +39,13 @@ class Line:
         self.update_direction()
 
     def __eq__(self, other) -> bool:
-            if isinstance(other, Line):
-                return (self.slope == other.slope
-                        and self.y_intercept == other.y_intercept
-                        and self.go_right == other.go_right
-                        and self.start == other.start
-                        and self.end == other.end)
-            return False
+        if isinstance(other, Line):
+            return (self.slope == other.slope
+                    and self.y_intercept == other.y_intercept
+                    and self.go_right == other.go_right
+                    and self.start == other.start
+                    and self.end == other.end)
+        return False
 
     def update_direction(self) -> None:
         """ Met à jour l'direction de la ligne """
@@ -143,7 +143,7 @@ class Line:
         """ Trouve le coefficient directeur de la droite en fonction d'un direction
         Précondition: direction >= 0 """
         assert direction >= 0
-        direction = round(direction, 2)
+        direction = round(direction % 360, 2)
 
         if 0 <= direction < 180:
             self.go_right = True # En bas considéré à droite
@@ -212,10 +212,10 @@ class ArcOfACircle:
         self.end_direction = end_direction
 
     def is_in_range(self, x: float, y: float) -> bool:
-        """ Vérifie que x soit bien sur la ligne """
+        """ Vérifie que x et y sont sur cet arc de cercle """
         oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
         oa.set_equation_from_points(self.center, Point(x,y))
-        return (oa.direction - self.start_direction) % 360 <= (self.end_direction - self.start_direction) % 360
+        return not (oa.direction - self.start_direction) % 360 <= (self.end_direction - self.start_direction) % 360
 
     def get_collision_with_line(self, line: Line) -> list[Point] | None:
         """ Trouve le point d'intersection entre l'arc et la ligne s'il existe """
@@ -235,8 +235,9 @@ class ArcOfACircle:
         # delta = (-2b)² - 4*1*(-2pa + a² + b² - r² + p²)
         # On a alors y (résolution d'un équation polynôme du second degré)
         if line.slope is not None:
-            a, b, c = (1 + line.slope**2), -(2*self.center.x + 2*line.slope*(line.y_intercept - self.center.y)), (self.center.x**2 + (line.y_intercept - self.center.y)**2 - self.radius**2)
+            a, b, c = (1 + line.slope**2), -2*self.center.x + 2*line.slope*(line.y_intercept - self.center.y), (self.center.x**2 + (line.y_intercept - self.center.y)**2 - self.radius**2)
             delta = b**2 - 4*a*c
+
             if delta < 0:
                 return None
             if delta == 0:
@@ -276,8 +277,8 @@ class ArcOfACircle:
 
     def set_equation_from_points(self, pointa: Point, pointb: Point, radius: float, is_concave: bool) -> None | bool:
         """ Trouve l'équation à partir de deux points et d'un sens
-        Précondition: r >= AB et A != B"""
-        if radius < sqrt((pointb.y - pointa.y)**2 + (pointb.x - pointa.x)**2) \
+        Précondition: r >= AB/2 et A != B"""
+        if radius < sqrt((pointb.y - pointa.y)**2 + (pointb.x - pointa.x)**2)/2 \
         or pointa == pointb:
             return False
         # Équation de cercle (x - a)² + (y - b)² = r² donc x² + y² - 2ax - 2by + c = 0
@@ -323,6 +324,7 @@ class ArcOfACircle:
         # x - a1 = sqrt(r² - ((c1 - c2) / (-2(b2 - b1)) - b1)²)
         # x = a1 +ou- sqrt(r² - ((c1 - c2) / (-2(b2 - b1)) - b1)²)
 
+        choose_center = False
         a1, b1, a2, b2 = pointa.x, pointa.y, pointb.x, pointb.y
         c1 = a1 ** 2 + b1 ** 2 - radius ** 2
         c2 = a2 ** 2 + b2 ** 2 - radius ** 2
@@ -339,7 +341,6 @@ class ArcOfACircle:
                 yo = -b / (2*a)
                 xo = (-2*yo*(b2 - b1) - c1 + c2) / X1
                 self.center = Point(xo, yo)
-                choose_center = False
             elif delta > 0:
                 yo1 = (-b - sqrt(delta)) / (2*a)
                 xo1 = (-2*yo1*(b2 - b1) - c1 + c2) / X1
@@ -375,10 +376,10 @@ class ArcOfACircle:
 
         self.radius = radius
         oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
-        oa.set_equation_from_points(pointa, self.center)
+        oa.set_equation_from_points(self.center, pointa)
         self.start_direction = oa.direction
         ob = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
-        ob.set_equation_from_points(pointb, self.center)
+        ob.set_equation_from_points(self.center, pointb)
         self.end_direction = ob.direction
 
 
@@ -404,9 +405,16 @@ class ArcSide(ArcOfACircle):
 
         oa = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
         oa.set_equation_from_points(self.center, pointa, True)
-        t = (oa.direction + 90) % 360
-        tangente = LineSide(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_direction_and_point()
-        tangente.set_equation_from_direction_and_point(t, pointa)
+        t = (360 - (oa.direction + 90) % 360) % 360
+        a = pointa.x - self.center.x
+        b = pointa.y - self.center.y
+        c = -(a * pointa.x + b * pointa.y)
+        if b != 0:
+            m = -a / b
+            p = -c / b
+            tangente = LineSide(m, p, True)
+        else:
+            tangente = LineSide(None, -c / a, True)
         tangente.reflective = self.reflective
         tangente.refractive = self.refractive
         tangente.ignore = self.ignore

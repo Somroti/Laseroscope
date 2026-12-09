@@ -4,9 +4,9 @@
         {
             "block_list": [
                 {
-                    "x": 486.39,
-                    "y": 368.97,
-                    "direction": 10,
+                    "x": 374.75,
+                    "y": 493.85,
+                    "direction": 45,
                     "type": "LaserGenerator",
                     "can_be_rotated": false,
                     "color": "RED",
@@ -14,16 +14,16 @@
                     "line": null
                 },
                 {
-                    "x": 475.67,
-                    "y": 191.28,
+                    "x": 581.05,
+                    "y": 168.48,
                     "direction": 272,
                     "type": "Mirror",
                     "can_be_rotated": true,
                     "line": null
                 },
                 {
-                    "x": 898.2,
-                    "y": 427.45000000000005,
+                    "x": 885.31,
+                    "y": 439.05,
                     "direction": 45,
                     "type": "Mirror",
                     "can_be_rotated": false,
@@ -298,9 +298,9 @@
                     "line": null
                 },
                 {
-                    "x": 515.72,
-                    "y": 547.78,
-                    "direction": 15,
+                    "x": 555.45,
+                    "y": 414.38,
+                    "direction": 50,
                     "type": "Lens",
                     "can_be_rotated": false,
                     "size": [
@@ -318,8 +318,8 @@
                     ],
                     "blocked_colors": [],
                     "radii": [
-                        101.0,
-                        101.0
+                        200.0,
+                        200.0
                     ],
                     "line": null
                 }
