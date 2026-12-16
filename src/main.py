@@ -53,19 +53,19 @@ ui_editor_list = [
     ]
 button_editor_list = [
     # Boutons pour créer des objets
-    Button((120, 900), "assets/textures/mirror_item.png", (90, 90), id=1),
-    Button((220, 900), "assets/textures/plain_block_item.png", (90, 90), id=3),
-    Button((320, 900), "assets/textures/bifacial_mirror_item.png", (90, 90), id=4),
-    Button((420, 900), "assets/textures/laser_generator_item.png", (90, 90), id=5),
-    Button((520, 900), "assets/textures/mirror_cube_item.png", (90, 90), id=6),
-    Button((620, 900), "assets/textures/sensor_item.png", (90, 90), id=9),
-    Button((720, 900), "assets/textures/disappearing_block_item.png", (90, 90), id=10),
-    Button((820, 900), "assets/textures/moving_block_item.png", (90, 90), id=11),
-    Button((920, 900), "assets/textures/diamond_medium_item.png", (90, 90), id=12),
-    Button((1020, 900), "assets/textures/glass_medium_item.png", (90, 90), id=13),
-    Button((1120, 900), "assets/textures/water_medium_item.png", (90, 90), id=14),
-    Button((1220, 900), "assets/textures/custom_medium_item.png", (90, 90), id=15),
-    Button((1320, 900), "assets/textures/finish_block_item.png", (90, 90), id=16),
+    Button((120, 900), "assets/textures/mirror_item.png", (90, 90), id=1, name="Mirror"),
+    Button((220, 900), "assets/textures/plain_block_item.png", (90, 90), id=3, name="Plain Block"),
+    Button((320, 900), "assets/textures/bifacial_mirror_item.png", (90, 90), id=4, name="Bifacial Mirror"),
+    Button((420, 900), "assets/textures/laser_generator_item.png", (90, 90), id=5, name="Laser Generator"),
+    Button((520, 900), "assets/textures/mirror_cube_item.png", (90, 90), id=6, name="Mirror Cube"),
+    Button((620, 900), "assets/textures/sensor_item.png", (90, 90), id=9, name="Sensor"),
+    Button((720, 900), "assets/textures/disappearing_block_item.png", (90, 90), id=10, name="Disappearing Block"),
+    Button((820, 900), "assets/textures/moving_block_item.png", (90, 90), id=11, name="Moving Block"),
+    Button((920, 900), "assets/textures/diamond_medium_item.png", (90, 90), id=12, name="Diamond Medium"),
+    Button((1020, 900), "assets/textures/glass_medium_item.png", (90, 90), id=13, name="Glass Medium"),
+    Button((1120, 900), "assets/textures/water_medium_item.png", (90, 90), id=14, name="Water Medium"),
+    Button((1220, 900), "assets/textures/custom_medium_item.png", (90, 90), id=15, name="Custom Medium"),
+    Button((1320, 900), "assets/textures/finish_block_item.png", (90, 90), id=16, name="Finish Block"),
     # Bouton pour switch de mode
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
@@ -83,6 +83,7 @@ button_editor_list = [
     ]
 text_editor_list = [
     Text((10, 520), "Salle ", 50, text_color, id=1),
+    Text((10, 520), "", 20, "black", "black", outline=1, id=2, hidden=True),
     Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True), # x
     Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True), # y
     Text((125, 205), "Direction:", 34, text_color, id=105, hidden=True), # direction
@@ -220,9 +221,9 @@ def change_current_screen(new_screen: str, new_ui_list: list[UI],
         current_level = None
         current_room = None
         block_list = []
-    
+
     current_screen = new_screen
-    
+
     ui_list = new_ui_list[:]
     button_list = new_button_list[:]
     text_list = new_text_list[:]
@@ -587,6 +588,20 @@ while running:
                                                                                          text_button.value)
                                 do_object_moved = True
 
+    # -------- Info-bulles bouton --------
+
+    for text in text_list:
+        if text.id == 2:
+            text.hidden = True
+            for button in button_list:
+                if button.is_point_in_block(
+                    screen.get_real_mouse_pos()
+                ):
+                    if 1 <= button.id <= 16 and button.id != 2:
+                        text.update_text(button.name)
+                        text.coord = (screen.get_real_mouse_pos()[0]+20, screen.get_real_mouse_pos()[1]+20)
+                        text.hidden = False
+
     # -------- Events Button --------
 
     for button in button_list:
@@ -595,32 +610,8 @@ while running:
             if current_screen == "editor":
                 match button.id:
                     #region Placement de blocs
-                    case 1:
-                        placing_block = "Mirror"
-                    case 3:
-                        placing_block = "Plain Block"
-                    case 4:
-                        placing_block = "Bifacial Mirror"
-                    case 5:
-                        placing_block = "Laser Generator"
-                    case 6:
-                        placing_block = "Mirror Cube"
-                    case 9:
-                        placing_block = "Sensor"
-                    case 10:
-                        placing_block = "Disappearing Block"
-                    case 11:
-                        placing_block = "Moving Block"
-                    case 12:
-                        placing_block = "Diamond Medium"
-                    case 13:
-                        placing_block = "Glass Medium"
-                    case 14:
-                        placing_block = "Water Medium"
-                    case 15:
-                        placing_block = "Custom Medium"
-                    case 16:
-                        placing_block = "Finish Block"
+                    case button.id if 1 <= button.id <= 16 and button.id != 2:
+                        placing_block = button.name
                     #endregion
                     # Changer de mode
                     case 2:

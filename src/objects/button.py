@@ -19,7 +19,7 @@ class UI(Block):
 class Button(Block):
     """ N'importe quel bouton
      Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, name:str|None=None) -> None:
         self.mouse_on = False
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
@@ -27,6 +27,7 @@ class Button(Block):
         self.sidecd.ignore = True
         self.sideda.ignore = True
         self.id = id
+        self.name = name
 
         self.value = False
         self.hidden = hidden
@@ -109,7 +110,7 @@ class Text:
                                                 self.outline_surface, antialiasing=False)
 
     def update_text(self, new_text:str|None=None, new_color:pygame.typing.ColorLike|None=None, new_outline_color:pygame.typing.ColorLike|None=None,
-                    new_font:pygame.typing.FileLike|None=None, new_size:int|None=None, outline: int=0) -> None:
+                    new_font:pygame.typing.FileLike|None=None, new_size:int|None=None, outline: int|None=None) -> None:
         """ Mettre à jour le texte avec du nouveau texte et/ou une nouvelle couleur """
         if new_text is not None:
             self.text = new_text
@@ -123,7 +124,8 @@ class Text:
             self.font_path = to_absolute_path(new_font)
             self.font = pygame.font.Font(self.font_path, self.size)
             self.outline_font = pygame.font.Font(self.font_path, self.size)
-        self.outline_font.outline = outline
+        if outline is not None:
+            self.outline_font.outline = outline
         self.text_surface = self.font.render(self.text, True, self.color) # Mettre à jour la surface
         self.outline_surface = self.outline_font.render(self.text, True, self.outline_color) # Mettre à jour la surface
         self.final_surface = screen.get_surface(self.text_surface.get_size(),
