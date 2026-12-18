@@ -1,25 +1,27 @@
 """ Types de boutons """
 from objects.block import Block
 from objects.misc import screen, to_absolute_path
+from objects.geometry import Line, Point
 import pygame
 
 class UI(Block):
     """ N'importe quel élément d'interface utilisateur
      Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, priority:int=0) -> None:
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
         self.sidebc.ignore = True
         self.sidecd.ignore = True
         self.sideda.ignore = True
         self.id = id
+        self.priority = priority
 
         self.hidden = hidden
 
 class Button(Block):
     """ N'importe quel bouton
      Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, name:str|None=None) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, name:str|None=None, priority:int=0) -> None:
         self.mouse_on = False
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
@@ -28,6 +30,7 @@ class Button(Block):
         self.sideda.ignore = True
         self.id = id
         self.name = name
+        self.priority = priority
 
         self.value = False
         self.hidden = hidden
@@ -46,8 +49,9 @@ class Button(Block):
 
 class ToggleButton(Button):
     """ Bouton poussoir """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, priority:int=0) -> None:
         super().__init__(coord, texture_path, size, id, hidden)
+        self.priority = priority
 
         self.was_clicked = False
 
@@ -58,10 +62,28 @@ class ToggleButton(Button):
 
         self.was_clicked = left_pressed
 
+class DraggableButton(Button):
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, line: tuple[float,float], id=0, hidden=False, priority:int=0) -> None:
+        super().__init__(coord, texture_path, size, id, hidden)
+        self.priority = priority
+        self.line = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
+        self.line.set_equation_from_points(Point(self.x, line[0]), Point(self.x, line[1]), True)
+        self.value = (self.y - self.line.start.y) / self.line.end.y
+    
+    def click_changed(self, left_pressed: bool | None):
+        """ Clic changé """
+        if left_pressed:
+            new_y = screen.get_real_mouse_pos()[1]
+            if self.line.start.y < new_y < self.line.end.y:
+                self.set_position((self.x, new_y))
+                self.value = (new_y - self.line.start.y) / self.line.end.y
+                print(self.value)
+
 class TextEntryButton(Button):
     """ Entrée de texte """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, priority:int=0) -> None:
         super().__init__(coord, texture_path, size, id, hidden)
+        self.priority = priority
 
         self.was_clicked = False
         self.selected = False
@@ -89,7 +111,7 @@ class TextEntryButton(Button):
 class Text:
     """ Texte visible en jeu avec une taille et une methode de dessin"""
     def __init__(self, coord: tuple[float, float], text: str, size: int, color: pygame.typing.ColorLike, outline_color: pygame.typing.ColorLike="black",
-                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf", outline: int=0) -> None:
+                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf", outline: int=0, priority:int=0) -> None:
         self.text = text
         self.coord = coord
         self.size = size
@@ -98,16 +120,20 @@ class Text:
         self.font_path = to_absolute_path(font_path)
         self.id = id
         self.hidden = hidden
+        self.priority = priority
 
         self.font = pygame.font.Font(self.font_path, self.size) # Créer un objet de texte
         self.outline_font = pygame.font.Font(self.font_path, self.size)
-        self.outline_font.outline = outline
+        self.outline = outline
+        if self.outline != 0:
+            self.outline_font.outline = outline
+            self.outline_surface = self.outline_font.render(self.text, True, self.outline_color)
+            self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
+                                                self.outline_surface, antialiasing=False)
         self.text_surface = self.font.render(self.text, True, self.color) # Créer la surface affichable
-        self.outline_surface = self.outline_font.render(self.text, True, self.outline_color)
         self.final_surface = screen.get_surface(self.text_surface.get_size(),
                                                 self.text_surface, antialiasing=False) 
-        self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
-                                                self.outline_surface, antialiasing=False)
+        
 
     def update_text(self, new_text:str|None=None, new_color:pygame.typing.ColorLike|None=None, new_outline_color:pygame.typing.ColorLike|None=None,
                     new_font:pygame.typing.FileLike|None=None, new_size:int|None=None, outline: int|None=None) -> None:
@@ -126,23 +152,28 @@ class Text:
             self.outline_font = pygame.font.Font(self.font_path, self.size)
         if outline is not None:
             self.outline_font.outline = outline
+            self.outline = outline
         self.text_surface = self.font.render(self.text, True, self.color) # Mettre à jour la surface
-        self.outline_surface = self.outline_font.render(self.text, True, self.outline_color) # Mettre à jour la surface
+        
         self.final_surface = screen.get_surface(self.text_surface.get_size(),
                                                 self.text_surface, antialiasing=False)
                                                 # mettre la surface à la bonne taille
-        self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
-                                                self.outline_surface, antialiasing=False)
+        if self.outline != 0:
+            self.outline_surface = self.outline_font.render(self.text, True, self.outline_color) # Mettre à jour la surface
+            self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
+                                                    self.outline_surface, antialiasing=False)
     
     def update_surface(self):
         """ Met à jour la surface en mémoire """
         self.final_surface = screen.get_surface(self.text_surface.get_size(),
                                                     self.text_surface, antialiasing=False)
                                                         # mettre la surface à la bonne taille
-        self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
-                                                        self.outline_surface, antialiasing=False)
+        if self.outline != 0:
+            self.final_outline_surface = screen.get_surface(self.outline_surface.get_size(),
+                                                            self.outline_surface, antialiasing=False)
 
     def draw(self) -> None:
         """ Dessiner le texte"""
         screen.universal_drawing(self.coord, self.final_surface)
-        screen.universal_drawing(self.coord, self.final_outline_surface)
+        if self.outline != 0:
+            screen.universal_drawing(self.coord, self.final_outline_surface)

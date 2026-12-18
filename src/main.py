@@ -4,6 +4,7 @@
 import json
 from importlib import util
 import pygame
+import os
 
 from objects.block_types import *
 from objects.button import *
@@ -16,12 +17,29 @@ from objects.level import Level, Room
 pygame.init()
 
 #region Initialisation objets
+text_color = (255,255,255)
+
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
+
+level_path_list = os.listdir(to_absolute_path("assets/main_levels"))
+level_list = []
+for level_path in level_path_list:
+    level_list.append(Level("assets/main_levels/" + level_path))
+button_play_menu_list = [DraggableButton((1500, 100), "assets/textures/image.png", (300, 100), (100,800), id=-1)]
+text_play_menu_list = []
+for index, level in enumerate(level_list):
+    level.load()
+    button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
+    text_play_menu_list.append(Text((200, 70 + 110*index), level.name, 50, text_color, id=index))
+for i in range(20):
+    index = i + 2
+    button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
+
 laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
 main_2 = Level("assets/main_levels/main_2.json")
-main_menu = Level("assets/main_levels/main_menu.json")
+main_menu = Level("assets/main_menu.json")
 # Charger le menu principal
 current_level = main_menu # À modifier dynamiquement
 current_level.load()
@@ -29,7 +47,6 @@ current_room = current_level.room_list[0]
 index_current_room = 0
 block_list = current_room.block_list
 
-text_color = "white"
 #endregion
 #region UI et boutons menu principal
 ui_main_menu_list = []
@@ -43,13 +60,12 @@ button_main_menu_list = [
 #endregion
 #region UI, boutons et menu jouer
 ui_play_menu_list = []
-button_play_menu_list = []
 #endregion
 #region UI, boutons et textes éditeur
 ui_editor_list = [
     # Fond d'éditeur : n'a pas de comportement
     UI((810, 900), "assets/textures/editor_background.png", (1620, 220), id=1),
-    UI((809, 400), "assets/textures/edit_interface.png", (1418, 700), id=2, hidden=True)
+    UI((809, 400), "assets/textures/edit_interface.png", (1418, 700), id=2, hidden=True, priority=1)
     ]
 button_editor_list = [
     # Boutons pour créer des objets
@@ -70,11 +86,13 @@ button_editor_list = [
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
     Button((1520, 80), "assets/textures/edit.png", (90, 90), id=7),
-    Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True),
+    Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True, priority=2),
     # Bouton save
     Button((80, 80), "assets/textures/save.png", (90, 90), id=8),
     # Bouton copier-coller
-    Button((1520, 280), "assets/textures/copy_paste.png", (90, 90), id=17, hidden=True),
+    Button((1520, 180), "assets/textures/copy_paste.png", (90, 90), id=17, hidden=True),
+    # Bouton supprimer
+    Button((1520, 280), "assets/textures/trash.png", (90, 90), id=22, hidden=True),
     # Créer une salle
     Button((80, 630), "assets/textures/add_room.png", (90, 90), id=18),
     Button((80, 730), "assets/textures/back_room.png", (90, 90), id=19),
@@ -84,23 +102,23 @@ button_editor_list = [
 text_editor_list = [
     Text((10, 520), "Salle ", 50, text_color, id=1),
     Text((10, 520), "", 20, "black", "black", outline=1, id=2, hidden=True),
-    Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True), # x
-    Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True), # y
-    Text((125, 205), "Direction:", 34, text_color, id=105, hidden=True), # direction
-    Text((125, 255), "Defined color:", 34, text_color, id=107, hidden=True), # color
-    Text((125, 305), "Trigger ID:", 34, text_color, id=109, hidden=True), # trigger id
-    Text((125, 355), "Size a:", 34, text_color, id=111, hidden=True), # size a
-    Text((125, 405), "Size b:", 34, text_color, id=113, hidden=True), # size b
-    Text((125, 455), "R color:", 34, text_color, id=115, hidden=True), # r color
-    Text((125, 505), "G color:", 34, text_color, id=117, hidden=True), # g color
-    Text((125, 555), "B color:", 34, text_color, id=119, hidden=True), # b color
-    Text((125, 605), "Cauchy's coefficient A:", 34, text_color, id=121, hidden=True), # cauchy's coefficients[0]
-    Text((125, 655), "Cauchy's coefficient B:", 34, text_color, id=123, hidden=True), # cauchy's coefficients[1]
-    Text((800, 105), "Position x2:", 34, text_color, id=125, hidden=True), # coord2[0]
-    Text((800, 155), "Position y2:", 34, text_color, id=127, hidden=True), # coord2[1]
-    Text((800, 205), "Blocked colors:", 34, text_color, id=129, hidden=True), # blocked colors
-    Text((800, 255), "Can be rotated:", 34, text_color, id=131, hidden=True), # can be rotated
-    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True),
+    Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True, priority=1), # x
+    Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True, priority=1), # y
+    Text((125, 205), "Direction:", 34, text_color, id=105, hidden=True, priority=1), # direction
+    Text((125, 255), "Defined color:", 34, text_color, id=107, hidden=True, priority=1), # color
+    Text((125, 305), "Trigger ID:", 34, text_color, id=109, hidden=True, priority=1), # trigger id
+    Text((125, 355), "Size a:", 34, text_color, id=111, hidden=True, priority=1), # size a
+    Text((125, 405), "Size b:", 34, text_color, id=113, hidden=True, priority=1), # size b
+    Text((125, 455), "R color:", 34, text_color, id=115, hidden=True, priority=1), # r color
+    Text((125, 505), "G color:", 34, text_color, id=117, hidden=True, priority=1), # g color
+    Text((125, 555), "B color:", 34, text_color, id=119, hidden=True, priority=1), # b color
+    Text((125, 605), "Cauchy's coefficient A:", 34, text_color, id=121, hidden=True, priority=1), # cauchy's coefficients[0]
+    Text((125, 655), "Cauchy's coefficient B:", 34, text_color, id=123, hidden=True, priority=1), # cauchy's coefficients[1]
+    Text((800, 105), "Position x2:", 34, text_color, id=125, hidden=True, priority=1), # coord2[0]
+    Text((800, 155), "Position y2:", 34, text_color, id=127, hidden=True, priority=1), # coord2[1]
+    Text((800, 205), "Blocked colors:", 34, text_color, id=129, hidden=True, priority=1), # blocked colors
+    Text((800, 255), "Can be rotated:", 34, text_color, id=131, hidden=True, priority=1), # can be rotated
+    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True, priority=1),
 ]
 #endregion
 # Logique de création de boutons se répète, donc automatisation :
@@ -111,10 +129,10 @@ for i in range(len(text_editor_list)):
         x = 1293
         y = (i - 12) * 50
     button_editor_list.append(TextEntryButton((x + 37, 130 + y), "assets/textures/text_box.png", (135, 45),
-                                              id=(i+1) * 2 - 1 + 100, hidden=True))
+                                              id=(i+1) * 2 - 1 + 100, hidden=True, priority=3))
     button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png",
-                                     (45, 45), id=(i+1) * 2 + 100, hidden=True))
-    text_editor_list.append(Text((x - 20, 105 + y), "", 34, text_color, id=(i+1) * 2 + 100, hidden=True),)
+                                     (45, 45), id=(i+1) * 2 + 100, hidden=True, priority=1))
+    text_editor_list.append(Text((x - 20, 105 + y), "", 34, text_color, id=(i+1) * 2 + 100, hidden=True, priority=1),)
 #region Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, "black")
 debug_text_list = [fps_text]
@@ -146,6 +164,7 @@ rotation_speed = 5
 
 left_pressed = False
 right_pressed = False
+wheel = 0
 
 frame_counter = 0 # Compteur de frame pour ne pas afficher les FPS à chaque frame
 
@@ -231,6 +250,8 @@ def change_current_screen(new_screen: str, new_ui_list: list[UI],
         b.update_surface()
     for ui in ui_list:
         ui.update_surface()
+    for text in text_list:
+        text.update_surface()
 
 # ---------- Boucle principale ----------
 while running:
@@ -240,6 +261,7 @@ while running:
     frame_counter += 1 # frame counter entre 1 et 10 pour le FPS counter
     if frame_counter > 10:
         frame_counter = 0
+    wheel = 0
 
     # ********** ÉVÉNEMENTS **********
     for event in pygame.event.get():
@@ -354,7 +376,7 @@ while running:
                     if event.key == pygame.K_ESCAPE:
                         overlay.set_attributes((0,0), 0, (1,1))
                         is_overlay_reset = True
-                        change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, [])
+                        change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list)
                         screen.set_caption()
                         grid_visible = False
                         do_object_moved = True
@@ -424,6 +446,10 @@ while running:
                 left_pressed = False
             if event.button == pygame.BUTTON_RIGHT:
                 right_pressed = False
+
+        # Molette
+        if event.type == pygame.MOUSEWHEEL:
+            wheel = event.y
 
 
     # ********** INTERACTIONS ÉDITEUR **********
@@ -529,11 +555,11 @@ while running:
                         block_list.append(OpticalMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100), (255, 20, 20), (1.5, 3e-14), [])) # Valeurs par défaut un peu random mais j'ai pas d'ordre d'idée
                     case "Finish Block":
                         block_list.append(FinishBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, (120, 120)))
-                left_pressed = False
                 do_object_moved = True
         #endregion
 
     # ********** BOUTONS **********
+    #region Boutons
 
     # ---------- Clics boutons ----------
 
@@ -573,34 +599,41 @@ while running:
     if current_screen == "main_menu" and was_mouse_on_button:
         do_object_moved = True
 
+    if current_screen == "play_menu":
+        for button in button_list:
+            if button.id >= 0:
+                button.set_position((button.x, button.y + wheel*50))
+        for text in text_list:
+            text.coord = (text.coord[0], text.coord[1] + wheel*50)
+
     # ---------- Mise à jour des textes dans l'interface "EDIT" ----------
-    for ui in ui_list:
-        if ui.id == 2 and not ui.hidden:
-            for text in text_list:
-                for text_button in button_list:
-                    for validation_button in button_list:
-                        if text_button.id + 1 == text.id \
-                          and text_button.id + 1 == validation_button.id \
-                          and isinstance(text_button, TextEntryButton):
-                            text.update_text(text_button.value)
-                            if validation_button.value:
-                                control_selected_block.set_attribute_with_edit_interface(text_button.id,
-                                                                                         text_button.value)
-                                do_object_moved = True
+
+    if current_screen == "editor":
+        for ui in ui_list:
+            if ui.id == 2 and not ui.hidden:
+                for text in text_list:
+                    for text_button in button_list:
+                        for validation_button in button_list:
+                            if text_button.id + 1 == text.id \
+                              and text_button.id + 1 == validation_button.id \
+                              and isinstance(text_button, TextEntryButton):
+                                text.update_text(text_button.value)
+                                if validation_button.value:
+                                    control_selected_block.set_attribute_with_edit_interface(text_button.id, text_button.value)
+                                    do_object_moved = True
 
     # -------- Info-bulles bouton --------
 
     for text in text_list:
-        if text.id == 2:
-            text.hidden = True
-            for button in button_list:
-                if button.is_point_in_block(
-                    screen.get_real_mouse_pos()
-                ):
-                    if 1 <= button.id <= 16 and button.id != 2:
-                        text.update_text(button.name)
-                        text.coord = (screen.get_real_mouse_pos()[0]+20, screen.get_real_mouse_pos()[1]+20)
-                        text.hidden = False
+        if current_screen == "editor":
+            if text.id == 2:
+                text.hidden = True
+                for button in button_list:
+                    if button.is_point_in_block(screen.get_real_mouse_pos()):
+                        if 1 <= button.id <= 16 and button.id != 2:
+                            text.update_text(button.name)
+                            text.coord = (screen.get_real_mouse_pos()[0]+20, screen.get_real_mouse_pos()[1]+20)
+                            text.hidden = False
 
     # -------- Events Button --------
 
@@ -610,7 +643,7 @@ while running:
             if current_screen == "editor":
                 match button.id:
                     #region Placement de blocs
-                    case button.id if 1 <= button.id <= 16 and button.id != 2:
+                    case 1|3|4|5|6|9|10|11|12|13|14|15|16:
                         placing_block = button.name
                     #endregion
                     # Changer de mode
@@ -649,18 +682,22 @@ while running:
                             for t in text_list:
                                 if t.id >= 100:
                                     t.hidden = False
+                        left_pressed = False
 
                     case 8: # Bouton save
                         current_level.save()
+                        left_pressed = False
 
                     case 17: # Bouton de Copy-Paste
                         block_list.append(control_selected_block.copy())
+                        left_pressed = False
                         
                     case 18: # Ajout salle
                         current_level.room_list.append(Room([], "assets/textures/fond.png"))
                         for text in text_list:
                             if text.id == 1:
                                 text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                        left_pressed = False
                     
                     case 19: # Salle précédente
                         if not index_current_room-1 < 0:
@@ -672,7 +709,8 @@ while running:
 
                             for text in text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                    text.update_text(f"Room {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                        left_pressed = False
                     
                     case 20: # Salle suivante
                         if len(current_level.room_list) > index_current_room+1:
@@ -684,7 +722,8 @@ while running:
 
                             for text in text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                    text.update_text(f"Room {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                        left_pressed = False
 
                     case 21: # Suppr salle actuelle
                         if len(current_level.room_list) > 1:
@@ -701,7 +740,15 @@ while running:
 
                             for text in text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                    text.update_text(f"Room {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                        left_pressed = False
+
+                    case 22: # Bouton supprimer objet
+                        if control_selected_block is not None:
+                            block_list.remove(control_selected_block)
+                            control_selected_block = None
+                            do_object_moved = True
+                        left_pressed = False
                     
                     case 100:
                         button.value = 0
@@ -716,32 +763,41 @@ while running:
                         for t in text_list:
                             if t.id >= 100:
                                 t.hidden = True
+                        left_pressed = False
             
             # MENU PRINCIPAL
             elif current_screen == "main_menu":
                 match button.id:
                     case 1:
-                        change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list)
-                        change_current_screen("play", [], [], [], main_2)
+                        change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list)
+                        screen.set_caption("Browsing play menus")
                     case 2:
                         change_current_screen("editor", ui_editor_list, button_editor_list, text_editor_list, main_2)
-                        screen.set_caption("Édition " + current_level.name)
+                        screen.set_caption("Editing " + current_level.name)
                         for text in text_list:
                             if text.id == 1:
-                                text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                text.update_text(f"Room {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
                     case 3:
-                        pass
+                        ...
                     case 4:
-                        pass
+                        ...
                     case 5:
                         running = False
 
-            left_pressed = False
-            # print("Button Clicked")
+            elif current_screen == "play_menu":
+                match button.id:
+                    case button.id if button.id >= 0:
+                        change_current_screen("play", [], [], [], level_list[button.id])
+                        screen.set_caption("Playing " + current_level.name)
+                    case -1:
+                        for index, b in enumerate(button_list):
+                            if b.id >= 0:
+                                b.set_position((b.x, 110*index + 100*1))
+                    
 
     for b in button_list:
         if current_screen == "editor":
-            if b.id == 7 or b.id == 17:
+            if b.id == 7 or b.id == 17 or b.id == 22:
                 if mode == 0:
                     if control_selected_block is None:
                         b.hidden = True
@@ -749,9 +805,10 @@ while running:
                         b.hidden = False
                 else:
                     b.hidden = True
-
+    #endregion
 
     # ********** MISES À JOUR **********
+    #region Mises à jour
     if current_level is not None:
         if do_object_moved or did_object_moved:
             did_object_moved = do_object_moved # Laisse 1 image supplémentaire actualisée après arrêt de mouvement
@@ -833,7 +890,9 @@ while running:
                     block_list = current_room.block_list
                     screen.set_background(current_level.room_list[index_current_room].background_path)
 
+    #endregion
     # ---------- Rendu ----------
+    #region Rendu
 
     # Fond
     screen.draw()
@@ -858,19 +917,31 @@ while running:
             # print(overlay.x, overlay.y)
 
     # UI, puis boutons, puis texte, puis texte de debug, puis bordures
-    for ui in ui_list:
-        if not ui.hidden:
-            ui.draw()
-    for button in button_list:
-        if not button.hidden:
-            button.draw()
-    for text in text_list:
-        if not text.hidden:
-            text.draw()
+    draw_list = []
+    temp_draw_list = ui_list[:] + button_list[:] + text_list[:]
+    
+    min = 0
+    for element in temp_draw_list:
+        if element.priority < min:
+            min = element.priority
+
+    while len(temp_draw_list) != 0:
+        for element in temp_draw_list[:]:
+            if element.priority == min:
+                draw_list.append(element)
+                temp_draw_list.remove(element)
+        min += 1
+ 
+
+    for element in draw_list:
+        if not element.hidden:
+            element.draw()
+
     for debug_text in debug_text_list:
         if show_debug_screen:
             debug_text.draw()
     screen.draw_borders()
+    #endregion
 
     # Fenêtre actualisée
     pygame.display.flip()

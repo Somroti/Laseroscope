@@ -4,14 +4,6 @@
         {
             "block_list": [
                 {
-                    "x": 937.27,
-                    "y": 710.93,
-                    "direction": 40,
-                    "type": "Mirror",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
                     "x": 700.0,
                     "y": -40.0,
                     "direction": 0,
@@ -26,22 +18,6 @@
                     "type": "PlainBlock",
                     "can_be_rotated": false,
                     "line": null
-                },
-                {
-                    "x": 1587.0,
-                    "y": 288.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 488.42,
-                    "y": 722.16,
-                    "direction": 0,
-                    "type": "Mirror",
-                    "can_be_rotated": true,
-                    "line": 0.0
                 },
                 {
                     "x": 139.34,
@@ -135,22 +111,6 @@
                 },
                 {
                     "x": 700.0,
-                    "y": 344.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 700.0,
-                    "y": 216.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 700.0,
                     "y": 88.0,
                     "direction": 0,
                     "type": "PlainBlock",
@@ -166,56 +126,8 @@
                     "line": null
                 },
                 {
-                    "x": 1075.0,
-                    "y": 672.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1075.0,
-                    "y": 544.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
                     "x": 1203.0,
                     "y": 800.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1075.0,
-                    "y": 288.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1203.0,
-                    "y": 288.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1331.0,
-                    "y": 288.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1459.0,
-                    "y": 288.0,
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
@@ -286,46 +198,6 @@
                     "line": null
                 },
                 {
-                    "x": 1075.0,
-                    "y": 416.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1203.0,
-                    "y": 416.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1331.0,
-                    "y": 416.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1459.0,
-                    "y": 416.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1587.0,
-                    "y": 416.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
                     "x": 1587.0,
                     "y": 544.0,
                     "direction": 0,
@@ -336,38 +208,6 @@
                 {
                     "x": 1459.0,
                     "y": 544.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1331.0,
-                    "y": 544.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1203.0,
-                    "y": 544.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1203.0,
-                    "y": 672.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 1331.0,
-                    "y": 672.0,
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
@@ -528,12 +368,104 @@
                         220
                     ],
                     "line": null
+                },
+                {
+                    "x": 937.27,
+                    "y": 710.93,
+                    "direction": 40,
+                    "type": "Mirror",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 484.92,
+                    "y": 743.88,
+                    "direction": 95,
+                    "type": "Mirror",
+                    "can_be_rotated": true,
+                    "line": 0.0
+                },
+                {
+                    "x": 1587.0,
+                    "y": 288.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1587.0,
+                    "y": 416.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1459.0,
+                    "y": 416.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1075.0,
+                    "y": 672.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1459.0,
+                    "y": 288.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1203.0,
+                    "y": 672.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1331.0,
+                    "y": 672.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1331.0,
+                    "y": 544.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1331.0,
+                    "y": 416.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1331.0,
+                    "y": 288.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
                 }
             ],
-            "background_path": "assets/textures/fond.png"
-        },
-        {
-            "block_list": [],
             "background_path": "assets/textures/fond.png"
         }
     ]
