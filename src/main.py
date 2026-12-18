@@ -749,6 +749,7 @@ while running:
                             control_selected_block = None
                             do_object_moved = True
                         left_pressed = False
+                        button.value = False
                     
                     case 100:
                         button.value = 0
