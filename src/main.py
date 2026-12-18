@@ -3,6 +3,7 @@
 # Imports
 import json
 from importlib import util
+from operator import length_hint
 import pygame
 import os
 
@@ -26,7 +27,9 @@ level_path_list = os.listdir(to_absolute_path("assets/main_levels"))
 level_list = []
 for level_path in level_path_list:
     level_list.append(Level("assets/main_levels/" + level_path))
-button_play_menu_list = [DraggableButton((1500, 100), "assets/textures/image.png", (300, 100), (100,800), id=-1)]
+button_play_menu_list = [
+    DraggableButton((1500, 100), "assets/textures/image.png", (300, 100), (100,900), id=-1)
+]
 text_play_menu_list = []
 for index, level in enumerate(level_list):
     level.load()
@@ -161,10 +164,12 @@ show_debug_screen = False
 f1_activated = False
 placing_help = False # Aide pour placer des blocs précisément
 rotation_speed = 5
+skip_drag_button = False
 
 left_pressed = False
 right_pressed = False
 wheel = 0
+scroll = 0
 
 frame_counter = 0 # Compteur de frame pour ne pas afficher les FPS à chaque frame
 
@@ -600,12 +605,23 @@ while running:
     if current_screen == "main_menu" and was_mouse_on_button:
         do_object_moved = True
 
+    # Menu play
     if current_screen == "play_menu":
+        if not skip_drag_button:
+            scroll += wheel * 50
+        if scroll > 0:
+            scroll = 0
+        elif scroll < -((len(button_list)-2) * 110 + 100 - 900):
+            scroll = -((len(button_list)-2) * 110 + 100 - 900)
+
         for button in button_list:
             if button.id >= 0:
-                button.set_position((button.x, button.y + wheel*50))
+                button.set_position((button.x, scroll + 100 + 110 * button.id))
+            if button.id == -1 and not skip_drag_button:
+                button.set_position((button.x, button.line.start.y - scroll / ((len(button_list)-2) * 110 + 100 - 900) * (button.line.end.y-button.line.start.y)))
+        skip_drag_button = False
         for text in text_list:
-            text.coord = (text.coord[0], text.coord[1] + wheel*50)
+            text.coord = (text.coord[0], scroll + 70 + 110 * text.id)
 
     # ---------- Mise à jour des textes dans l'interface "EDIT" ----------
 
@@ -786,16 +802,15 @@ while running:
                     case 5:
                         running = False
 
+            # MENU JOUER
             elif current_screen == "play_menu":
                 match button.id:
                     case button.id if button.id >= 0:
                         change_current_screen("play", [], [], [], level_list[button.id])
                         screen.set_caption("Playing " + current_level.name)
                     case -1:
-                        for index, b in enumerate(button_list):
-                            if b.id >= 0:
-                                b.set_position((b.x, 110*index + 100*1))
-                    
+                        scroll = (button.line.start.y + button.y) / (button.line.end.y - button.line.start.y) * ((len(button_list)-2) * 110 + 100 - 900)
+                        skip_drag_button = True
 
     for b in button_list:
         if current_screen == "editor":

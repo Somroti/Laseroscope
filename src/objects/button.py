@@ -77,7 +77,7 @@ class DraggableButton(Button):
             if self.line.start.y < new_y < self.line.end.y:
                 self.set_position((self.x, new_y))
                 self.value = (new_y - self.line.start.y) / self.line.end.y
-                print(self.value)
+                # print(self.value)
 
 class TextEntryButton(Button):
     """ Entrée de texte """
