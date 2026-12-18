@@ -556,6 +556,7 @@ while running:
                     case "Finish Block":
                         block_list.append(FinishBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, (120, 120)))
                 do_object_moved = True
+                left_pressed = False
         #endregion
 
     # ********** BOUTONS **********
