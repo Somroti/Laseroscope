@@ -607,8 +607,7 @@ while running:
 
     # Menu play
     if current_screen == "play_menu":
-        if not skip_drag_button:
-            scroll += wheel * 50
+        scroll += wheel * 50
         if scroll > 0:
             scroll = 0
         elif scroll < -((len(button_list)-2) * 110 + 100 - 900):
@@ -809,8 +808,9 @@ while running:
                         change_current_screen("play", [], [], [], level_list[button.id])
                         screen.set_caption("Playing " + current_level.name)
                     case -1:
-                        scroll = (button.line.start.y + button.y) / (button.line.end.y - button.line.start.y) * ((len(button_list)-2) * 110 + 100 - 900)
-                        skip_drag_button = True
+                        if button.mouse_on and left_pressed:
+                            scroll = ((button.line.start.y - button.y) / (button.line.end.y - button.line.start.y) * ((len(button_list)-2) * 110 + 100 - 900))
+                            skip_drag_button = True
 
     for b in button_list:
         if current_screen == "editor":
