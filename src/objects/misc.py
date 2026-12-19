@@ -106,7 +106,8 @@ class Screen:
         self.activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
         self.overlay = None
 
-        self.level_list = []
+        self.main_level_list = []
+        self.created_level_list = []
         self.current_screen = "main_menu"
         self.current_level = None
         self.index_current_room = 0

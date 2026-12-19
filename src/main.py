@@ -3,8 +3,8 @@
 # Imports
 import json
 from importlib import util
-import pygame
 import os
+import pygame
 
 from objects.block_types import *
 from objects.button import *
@@ -18,6 +18,7 @@ pygame.init()
 
 #region Initialisation objets
 text_color = (255,255,255)
+text_color = (0,0,0)
 
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
@@ -45,20 +46,36 @@ button_main_menu_list = [
 #endregion
 
 #region UI, boutons et menu jouer
-level_path_list = os.listdir(to_absolute_path("assets/main_levels"))
-for level_path in level_path_list:
-    screen.level_list.append(Level("assets/main_levels/" + level_path))
+main_level_path_list = os.listdir(to_absolute_path("assets/main_levels"))
+for level_path in main_level_path_list:
+    screen.main_level_list.append(Level("assets/main_levels/" + level_path))
+
+created_level_path_list = os.listdir(to_absolute_path("user/created_levels"))
+for level_path in created_level_path_list:
+    screen.created_level_list.append(Level("user/created_levels/" + level_path))
 
 button_play_menu_list = [
     DraggableButton((1550, 150), "assets/textures/image.png", (50, 200), (150,850), id=-1),
-    Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True)
+    Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
+    Button((-1, 0), "assets/textures/image.png", (1, 1)) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
 ]
 text_play_menu_list = [
     Text((770,50), "No level selected", 50, text_color, outline=1, id=-1),
-    Text((520,700), "", 20, text_color, id=-2)
+    Text((520,700), "", 20, text_color, id=-2),
+    Text((50, 70), "Main levels", 50, text_color, id=0)
 ]
 
-for index, level in enumerate(screen.level_list):
+for i, level in enumerate(screen.main_level_list):
+    index = i + 1
+    level.load()
+    button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
+    text_play_menu_list.append(Text((200, 70 + 110*index), level.name, 50, text_color, id=index))
+
+button_play_menu_list.append(Button((-1, 0), "assets/textures/image.png", (1, 1))) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
+text_play_menu_list.append(Text((50, 70 + 110*(len(screen.main_level_list)+1)), "Created levels", 50, text_color, id=len(screen.main_level_list)+1))
+
+for i, level in enumerate(screen.created_level_list):
+    index = i + len(screen.main_level_list)+2
     level.load()
     button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
     text_play_menu_list.append(Text((200, 70 + 110*index), level.name, 50, text_color, id=index))
@@ -585,7 +602,8 @@ while running:
         elif scroll < -((len(screen.button_list)-2) * 110 + 100 - 900):
             scroll = -((len(screen.button_list)-2) * 110 + 100 - 900)
 
-        if ((len(screen.button_list)-2) * 110 + 100 - 900) >= 1000:
+        print((len(screen.button_list)-2) * 110 + 100 - 900, len(screen.button_list))
+        if ((len(screen.button_list)-2) * 110 + 100 - 900) >= 100:
             # Scrolling bloqué lorsqu'il y a trop peu de niveaux
             for button in screen.button_list:
                 if button.id >= 0:
@@ -594,7 +612,8 @@ while running:
                     button.set_position((button.x, button.line.start.y - scroll / ((len(screen.button_list)-2) * 110 + 100 - 900) * (button.line.end.y-button.line.start.y)))
             skip_drag_button = False
             for text in screen.text_list:
-                text.coord = (text.coord[0], scroll + 70 + 110 * text.id)
+                if text.id >= 0:
+                    text.coord = (text.coord[0], scroll + 70 + 110 * text.id)
 
     # ---------- Mise à jour des textes dans l'interface "EDIT" ----------
 
@@ -779,7 +798,11 @@ while running:
             elif screen.current_screen == "play_menu":
                 match button.id:
                     case button.id if button.id >= 0:
-                        chosen_level = screen.level_list[button.id]
+                        if button.id <= len(screen.main_level_list):
+                            chosen_level = screen.main_level_list[button.id - 1]
+                        else:
+                            chosen_level = screen.created_level_list[button.id - 2 - len(screen.main_level_list)]
+
                         for ui in screen.ui_list:
                             if ui.id == 1:
                                 ui.set_position((1000, 400))
