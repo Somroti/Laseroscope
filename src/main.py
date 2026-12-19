@@ -18,7 +18,6 @@ pygame.init()
 
 #region Initialisation objets
 text_color = (255,255,255)
-text_color = (0,0,0)
 
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
@@ -60,7 +59,7 @@ button_play_menu_list = [
     Button((-1, 0), "assets/textures/image.png", (1, 1)) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
 ]
 text_play_menu_list = [
-    Text((770,50), "No level selected", 50, text_color, outline=1, id=-1),
+    Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
     Text((520,700), "", 20, text_color, id=-2),
     Text((50, 70), "Main levels", 50, text_color, id=0)
 ]
@@ -69,7 +68,7 @@ for i, level in enumerate(screen.main_level_list):
     index = i + 1
     level.load()
     button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
-    text_play_menu_list.append(Text((200, 70 + 110*index), level.name, 50, text_color, id=index))
+    text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
 
 button_play_menu_list.append(Button((-1, 0), "assets/textures/image.png", (1, 1))) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
 text_play_menu_list.append(Text((50, 70 + 110*(len(screen.main_level_list)+1)), "Created levels", 50, text_color, id=len(screen.main_level_list)+1))
@@ -78,7 +77,7 @@ for i, level in enumerate(screen.created_level_list):
     index = i + len(screen.main_level_list)+2
     level.load()
     button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
-    text_play_menu_list.append(Text((200, 70 + 110*index), level.name, 50, text_color, id=index))
+    text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
 
 ui_play_menu_list = [
     UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
@@ -125,7 +124,7 @@ button_editor_list = [
     Button((180, 630), "assets/textures/remove_room.png", (90, 90), id=21),
     ]
 text_editor_list = [
-    Text((10, 520), "Salle ", 50, text_color, id=1),
+    Text((20, 520), "Room ", 50, text_color, id=1, max_length=9),
     Text((10, 520), "", 20, "black", "black", outline=1, id=2, hidden=True),
     Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True, layer=1), # x
     Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True, layer=1), # y
@@ -157,7 +156,7 @@ for i in range(len(text_editor_list)):
                                               id=(i+1) * 2 - 1 + 100, hidden=True, layer=3))
     button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png",
                                      (45, 45), id=(i+1) * 2 + 100, hidden=True, layer=1))
-    text_editor_list.append(Text((x - 20, 105 + y), "", 34, text_color, id=(i+1) * 2 + 100, hidden=True, layer=1),)
+    text_editor_list.append(Text((x - 20, 105 + y), "", 34, text_color, id=(i+1) * 2 + 100, hidden=True, layer=1, max_length=6))
 #region Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, "black")
 debug_text_list = [fps_text]
@@ -704,7 +703,7 @@ while running:
                         screen.current_level.room_list.append(Room([], "assets/textures/fond.png"))
                         for text in screen.text_list:
                             if text.id == 1:
-                                text.update_text(f"Salle {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
+                                text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
                         left_pressed = False
                     
                     case 19: # Salle précédente
@@ -841,7 +840,7 @@ while running:
 
     for b in screen.button_list:
         if screen.current_screen == "editor":
-            if b.id == 7 or b.id == 17 or b.id == 22:
+            if b.id in (7,17,22):
                 if mode == 0:
                     if control_selected_block is None:
                         b.hidden = True

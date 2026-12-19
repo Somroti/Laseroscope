@@ -111,19 +111,25 @@ class TextEntryButton(Button):
 class Text:
     """ Texte visible en jeu avec une taille et une methode de dessin"""
     def __init__(self, coord: tuple[float, float], text: str, size: int, color: pygame.typing.ColorLike, outline_color: pygame.typing.ColorLike="black",
-                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf", outline: int=0, layer:int=0) -> None:
+                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf", outline: int=0, max_length:int|None=None, layer:int=0) -> None:
         self.text = text
         self.coord = coord
-        self.size = size
         self.color = color
         self.outline_color = outline_color
         self.font_path = to_absolute_path(font_path)
         self.id = id
         self.hidden = hidden
+        self.max_length = max_length
         self.priority = layer
 
-        self.font = pygame.font.Font(self.font_path, self.size) # Créer un objet de texte
-        self.outline_font = pygame.font.Font(self.font_path, self.size)
+        self.size = size
+        self.actual_size = size
+        if self.max_length is not None:
+            if len(self.text) > self.max_length:
+                self.actual_size = int(self.size/len(self.text)*self.max_length)
+
+        self.font = pygame.font.Font(self.font_path, self.actual_size) # Créer un objet de texte
+        self.outline_font = pygame.font.Font(self.font_path, self.actual_size)
         self.outline = outline
         if self.outline != 0:
             self.outline_font.outline = outline
@@ -140,19 +146,28 @@ class Text:
         """ Mettre à jour le texte avec du nouveau texte et/ou une nouvelle couleur """
         if new_text is not None:
             self.text = new_text
+
+        if new_size is not None:
+            self.size = new_size
+        self.actual_size = self.size
+        
+        if self.max_length is not None:
+            if len(self.text) > self.max_length:
+                self.actual_size = int(self.size/len(self.text)*self.max_length)
+        
         if new_color is not None:
             self.color = new_color
         if new_outline_color is not None:
             self.outline_color = new_outline_color
-        if new_size is not None:
-            self.size = new_size
         if new_font is not None:
             self.font_path = to_absolute_path(new_font)
-            self.font = pygame.font.Font(self.font_path, self.size)
-            self.outline_font = pygame.font.Font(self.font_path, self.size)
+        self.font = pygame.font.Font(self.font_path, self.actual_size)
+
+        self.outline_font = pygame.font.Font(self.font_path, self.actual_size)
         if outline is not None:
-            self.outline_font.outline = outline
             self.outline = outline
+        self.outline_font.outline = self.outline
+
         self.text_surface = self.font.render(self.text, True, self.color) # Mettre à jour la surface
         
         self.final_surface = screen.get_surface(self.text_surface.get_size(),
