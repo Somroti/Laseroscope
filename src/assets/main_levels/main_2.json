@@ -468,6 +468,14 @@
                 }
             ],
             "background_path": "assets/textures/fond.png"
+        },
+        {
+            "block_list": [],
+            "background_path": "assets/textures/fond.png"
+        },
+        {
+            "block_list": [],
+            "background_path": "assets/textures/fond.png"
         }
     ]
 }

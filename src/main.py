@@ -22,16 +22,15 @@ text_color = (255,255,255)
 music1 = Sound("assets/sounds/music.mp3")
 music2 = Sound("assets/sounds/music2.mp3")
 
-laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
 main_2 = Level("assets/main_levels/main_2.json")
 main_menu = Level("assets/main_menu.json")
 # Charger le menu principal
-current_level = main_menu # À modifier dynamiquement
-current_level.load()
-current_room = current_level.room_list[0]
-index_current_room = 0
-block_list = current_room.block_list
+screen.current_level = main_menu # À modifier dynamiquement
+screen.current_level.load()
+screen.current_room = screen.current_level.room_list[0]
+screen.index_current_room = 0
+screen.block_list = screen.current_room.block_list
 
 #endregion
 #region UI et boutons menu principal
@@ -47,9 +46,8 @@ button_main_menu_list = [
 
 #region UI, boutons et menu jouer
 level_path_list = os.listdir(to_absolute_path("assets/main_levels"))
-level_list = []
 for level_path in level_path_list:
-    level_list.append(Level("assets/main_levels/" + level_path))
+    screen.level_list.append(Level("assets/main_levels/" + level_path))
 
 button_play_menu_list = [
     DraggableButton((1550, 150), "assets/textures/image.png", (50, 200), (150,850), id=-1),
@@ -60,7 +58,7 @@ text_play_menu_list = [
     Text((520,700), "", 20, text_color, id=-2)
 ]
 
-for index, level in enumerate(level_list):
+for index, level in enumerate(screen.level_list):
     level.load()
     button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
     text_play_menu_list.append(Text((200, 70 + 110*index), level.name, 50, text_color, id=index))
@@ -144,13 +142,11 @@ for i in range(len(text_editor_list)):
 fps_text = Text((10, 10), "FPS : 0", 34, "black")
 debug_text_list = [fps_text]
 
-text_list = []
-
-activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
-overlay = Overlay((0,0), 0, (1,1))
 # Initialisation UI
-ui_list = ui_main_menu_list
-button_list = button_main_menu_list
+screen.ui_list = ui_main_menu_list
+screen.button_list = button_main_menu_list
+
+screen.overlay = Overlay((0,0), 0, (1,1))
 
 # Initialisation des variables
 control_selected_block = None
@@ -162,7 +158,6 @@ placing_block = None
 do_object_moved = True
 did_object_moved = False
 is_mouse_on_button = False
-current_screen = "main_menu"
 is_overlay_reset = True
 show_debug_screen = False
 f1_activated = False
@@ -214,51 +209,7 @@ if start_on_fullscreen:
                                             | pygame.DOUBLEBUF)
     pygame.display.toggle_fullscreen()
 
-# Fonctions
-
-def update_zone_surfaces() -> None:
-    """ Met à jour les surfaces en mémoire des éléments """
-    for block in block_list:
-        block.update_surface()
-    for button in button_list:
-        button.update_surface()
-    for ui in ui_list:
-        ui.update_surface()
-    for text in text_list:
-        text.update_surface()
-    overlay.update_surface()
-update_zone_surfaces()
-
-def change_current_screen(new_screen: str, new_ui_list: list[UI],
-                          new_button_list: list[Button], new_text_list: list[Text]|None = None, new_level: Level | None = None, new_background_path:str|None=None) -> None:
-    """ Change l'écran et le niveau chargé """
-    # Variables globales
-    global current_screen, current_room, index_current_room, current_level, block_list, ui_list, button_list, text_list
-
-    if new_text_list is None:
-        new_text_list = []
-
-    if new_level is not None:
-        current_level = new_level
-        current_level.load()
-        current_room = current_level.room_list[0]
-        index_current_room = 0
-        block_list = current_room.block_list
-        screen.set_background(current_level.room_list[0].background_path)
-    else:
-        current_level = None
-        current_room = None
-        block_list = []
-
-    if new_background_path is not None:
-        screen.set_background(new_background_path)
-
-    current_screen = new_screen
-
-    ui_list = new_ui_list[:]
-    button_list = new_button_list[:]
-    text_list = new_text_list[:]
-    update_zone_surfaces()
+screen.update_zone_surfaces()
 
 # ---------- Boucle principale ----------
 while running:
@@ -277,7 +228,7 @@ while running:
 
         if event.type == pygame.VIDEORESIZE:
             screen.update_size()
-            update_zone_surfaces()
+            screen.update_zone_surfaces()
             screen.update_surfaces()
 
         # ---------- Détections des touches ----------
@@ -337,43 +288,43 @@ while running:
                         screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
                                                                 | pygame.DOUBLEBUF)
                         pygame.display.toggle_fullscreen()
-                    update_zone_surfaces()
+                    screen.update_zone_surfaces()
                 
                 # Aligner
                 if event.key == pygame.K_SPACE: # Aide pour placer des blocs toggle
                     placing_help = not placing_help
                 
                 # Faire disparaître l'UI build_mode
-                if current_screen == "editor":
+                if screen.current_screen == "editor":
                     if event.key == pygame.K_F1:
                         f1_activated = not f1_activated
                         if not f1_activated:
-                            for ui in ui_list:
+                            for ui in screen.ui_list:
                                 if ui.id == 1:
                                     ui.hidden = True
-                            for button in button_list:
+                            for button in screen.button_list:
                                 if 1 <= button.id <= 16:
                                     button.hidden = True
                         else:
-                            for ui in ui_list:
+                            for ui in screen.ui_list:
                                 if ui.id == 1:
                                     ui.hidden = False
-                            for button in button_list:
+                            for button in screen.button_list:
                                 if 1 <= button.id <= 16:
                                     button.hidden = False
 
                 # Afficher la grille
-                if current_screen == "editor":
+                if screen.current_screen == "editor":
                     if event.key == pygame.K_LALT:
                         grid_visible = not grid_visible
 
                 # ECHAP
                 if event.key == pygame.K_ESCAPE:
-                    if current_screen == "play_menu":
-                        for b in button_list:
+                    if screen.current_screen == "play_menu":
+                        for b in screen.button_list:
                             if b.id == -2:
                                 b.hidden = True
-                        for text in text_list:
+                        for text in screen.text_list:
                             match text.id:
                                 case -1:
                                     text.update_text("No level selected")
@@ -382,28 +333,28 @@ while running:
                         chosen_level = None
 
                     # Retour au menu principal
-                    if current_screen == "editor" or current_screen == "play_menu":
-                        overlay.set_attributes((0,0), 0, (1,1))
+                    if screen.current_screen == "editor" or screen.current_screen == "play_menu":
+                        screen.overlay.set_attributes((0,0), 0, (1,1))
                         is_overlay_reset = True
-                        if current_level is not None:
-                            current_level.save()
-                        change_current_screen("main_menu", ui_main_menu_list, button_main_menu_list, [], main_menu)
+                        if screen.current_level is not None:
+                            screen.current_level.save()
+                        screen.change_current_screen("main_menu", ui_main_menu_list, button_main_menu_list, [], main_menu)
                         screen.set_caption()
                         grid_visible = False
                         do_object_moved = True
 
                     # Retour au play_menu
-                    if current_screen == "play":
-                        overlay.set_attributes((0,0), 0, (1,1))
+                    if screen.current_screen == "play":
+                        screen.overlay.set_attributes((0,0), 0, (1,1))
                         is_overlay_reset = True
-                        change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
+                        screen.change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
                         screen.set_caption()
                         grid_visible = False
                         do_object_moved = True
 
                 # Changer de mode
                 # Control : 0, Drag : 1, Build : 2
-                if current_screen == "editor":
+                if screen.current_screen == "editor":
                     if event.key == pygame.K_LSHIFT:
                         mode += 1
                         if mode == 3:
@@ -411,7 +362,7 @@ while running:
                         if mode != 0:
                             control_selected_block = None
                         # Changer la texture
-                        for button in button_list:
+                        for button in screen.button_list:
                             if button.id == 2:
                                 match mode:
                                     case 0:
@@ -423,12 +374,12 @@ while running:
 
                 # Supprimer un bloc
                 if event.key == pygame.K_DELETE and control_selected_block is not None:
-                    block_list.remove(control_selected_block)
+                    screen.block_list.remove(control_selected_block)
                     control_selected_block = None
                     do_object_moved = True
             
             # Gérer la vitesse de rotation drag
-            if current_screen == "editor" or "play":
+            if screen.current_screen == "editor" or "play":
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_LCTRL:
                         rotation_speed = 1
@@ -473,26 +424,26 @@ while running:
 
 
     # ********** INTERACTIONS ÉDITEUR **********
-    if current_screen == "editor":
+    if screen.current_screen == "editor":
         # ---------- Contrôles de blocs ----------
 
         # Surbrillance control_selected_block
         if control_selected_block is not None and \
         (old_selected_block != control_selected_block or do_object_moved):
             old_selected_block = control_selected_block
-            overlay.set_attributes((control_selected_block.x, control_selected_block.y),
+            screen.overlay.set_attributes((control_selected_block.x, control_selected_block.y),
                             control_selected_block.direction,
                             (control_selected_block.a, control_selected_block.b))
             is_overlay_reset = False
         else:
             if not is_overlay_reset and control_selected_block is None:
-                overlay.set_attributes((0,0), 0, (1,1))
+                screen.overlay.set_attributes((0,0), 0, (1,1))
                 is_overlay_reset = True
 
         # Selection d'un bloc
-        for ui in ui_list:
+        for ui in screen.ui_list:
             if ui.id == 2 and ui.hidden: # Seulement si ui edit pas ouverte
-                for block in block_list:
+                for block in screen.block_list:
                     if not is_mouse_on_button:
                         if left_pressed or right_pressed:
                             if block.is_point_in_block(
@@ -506,7 +457,7 @@ while running:
                                 control_selected_block = None
                                 old_selected_block = None
     
-    if current_screen == "editor":
+    if screen.current_screen == "editor":
         # Appliquer le drag
         if drag_selected_block is not None:
             if left_pressed:
@@ -517,9 +468,9 @@ while running:
                 do_object_moved = True
     
     # Drag play
-    if current_screen == "play":
+    if screen.current_screen == "play":
         
-        for block in block_list:
+        for block in screen.block_list:
             if not is_mouse_on_button:
                 if left_pressed or right_pressed:
                     if block.is_point_in_block(
@@ -543,7 +494,7 @@ while running:
                 drag_selected_block.set_direction(drag_selected_block.direction + rotation_speed)
                 do_object_moved = True
 
-    if current_screen == "editor":
+    if screen.current_screen == "editor":
         # ------- Placement des blocs dans l'éditeur -----
         #region Placement des blocs
         if not is_mouse_on_button:
@@ -586,7 +537,7 @@ while running:
 
     was_mouse_on_button = is_mouse_on_button
     is_mouse_on_button = False
-    for button in button_list:
+    for button in screen.button_list:
         if not button.hidden:
             if button.is_point_in_block(
                 screen.get_real_mouse_pos()):
@@ -595,8 +546,8 @@ while running:
                 is_mouse_on_button = True
 
                 # Animation menu principal (besoin d'activer)
-                if current_screen == "main_menu":
-                    activated_trigger_list.append(button.id)
+                if screen.current_screen == "main_menu":
+                    screen.activated_trigger_list.append(button.id)
 
                 if left_pressed:
                     button.click_changed(True)
@@ -617,36 +568,36 @@ while running:
                     text_entry_selected = button
 
     # Animation menu principal (besoin d'actualiser)
-    if current_screen == "main_menu" and was_mouse_on_button:
+    if screen.current_screen == "main_menu" and was_mouse_on_button:
         do_object_moved = True
 
     # Menu play scrolling
-    if current_screen == "play_menu":
+    if screen.current_screen == "play_menu":
         scroll += wheel * 50
         if scroll > 0:
             scroll = 0
-        elif scroll < -((len(button_list)-2) * 110 + 100 - 900):
-            scroll = -((len(button_list)-2) * 110 + 100 - 900)
+        elif scroll < -((len(screen.button_list)-2) * 110 + 100 - 900):
+            scroll = -((len(screen.button_list)-2) * 110 + 100 - 900)
 
-        if ((len(button_list)-2) * 110 + 100 - 900) >= 1000:
+        if ((len(screen.button_list)-2) * 110 + 100 - 900) >= 1000:
             # Scrolling bloqué lorsqu'il y a trop peu de niveaux
-            for button in button_list:
+            for button in screen.button_list:
                 if button.id >= 0:
                     button.set_position((button.x, scroll + 100 + 110 * button.id))
                 if button.id == -1 and not skip_drag_button:
-                    button.set_position((button.x, button.line.start.y - scroll / ((len(button_list)-2) * 110 + 100 - 900) * (button.line.end.y-button.line.start.y)))
+                    button.set_position((button.x, button.line.start.y - scroll / ((len(screen.button_list)-2) * 110 + 100 - 900) * (button.line.end.y-button.line.start.y)))
             skip_drag_button = False
-            for text in text_list:
+            for text in screen.text_list:
                 text.coord = (text.coord[0], scroll + 70 + 110 * text.id)
 
     # ---------- Mise à jour des textes dans l'interface "EDIT" ----------
 
-    if current_screen == "editor":
-        for ui in ui_list:
+    if screen.current_screen == "editor":
+        for ui in screen.ui_list:
             if ui.id == 2 and not ui.hidden:
-                for text in text_list:
-                    for text_button in button_list:
-                        for validation_button in button_list:
+                for text in screen.text_list:
+                    for text_button in screen.button_list:
+                        for validation_button in screen.button_list:
                             if text_button.id + 1 == text.id \
                               and text_button.id + 1 == validation_button.id \
                               and isinstance(text_button, TextEntryButton):
@@ -657,11 +608,11 @@ while running:
 
     # -------- Info-bulles bouton --------
 
-    for text in text_list:
-        if current_screen == "editor":
+    for text in screen.text_list:
+        if screen.current_screen == "editor":
             if text.id == 2:
                 text.hidden = True
-                for button in button_list:
+                for button in screen.button_list:
                     if button.is_point_in_block(screen.get_real_mouse_pos()):
                         if 1 <= button.id <= 16 and button.id != 2:
                             text.update_text(button.name)
@@ -670,10 +621,10 @@ while running:
 
     # -------- Events Button --------
 
-    for button in button_list:
+    for button in screen.button_list:
         if button.value:
             # ÉDITEUR
-            if current_screen == "editor":
+            if screen.current_screen == "editor":
                 match button.id:
                     #region Placement de blocs
                     case 1|3|4|5|6|9|10|11|12|13|14|15|16:
@@ -704,81 +655,81 @@ while running:
                             button.hidden = True
                             attribute_button_id_list, attribute_dict = (
                                 control_selected_block.get_attribute_id_for_edit_interface())
-                            for ui in ui_list:
+                            for ui in screen.ui_list:
                                 if ui.id == 2:
                                     ui.hidden = False
-                            for b in button_list:
+                            for b in screen.button_list:
                                 if b.id == 100 or b.id in attribute_button_id_list:
                                     b.hidden = False
                                     if b.id % 2 == 1:
                                         b.value = str(attribute_dict[b.id])
-                            for t in text_list:
+                            for t in screen.text_list:
                                 if t.id >= 100:
                                     t.hidden = False
                         left_pressed = False
 
                     case 8: # Bouton save
-                        current_level.save()
+                        screen.current_level.save()
                         left_pressed = False
 
                     case 17: # Bouton de Copy-Paste
-                        block_list.append(control_selected_block.copy())
+                        screen.block_list.append(control_selected_block.copy())
                         left_pressed = False
                         
                     case 18: # Ajout salle
-                        current_level.room_list.append(Room([], "assets/textures/fond.png"))
-                        for text in text_list:
+                        screen.current_level.room_list.append(Room([], "assets/textures/fond.png"))
+                        for text in screen.text_list:
                             if text.id == 1:
-                                text.update_text(f"Salle {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                text.update_text(f"Salle {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
                         left_pressed = False
                     
                     case 19: # Salle précédente
-                        if not index_current_room-1 < 0:
+                        if not screen.index_current_room-1 < 0:
                             do_object_moved = True
-                            index_current_room -= 1
-                            current_room = current_level.room_list[index_current_room]
-                            block_list = current_room.block_list
-                            screen.set_background(current_level.room_list[index_current_room].background_path)
+                            screen.index_current_room -= 1
+                            screen.current_room = screen.current_level.room_list[screen.index_current_room]
+                            screen.block_list = screen.current_room.block_list
+                            screen.set_background(screen.current_level.room_list[screen.index_current_room].background_path)
 
-                            for text in text_list:
+                            for text in screen.text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Room {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                    text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
                         left_pressed = False
                     
                     case 20: # Salle suivante
-                        if len(current_level.room_list) > index_current_room+1:
+                        if len(screen.current_level.room_list) > screen.index_current_room+1:
                             do_object_moved = True
-                            index_current_room += 1
-                            current_room = current_level.room_list[index_current_room]
-                            block_list = current_room.block_list
-                            screen.set_background(current_level.room_list[index_current_room].background_path)
+                            screen.index_current_room += 1
+                            screen.current_room = screen.current_level.room_list[screen.index_current_room]
+                            screen.block_list = screen.current_room.block_list
+                            screen.set_background(screen.current_level.room_list[screen.index_current_room].background_path)
 
-                            for text in text_list:
+                            for text in screen.text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Room {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                    text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
                         left_pressed = False
 
                     case 21: # Suppr salle actuelle
-                        if len(current_level.room_list) > 1:
-                            current_level.room_list.pop(index_current_room)
-                            if index_current_room == 0:
-                                index_current_room += 1
+                        if len(screen.current_level.room_list) > 1:
+                            screen.current_level.room_list.pop(screen.index_current_room)
+                            if screen.index_current_room == 0:
+                                screen.index_current_room += 1
                             else:
-                                index_current_room -= 1
+                                screen.index_current_room -= 1
 
                             do_object_moved = True
-                            current_room = current_level.room_list[index_current_room]
-                            block_list = current_room.block_list
-                            screen.set_background(current_level.room_list[index_current_room].background_path)
+                            screen.current_room = screen.current_level.room_list[screen.index_current_room]
+                            screen.block_list = screen.current_room.block_list
+                            screen.set_background(screen.current_level.room_list[screen.index_current_room].background_path)
 
-                            for text in text_list:
+                            for text in screen.text_list:
                                 if text.id == 1:
-                                    text.update_text(f"Room {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                    text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
                         left_pressed = False
 
                     case 22: # Bouton supprimer objet
                         if control_selected_block is not None:
-                            block_list.remove(control_selected_block)
+                            screen.block_list.remove(control_selected_block)
                             control_selected_block = None
                             do_object_moved = True
                         left_pressed = False
@@ -786,31 +737,31 @@ while running:
                     
                     case 100:
                         button.value = 0
-                        for ui in ui_list:
+                        for ui in screen.ui_list:
                             if ui.id == 2:
                                 ui.hidden = True
-                        for b in button_list:
+                        for b in screen.button_list:
                             if b.id >= 100:
                                 b.hidden = True
                                 if b.id % 2 == 1:
                                     b.value = ""
-                        for t in text_list:
+                        for t in screen.text_list:
                             if t.id >= 100:
                                 t.hidden = True
                         left_pressed = False
             
             # MENU PRINCIPAL
-            elif current_screen == "main_menu":
+            elif screen.current_screen == "main_menu":
                 match button.id:
                     case 1:
-                        change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
+                        screen.change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
                         screen.set_caption("Browsing play menus")
                     case 2:
-                        change_current_screen("editor", ui_editor_list, button_editor_list, text_editor_list, main_2)
-                        screen.set_caption("Editing " + current_level.name)
-                        for text in text_list:
+                        screen.change_current_screen("editor", ui_editor_list, button_editor_list, text_editor_list, main_2)
+                        screen.set_caption("Editing " + screen.current_level.name)
+                        for text in screen.text_list:
                             if text.id == 1:
-                                text.update_text(f"Room {index_current_room+1}/{len(current_level.room_list)}", "white", "black", None, 40, 1)
+                                text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
                     case 3:
                         ...
                     case 4:
@@ -819,14 +770,14 @@ while running:
                         running = False
 
             # MENU JOUER
-            elif current_screen == "play_menu":
+            elif screen.current_screen == "play_menu":
                 match button.id:
                     case button.id if button.id >= 0:
-                        chosen_level = level_list[button.id]
-                        for b in button_list:
+                        chosen_level = screen.level_list[button.id]
+                        for b in screen.button_list:
                             if b.id == -2:
                                 b.hidden = False
-                        for text in text_list:
+                        for text in screen.text_list:
                             match text.id:
                                 case -1:
                                     text.update_text(chosen_level.name)
@@ -834,26 +785,26 @@ while running:
                                     text.update_text(chosen_level.description)
                     case -1:
                         if button.mouse_on and left_pressed:
-                            scroll = ((button.line.start.y - button.y) / (button.line.end.y - button.line.start.y) * ((len(button_list)-2) * 110 + 100 - 900))
+                            scroll = ((button.line.start.y - button.y) / (button.line.end.y - button.line.start.y) * ((len(screen.button_list)-2) * 110 + 100 - 900))
                             skip_drag_button = True
                     case -2:
-                        for b in button_list:
+                        for b in screen.button_list:
                             if b.id == -2:
                                 b.hidden = True
-                        for text in text_list:
+                        for text in screen.text_list:
                             match text.id:
                                 case -1:
                                     text.update_text("No level selected")
                                 case -2:
                                     text.update_text("")
-                        change_current_screen("play", [], [], [], chosen_level)
-                        screen.set_caption("Playing " + current_level.name)
+                        screen.change_current_screen("play", [], [], [], chosen_level)
+                        screen.set_caption("Playing " + screen.current_level.name)
                         chosen_level = None
                         button.value = False
 
 
-    for b in button_list:
-        if current_screen == "editor":
+    for b in screen.button_list:
+        if screen.current_screen == "editor":
             if b.id == 7 or b.id == 17 or b.id == 22:
                 if mode == 0:
                     if control_selected_block is None:
@@ -866,7 +817,7 @@ while running:
 
     # ********** MISES À JOUR **********
     #region Mises à jour
-    if current_level is not None:
+    if screen.current_level is not None:
         if do_object_moved or did_object_moved:
             did_object_moved = do_object_moved # Laisse 1 image supplémentaire actualisée après arrêt de mouvement
             do_object_moved = False
@@ -877,22 +828,22 @@ while running:
             laser_list = [] # Liste réinitialisée
 
             # Pointeur laser
-            for block in block_list:
+            for block in screen.block_list:
                 if isinstance(block, LaserGenerator):
-                    if block.trigger_id in activated_trigger_list:
+                    if block.trigger_id in screen.activated_trigger_list:
                         # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
                         laser_list.append(Laser((block.generator_point.x, block.generator_point.y),
                                                 block.direction, block.color, block.sidebc, 20000))
 
             waiting_lasers = []
-            for laser in laser_list:
+            for laser in screen.laser_list:
                 previous_laser = laser
 
                 redo = True
                 while redo:
                     redo = False
 
-                    added_lasers = previous_laser.test_collision(block_list) # Renvoie liste vide si pas de changement
+                    added_lasers = previous_laser.test_collision(screen.block_list) # Renvoie liste vide si pas de changement
                     for added_laser in added_lasers:
                         waiting_lasers.append(added_laser)
                     # print(added_lasers)
@@ -908,7 +859,7 @@ while running:
 
                         # On change la liste ou pas
                         if not do_same_laser_exist:
-                            laser_list.append(waiting_lasers[0]) # La liste change
+                            screen.laser_list.append(waiting_lasers[0]) # La liste change
                             redo = True
                             previous_laser = waiting_lasers.pop(0)
                         
@@ -917,35 +868,35 @@ while running:
 
             # ---------- Mise à jour des capteurs et blocs activables ----------
 
-            activated_trigger_list = [0] # Liste réinitialisée
-            for block in block_list:
+            screen.activated_trigger_list = [0] # Liste réinitialisée
+            for block in screen.block_list:
                 # Capteur
                 if isinstance(block, Sensor):
                     block.activated = False
 
                     for side in block.sides:
-                        for laser in laser_list:
+                        for laser in screen.laser_list:
                             if side.get_collision_with_line(laser) is not None:
                                 block.activated = True
                     
                     block.update_surface()
 
                     if block.activated:
-                        if not block.trigger_id in activated_trigger_list:
-                            activated_trigger_list.append(block.trigger_id)            
+                        if not block.trigger_id in screen.activated_trigger_list:
+                            screen.activated_trigger_list.append(block.trigger_id)            
 
-            for block in block_list:
+            for block in screen.block_list:
                 # Bloc activable
                 if isinstance(block, TriggerableBlock):
-                    block.activate(activated_trigger_list)
+                    block.activate(screen.activated_trigger_list)
 
-            if 999 in activated_trigger_list:
-                if len(current_level.room_list) > index_current_room+1:
+            if 999 in screen.activated_trigger_list:
+                if len(screen.current_level.room_list) > screen.index_current_room+1:
                     do_object_moved = True
-                    index_current_room += 1
-                    current_room = current_level.room_list[index_current_room]
-                    block_list = current_room.block_list
-                    screen.set_background(current_level.room_list[index_current_room].background_path)
+                    screen.index_current_room += 1
+                    screen.current_room = screen.current_level.room_list[screen.index_current_room]
+                    screen.block_list = screen.current_room.block_list
+                    screen.set_background(screen.current_level.room_list[screen.index_current_room].background_path)
 
     #endregion
     # ---------- Rendu ----------
@@ -954,28 +905,28 @@ while running:
     # Fond
     screen.draw()
     
-    if current_level is not None:
+    if screen.current_level is not None:
         # Grille
         if grid_visible:
             screen.draw_grid()
 
         # Lasers et blocs
         screen.reset_surface()
-        for laser in laser_list:
+        for laser in screen.laser_list:
             laser.draw()
         screen.draw_lasers()
 
-        for block in block_list:
+        for block in screen.block_list:
             block.draw()
 
         # Overlay par-dessus que si un bloc est sélectionné
         if control_selected_block is not None:
-            overlay.draw()
+            screen.overlay.draw()
             # print(overlay.x, overlay.y)
 
     # UI, puis boutons, puis texte, puis texte de debug, puis bordures
     draw_list = []
-    temp_draw_list = ui_list[:] + button_list[:] + text_list[:]
+    temp_draw_list = screen.ui_list[:] + screen.button_list[:] + screen.text_list[:]
     
     min = 0
     for element in temp_draw_list:
@@ -1006,8 +957,8 @@ while running:
         fps_text.update_text(new_text=f"FPS : {int(round((1 / dt), 0))}")
 
 # Nettoyage
-if current_level is not None and current_screen != "play":
-    current_level.save()
+if screen.current_level is not None and screen.current_screen != "play":
+    screen.current_level.save()
 pygame.quit()
 if drpc is not None:
     drpc.close()

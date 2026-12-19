@@ -97,7 +97,21 @@ class Screen:
 
         # Grille
         self.grid = pygame.image.load(to_absolute_path(grid_path)).convert_alpha()
-        
+
+        self.block_list = []
+        self.laser_list = []
+        self.button_list = []
+        self.ui_list = []
+        self.text_list = []
+        self.activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
+        self.overlay = None
+
+        self.level_list = []
+        self.current_screen = "main_menu"
+        self.current_level = None
+        self.index_current_room = 0
+        self.current_room = None
+
         self.update_surfaces()
 
     def update_size(self):
@@ -172,6 +186,46 @@ class Screen:
         return (round(
             (pygame.mouse.get_pos()[0] - ((self.width - (self.height * 1.618)) / 2)) * 1618 / (self.height * 1.618), -2),
                 round(pygame.mouse.get_pos()[1] * 1000 / self.height, -2))
+
+    def update_zone_surfaces(self) -> None:
+        """ Met à jour les surfaces en mémoire des éléments """
+        for block in self.block_list:
+            block.update_surface()
+        for button in self.button_list:
+            button.update_surface()
+        for ui in self.ui_list:
+            ui.update_surface()
+        for text in self.text_list:
+            text.update_surface()
+        self.overlay.update_surface()
+
+    def change_current_screen(self, new_screen: str, new_ui_list: list[UI],
+                            new_button_list: list[Button], new_text_list: list[Text]|None = None, new_level: Level | None = None, new_background_path:str|None=None) -> None:
+        """ Change l'écran et le niveau chargé """
+        if new_text_list is None:
+            new_text_list = []
+
+        if new_level is not None:
+            self.current_level = new_level
+            self.current_level.load()
+            self.current_room = self.current_level.room_list[0]
+            self.index_current_room = 0
+            self.block_list = self.current_room.block_list
+            self.set_background(self.current_level.room_list[0].background_path)
+        else:
+            self.current_level = None
+            self.current_room = None
+            self.block_list = []
+
+        if new_background_path is not None:
+            self.set_background(new_background_path)
+
+        self.current_screen = new_screen
+
+        self.ui_list = new_ui_list[:]
+        self.button_list = new_button_list[:]
+        self.text_list = new_text_list[:]
+        self.update_zone_surfaces()
 
     def draw(self):
         """ Se dessine (le fond) """
