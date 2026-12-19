@@ -97,14 +97,6 @@
                 },
                 {
                     "x": 700.0,
-                    "y": 600.0,
-                    "direction": 0,
-                    "type": "PlainBlock",
-                    "can_be_rotated": false,
-                    "line": null
-                },
-                {
-                    "x": 700.0,
                     "y": 88.0,
                     "direction": 0,
                     "type": "PlainBlock",
@@ -509,7 +501,7 @@
                 },
                 {
                     "x": 700.0,
-                    "y": 472.0,
+                    "y": 600.0,
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
@@ -526,6 +518,14 @@
                 {
                     "x": 700.0,
                     "y": 216.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 700.0,
+                    "y": 472.0,
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,

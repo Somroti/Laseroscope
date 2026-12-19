@@ -214,9 +214,7 @@ except FileNotFoundError: # Créer un fichier de paramètres par défaut
 # Initialisation Discord RPC
 if util.find_spec("pypresence", package=None) and want_rpc:
     from objects.rich_presence import RPC
-    drpc = RPC()
-else:
-    drpc = None
+    screen.drpc = RPC()
 
 # Appliquer les paramètres
 if start_on_fullscreen:
@@ -992,5 +990,5 @@ while running:
 if screen.current_level is not None and screen.current_screen != "play":
     screen.current_level.save()
 pygame.quit()
-if drpc is not None:
-    drpc.close()
+if screen.drpc is not None:
+    screen.drpc.close()

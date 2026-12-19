@@ -113,6 +113,8 @@ class Screen:
         self.index_current_room = 0
         self.current_room = None
 
+        self.drpc = None
+
         self.update_surfaces()
 
     def update_size(self):
@@ -176,8 +178,11 @@ class Screen:
         """ Change le nom de la fenêtre """
         if caption is None:
             pygame.display.set_caption("Laseroscope")
+            self.drpc.state = "Main menu"
         else:
             pygame.display.set_caption("Laseroscope - " + caption)
+            self.drpc.state = caption
+        self.drpc.update()
 
     def get_real_mouse_pos(self, placing_help=False):
         """ Trouve la coordonnée du curseur interprétable par le programme """
