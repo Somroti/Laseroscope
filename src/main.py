@@ -602,7 +602,6 @@ while running:
         elif scroll < -((len(screen.button_list)-2) * 110 + 100 - 900):
             scroll = -((len(screen.button_list)-2) * 110 + 100 - 900)
 
-        print((len(screen.button_list)-2) * 110 + 100 - 900, len(screen.button_list))
         if ((len(screen.button_list)-2) * 110 + 100 - 900) >= 100:
             # Scrolling bloqué lorsqu'il y a trop peu de niveaux
             for button in screen.button_list:
