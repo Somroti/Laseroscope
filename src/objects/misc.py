@@ -178,11 +178,14 @@ class Screen:
         """ Change le nom de la fenêtre """
         if caption is None:
             pygame.display.set_caption("Laseroscope")
-            self.drpc.state = "Main menu"
+            if self.drpc is not None:
+                self.drpc.state = "Main menu"
         else:
             pygame.display.set_caption("Laseroscope - " + caption)
-            self.drpc.state = caption
-        self.drpc.update()
+            if self.drpc is not None:
+                self.drpc.state = caption
+        if self.drpc is not None:
+            self.drpc.update()
 
     def get_real_mouse_pos(self, placing_help=False):
         """ Trouve la coordonnée du curseur interprétable par le programme """
