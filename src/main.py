@@ -98,11 +98,11 @@ button_editor_list = [
     Button((1520, 180), "assets/textures/copy_paste.png", (90, 90), id=17, hidden=True),
     # Bouton supprimer
     Button((1520, 280), "assets/textures/trash.png", (90, 90), id=22, hidden=True),
-    # Créer une salle
+    # Salles
     Button((80, 630), "assets/textures/add_room.png", (90, 90), id=18),
     Button((80, 730), "assets/textures/back_room.png", (90, 90), id=19),
     Button((180, 730), "assets/textures/next_room.png", (90, 90), id=20),
-    Button((180, 630), "assets/textures/remove_room.png", (90, 90), id=21)
+    Button((180, 630), "assets/textures/remove_room.png", (90, 90), id=21),
     ]
 text_editor_list = [
     Text((10, 520), "Salle ", 50, text_color, id=1),
@@ -501,31 +501,31 @@ while running:
             if left_pressed and mode == 2:
                 match placing_block:
                     case "Mirror":
-                        block_list.append(Mirror(screen.get_real_mouse_pos(placing_help=placing_help), 0))
+                        screen.block_list.append(Mirror(screen.get_real_mouse_pos(placing_help=placing_help), 0))
                     case "Plain Block":
-                        block_list.append(PlainBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0))
+                        screen.block_list.append(PlainBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0))
                     case "Bifacial Mirror":
-                        block_list.append(BifacialMirror(screen.get_real_mouse_pos(placing_help=placing_help), 0))
+                        screen.block_list.append(BifacialMirror(screen.get_real_mouse_pos(placing_help=placing_help), 0))
                     case "Laser Generator":
-                        block_list.append(LaserGenerator(screen.get_real_mouse_pos(placing_help=placing_help), 0, Color.RED, 0))
+                        screen.block_list.append(LaserGenerator(screen.get_real_mouse_pos(placing_help=placing_help), 0, Color.RED, 0))
                     case "Mirror Cube":
-                        block_list.append(MirrorCube(screen.get_real_mouse_pos(placing_help=placing_help), 0))
+                        screen.block_list.append(MirrorCube(screen.get_real_mouse_pos(placing_help=placing_help), 0))
                     case "Sensor":
-                        block_list.append(Sensor(screen.get_real_mouse_pos(placing_help=placing_help), 0, 1))
+                        screen.block_list.append(Sensor(screen.get_real_mouse_pos(placing_help=placing_help), 0, 1))
                     case "Disappearing Block":
-                        block_list.append(DisappearingBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, 1))
+                        screen.block_list.append(DisappearingBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, 1))
                     case "Moving Block":
-                        block_list.append(MovingBlock(screen.get_real_mouse_pos(placing_help=placing_help), (0, 0), 0, 1))
+                        screen.block_list.append(MovingBlock(screen.get_real_mouse_pos(placing_help=placing_help), (0, 0), 0, 1))
                     case "Diamond Medium":
-                        block_list.append(DiamondMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
+                        screen.block_list.append(DiamondMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
                     case "Glass Medium":
-                        block_list.append(GlassMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
+                        screen.block_list.append(GlassMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
                     case "Water Medium":
-                        block_list.append(WaterMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
+                        screen.block_list.append(WaterMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100)))
                     case "Custom Medium":
-                        block_list.append(OpticalMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100), (255, 20, 20), (1.5, 3e-14), [])) # Valeurs par défaut un peu random mais j'ai pas d'ordre d'idée
+                        screen.block_list.append(OpticalMedium(screen.get_real_mouse_pos(placing_help=placing_help), 0, (100, 100), (255, 20, 20), (1.5, 3e-14), [])) # Valeurs par défaut un peu random mais j'ai pas d'ordre d'idée
                     case "Finish Block":
-                        block_list.append(FinishBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, (120, 120)))
+                        screen.block_list.append(FinishBlock(screen.get_real_mouse_pos(placing_help=placing_help), 0, (120, 120)))
                 do_object_moved = True
                 left_pressed = False
         #endregion
