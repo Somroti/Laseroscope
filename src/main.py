@@ -438,11 +438,27 @@ while running:
                                     case 2:
                                         button.set_image("assets/textures/build_mode.png")
 
-                # Supprimer un bloc
-                if event.key == pygame.K_DELETE and control_selected_block is not None:
-                    screen.block_list.remove(control_selected_block)
-                    control_selected_block = None
-                    do_object_moved = True
+                # SUPPR
+                if event.key == pygame.K_DELETE:
+                    # Supprimer un bloc
+                    if screen.current_screen == "editor" and control_selected_block is not None:
+                        screen.block_list.remove(control_selected_block)
+                        control_selected_block = None
+                        do_object_moved = True
+
+                    # Supprimer un niveau
+                    elif screen.current_screen == "editor_menu" and chosen_level is not None:
+                        screen.created_level_list.remove(chosen_level)
+                        try:
+                            os.remove(chosen_level.path)
+                        except FileNotFoundError:
+                            print("Fichier introuvable")
+                        chosen_level = None
+                        reload_play_editor_menus_ui()
+                        screen.button_list = button_editor_menu_list
+                        screen.ui_list= ui_editor_menu_list
+                        screen.text_list = text_editor_menu_list
+
             
             # Gérer la vitesse de rotation drag
             if screen.current_screen == "editor" or "play":
