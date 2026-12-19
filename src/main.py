@@ -44,7 +44,7 @@ button_main_menu_list = [
 ]
 #endregion
 
-#region UI, boutons et menu jouer
+
 main_level_path_list = os.listdir(to_absolute_path("assets/main_levels"))
 for level_path in main_level_path_list:
     screen.main_level_list.append(Level("assets/main_levels/" + level_path))
@@ -53,6 +53,7 @@ created_level_path_list = os.listdir(to_absolute_path("user/created_levels"))
 for level_path in created_level_path_list:
     screen.created_level_list.append(Level("user/created_levels/" + level_path))
 
+#region UI, boutons et menu jouer
 button_play_menu_list = [
     DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
     Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
@@ -80,6 +81,30 @@ for i, level in enumerate(screen.created_level_list):
     text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
 
 ui_play_menu_list = [
+    UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
+    UI((1000, 400), "assets/textures/image.png", (400,400), id=1)
+]
+#endregion
+
+#region UI, boutons et textes menu éditeur
+button_editor_menu_list = [
+    DraggableButton((1550, 150), "assets/textures/image.png", (50, 200), (150,850), id=-1),
+    Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
+    Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
+]
+text_editor_menu_list = [
+    Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
+    Text((520,700), "", 20, text_color, id=-2),
+    Text((50, 70), "Created levels", 50, text_color, id=0)
+]
+
+for i, level in enumerate(screen.created_level_list):
+    index = i + 1
+    level.load()
+    button_editor_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
+    text_editor_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
+
+ui_editor_menu_list = [
     UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
     UI((1000, 400), "assets/textures/image.png", (400,400), id=1)
 ]
@@ -320,15 +345,21 @@ while running:
                                 if ui.id == 1:
                                     ui.hidden = True
                             for button in screen.button_list:
-                                if 1 <= button.id <= 16:
+                                if 1 <= button.id <= 50:
                                     button.hidden = True
+                            for text in screen.text_list:
+                                if text.id == 1:
+                                    text.hidden = True
                         else:
                             for ui in screen.ui_list:
                                 if ui.id == 1:
                                     ui.hidden = False
                             for button in screen.button_list:
-                                if 1 <= button.id <= 16:
+                                if 1 <= button.id <= 50:
                                     button.hidden = False
+                            for text in screen.text_list:
+                                if text.id == 1:
+                                    text.hidden = False
 
                 # Afficher la grille
                 if screen.current_screen == "editor":
@@ -337,7 +368,12 @@ while running:
 
                 # ECHAP
                 if event.key == pygame.K_ESCAPE:
-                    if screen.current_screen == "play_menu":
+                    screen.overlay.set_attributes((0,0), 0, (1,1))
+                    is_overlay_reset = True
+                    grid_visible = False
+                    do_object_moved = True
+
+                    if screen.current_screen in ("play_menu", "editor_menu"):
                         for ui in screen.ui_list:
                             if ui.id == 1:
                                 ui.hidden = True
@@ -353,24 +389,18 @@ while running:
                         chosen_level = None
 
                     # Retour au menu principal
-                    if screen.current_screen == "editor" or screen.current_screen == "play_menu":
-                        screen.overlay.set_attributes((0,0), 0, (1,1))
-                        is_overlay_reset = True
-                        if screen.current_level is not None:
-                            screen.current_level.save()
+                    if screen.current_screen in ("play_menu", "editor_menu"):
                         screen.change_current_screen("main_menu", ui_main_menu_list, button_main_menu_list, [], main_menu)
                         screen.set_caption()
-                        grid_visible = False
-                        do_object_moved = True
 
                     # Retour au play_menu
                     if screen.current_screen == "play":
-                        screen.overlay.set_attributes((0,0), 0, (1,1))
-                        is_overlay_reset = True
                         screen.change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
-                        screen.set_caption()
-                        grid_visible = False
-                        do_object_moved = True
+                        screen.set_caption("Browsing play menus")
+
+                    if screen.current_screen == "editor":
+                        screen.change_current_screen("editor_menu", ui_editor_menu_list, button_editor_menu_list, text_editor_menu_list, new_background_path="assets/textures/editor_menu_background.png")
+                        screen.set_caption("Browsing editor menus")
 
                 # Changer de mode
                 # Control : 0, Drag : 1, Build : 2
@@ -592,7 +622,7 @@ while running:
         do_object_moved = True
 
     # Menu play scrolling
-    if screen.current_screen == "play_menu":
+    if screen.current_screen in ("play_menu", "editor_menu"):
         scroll += wheel * 50
         if scroll > 0:
             scroll = 0
@@ -635,7 +665,7 @@ while running:
                 text.hidden = True
                 for button in screen.button_list:
                     if button.is_point_in_block(screen.get_real_mouse_pos()):
-                        if 1 <= button.id <= 16 and button.id != 2:
+                        if button.id in (1,3,4,5,6,9,10,11,12,13,14,15,16): # id de boutons build (qui affichent une info-bulle)
                             text.update_text(button.name)
                             text.coord = (screen.get_real_mouse_pos()[0]+20, screen.get_real_mouse_pos()[1]+20)
                             text.hidden = False
@@ -778,11 +808,8 @@ while running:
                         screen.change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
                         screen.set_caption("Browsing play menus")
                     case 2:
-                        screen.change_current_screen("editor", ui_editor_list, button_editor_list, text_editor_list, main_2)
-                        screen.set_caption("Editing " + screen.current_level.name)
-                        for text in screen.text_list:
-                            if text.id == 1:
-                                text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
+                        screen.change_current_screen("editor_menu", ui_editor_menu_list, button_editor_menu_list, text_editor_menu_list, new_background_path="assets/textures/editor_menu_background.png")
+                        screen.set_caption("Browsing editor menus")
                     case 3:
                         ...
                     case 4:
@@ -791,13 +818,16 @@ while running:
                         running = False
 
             # MENU JOUER
-            elif screen.current_screen == "play_menu":
+            elif screen.current_screen in ("play_menu", "editor_menu"):
                 match button.id:
                     case button.id if button.id >= 0:
-                        if button.id <= len(screen.main_level_list):
-                            chosen_level = screen.main_level_list[button.id - 1]
+                        if screen.current_screen == "play_menu":
+                            if button.id <= len(screen.main_level_list):
+                                chosen_level = screen.main_level_list[button.id - 1]
+                            else:
+                                chosen_level = screen.created_level_list[button.id - 2 - len(screen.main_level_list)]
                         else:
-                            chosen_level = screen.created_level_list[button.id - 2 - len(screen.main_level_list)]
+                            chosen_level = screen.created_level_list[button.id - 1]
 
                         for ui in screen.ui_list:
                             if ui.id == 1:
@@ -830,10 +860,18 @@ while running:
                                     text.update_text("No level selected")
                                 case -2:
                                     text.update_text("")
-                        screen.change_current_screen("play", [], [], [], chosen_level)
-                        screen.set_caption("Playing " + screen.current_level.name)
+                        if screen.current_screen == "play_menu":
+                            screen.change_current_screen("play", [], [], [], chosen_level)
+                            screen.set_caption("Playing " + screen.current_level.name)
+                        else:
+                            screen.change_current_screen("editor", ui_editor_list, button_editor_list, text_editor_list, chosen_level)
+                            screen.set_caption("Editing " + screen.current_level.name)
+                            for text in screen.text_list:
+                                if text.id == 1:
+                                    text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
                         chosen_level = None
                         button.value = False
+                        scroll = 0
 
 
     for b in screen.button_list:

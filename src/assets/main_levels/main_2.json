@@ -530,8 +530,108 @@
                     "type": "PlainBlock",
                     "can_be_rotated": false,
                     "line": null
+                },
+                {
+                    "x": 786.29,
+                    "y": 321.67,
+                    "direction": 0,
+                    "type": "OpticalMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        100,
+                        100
+                    ],
+                    "rgb_color": [
+                        255,
+                        20,
+                        20
+                    ],
+                    "cauchys_coefficients": [
+                        1.5,
+                        3e-14
+                    ],
+                    "blocked_colors": [],
+                    "line": null
+                },
+                {
+                    "x": 914.01,
+                    "y": 322.61,
+                    "direction": 0,
+                    "type": "OpticalMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        100,
+                        100
+                    ],
+                    "rgb_color": [
+                        255,
+                        20,
+                        20
+                    ],
+                    "cauchys_coefficients": [
+                        1.5,
+                        3e-14
+                    ],
+                    "blocked_colors": [],
+                    "line": null
+                },
+                {
+                    "x": 891.31,
+                    "y": 470.2,
+                    "direction": 0,
+                    "type": "OpticalMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        100,
+                        100
+                    ],
+                    "rgb_color": [
+                        255,
+                        20,
+                        20
+                    ],
+                    "cauchys_coefficients": [
+                        1.5,
+                        3e-14
+                    ],
+                    "blocked_colors": [],
+                    "line": null
+                },
+                {
+                    "x": 775.89,
+                    "y": 597.92,
+                    "direction": 0,
+                    "type": "OpticalMedium",
+                    "can_be_rotated": false,
+                    "size": [
+                        100,
+                        100
+                    ],
+                    "rgb_color": [
+                        255,
+                        20,
+                        20
+                    ],
+                    "cauchys_coefficients": [
+                        1.5,
+                        3e-14
+                    ],
+                    "blocked_colors": [],
+                    "line": null
                 }
             ],
+            "background_path": "assets/textures/fond.png"
+        },
+        {
+            "block_list": [],
+            "background_path": "assets/textures/fond.png"
+        },
+        {
+            "block_list": [],
+            "background_path": "assets/textures/fond.png"
+        },
+        {
+            "block_list": [],
             "background_path": "assets/textures/fond.png"
         },
         {
