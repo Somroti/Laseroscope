@@ -2,6 +2,7 @@
 import json
 from objects.block_types import *
 from objects.block import Block
+from objects.button import UI
 from objects.misc import to_absolute_path, Color
 
 class Room:
@@ -16,6 +17,7 @@ class Level:
         self.path = to_absolute_path(path)
         self.name = ""
         self.description = "No decription"
+        self.overview_path = "assets/screenshots/default.png"
         self.room_list = []
 
     def load(self) -> None:
@@ -25,6 +27,7 @@ class Level:
             f = json.load(w)
         self.name = f["name"]
         self.description = f["description"]
+        self.overview_path = f["overview_path"]
         room_list = f["room_list"]
         new_room_list = []
         for room in room_list:
@@ -89,7 +92,7 @@ class Level:
                 new_block_list.append(block.to_dict())
             new_room_list.append({"block_list": new_block_list, "background_path": room.background_path})
 
-        save = {"name": self.name, "description": self.description, "room_list": new_room_list}
+        save = {"name": self.name, "description": self.description, "overview_path": self.overview_path, "room_list": new_room_list}
 
         with open(self.path, "w") as f:
             json.dump(save, f, indent=4)

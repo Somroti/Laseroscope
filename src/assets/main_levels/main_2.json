@@ -1,6 +1,7 @@
 {
     "name": "Main 2",
     "description": "No description",
+    "overview_path": "assets/screenshots/default.png",
     "room_list": [
         {
             "block_list": [

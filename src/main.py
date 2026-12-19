@@ -63,7 +63,10 @@ for index, level in enumerate(screen.level_list):
     button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
     text_play_menu_list.append(Text((200, 70 + 110*index), level.name, 50, text_color, id=index))
 
-ui_play_menu_list = [UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0)]
+ui_play_menu_list = [
+    UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
+    UI((-1000,-1000), "assets/textures/image.png", (400,400), id=1)
+]
 #endregion
 
 #region UI, boutons et textes éditeur
@@ -321,6 +324,9 @@ while running:
                 # ECHAP
                 if event.key == pygame.K_ESCAPE:
                     if screen.current_screen == "play_menu":
+                        for ui in screen.ui_list:
+                            if ui.id == 1:
+                                ui.set_position((-1000, -1000))
                         for b in screen.button_list:
                             if b.id == -2:
                                 b.hidden = True
@@ -774,6 +780,10 @@ while running:
                 match button.id:
                     case button.id if button.id >= 0:
                         chosen_level = screen.level_list[button.id]
+                        for ui in screen.ui_list:
+                            if ui.id == 1:
+                                ui.set_position((1000, 400))
+                                ui.set_image(chosen_level.overview_path)
                         for b in screen.button_list:
                             if b.id == -2:
                                 b.hidden = False
@@ -783,11 +793,15 @@ while running:
                                     text.update_text(chosen_level.name)
                                 case -2:
                                     text.update_text(chosen_level.description)
+                        screen.update_zone_surfaces()
                     case -1:
                         if button.mouse_on and left_pressed:
                             scroll = ((button.line.start.y - button.y) / (button.line.end.y - button.line.start.y) * ((len(screen.button_list)-2) * 110 + 100 - 900))
                             skip_drag_button = True
                     case -2:
+                        for ui in screen.ui_list:
+                            if ui.id == 1:
+                                ui.set_position((-1000, -1000))
                         for b in screen.button_list:
                             if b.id == -2:
                                 b.hidden = True
@@ -862,9 +876,6 @@ while running:
                             screen.laser_list.append(waiting_lasers[0]) # La liste change
                             redo = True
                             previous_laser = waiting_lasers.pop(0)
-                        
-                        # if current_screen == "editor":
-                            # input("Pass") # Stopper pour les tests
 
             # ---------- Mise à jour des capteurs et blocs activables ----------
 
