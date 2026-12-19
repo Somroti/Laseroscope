@@ -1,0 +1,28 @@
+body {
+	background: url("src/fond.png");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 120em;
+}
+
+
+h1 {
+	font-weight: bold;
+	font-size: 280px;
+	text-shadow: 6px 6px 0 #cc0000;
+}
+
+h2 {
+	font-size: 50px;
+}
+
+img {
+	width: 150px;
+	height: 150px;
+}
+
+button {
+	font-size: 50px;
+	border: 10px solid #e9e9e9;
+	border-radius: 10px;
+}

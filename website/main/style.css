@@ -1,0 +1,57 @@
+body {
+	background: url("../src/fond.png");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 340em;
+}
+
+
+h1 {
+	font-weight: bold;
+	font-size: 100px;
+	text-shadow: 3px 3px 0 #cc0000;
+}
+
+#download {
+	font-size: 60px;
+	border: solid;
+	border-color: #000000;
+	border-width: 7px;
+	border-radius: 20px;
+	padding: 12px 20px;
+}
+
+.badge {
+	width: auto;
+	height: 30px;
+}
+
+.logo {
+	width: auto;
+	height: 60px;
+}
+
+.screen {
+	width: auto;
+	height: 400px;
+}
+
+.content {
+	display: flex;
+    align-items: center;
+	gap: 50px;
+	margin: 50px 50px;
+	font-size: 50px;
+	text-overflow: 100px;
+	text-align: justify;
+	font-family: Georgia, serif;
+}
+
+.inverted {
+	flex-direction: row-reverse;
+}
+
+.content img {
+	width: 800px;
+	height: 500px;
+}
