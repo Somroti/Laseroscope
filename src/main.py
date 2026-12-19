@@ -825,14 +825,14 @@ while running:
 
             # ---------- Mise à jour des lasers ----------
 
-            laser_list = [] # Liste réinitialisée
+            screen.laser_list = [] # Liste réinitialisée
 
             # Pointeur laser
             for block in screen.block_list:
                 if isinstance(block, LaserGenerator):
                     if block.trigger_id in screen.activated_trigger_list:
                         # Intensité lumineuse d'un laser de thérapie photothermique estimée autour des 20 000 W/m²
-                        laser_list.append(Laser((block.generator_point.x, block.generator_point.y),
+                        screen.laser_list.append(Laser((block.generator_point.x, block.generator_point.y),
                                                 block.direction, block.color, block.sidebc, 20000))
 
             waiting_lasers = []
@@ -853,7 +853,7 @@ while running:
                         # Si le nouveau laser est le doublon d'un existant,
                         # on l'oublie (pour éviter les crashs ^^)
                         do_same_laser_exist = False
-                        for laser2 in laser_list:
+                        for laser2 in screen.laser_list:
                             if laser2 == waiting_lasers[0]:
                                 do_same_laser_exist = True
 
