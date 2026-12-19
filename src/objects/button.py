@@ -7,21 +7,21 @@ import pygame
 class UI(Block):
     """ N'importe quel élément d'interface utilisateur
      Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, priority:int=0) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, layer:int=0) -> None:
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
         self.sidebc.ignore = True
         self.sidecd.ignore = True
         self.sideda.ignore = True
         self.id = id
-        self.priority = priority
+        self.priority = layer
 
         self.hidden = hidden
 
 class Button(Block):
     """ N'importe quel bouton
      Texture modifiable avec set_image et id optionnel si le bouton a un comportement """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, name:str|None=None, priority:int=0) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, name:str|None=None, layer:int=0) -> None:
         self.mouse_on = False
         super().__init__(coord, 0, texture_path, size)
         self.sideab.ignore = True
@@ -30,7 +30,7 @@ class Button(Block):
         self.sideda.ignore = True
         self.id = id
         self.name = name
-        self.priority = priority
+        self.priority = layer
 
         self.value = False
         self.hidden = hidden
@@ -49,9 +49,9 @@ class Button(Block):
 
 class ToggleButton(Button):
     """ Bouton poussoir """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, priority:int=0) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, layer:int=0) -> None:
         super().__init__(coord, texture_path, size, id, hidden)
-        self.priority = priority
+        self.priority = layer
 
         self.was_clicked = False
 
@@ -63,9 +63,9 @@ class ToggleButton(Button):
         self.was_clicked = left_pressed
 
 class DraggableButton(Button):
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, line: tuple[float,float], id=0, hidden=False, priority:int=0) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, line: tuple[float,float], id=0, hidden=False, layer:int=0) -> None:
         super().__init__(coord, texture_path, size, id, hidden)
-        self.priority = priority
+        self.priority = layer
         self.line = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
         self.line.set_equation_from_points(Point(self.x, line[0]), Point(self.x, line[1]), True)
         self.value = (self.y - self.line.start.y) / self.line.end.y
@@ -81,9 +81,9 @@ class DraggableButton(Button):
 
 class TextEntryButton(Button):
     """ Entrée de texte """
-    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, priority:int=0) -> None:
+    def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, layer:int=0) -> None:
         super().__init__(coord, texture_path, size, id, hidden)
-        self.priority = priority
+        self.priority = layer
 
         self.was_clicked = False
         self.selected = False
@@ -111,7 +111,7 @@ class TextEntryButton(Button):
 class Text:
     """ Texte visible en jeu avec une taille et une methode de dessin"""
     def __init__(self, coord: tuple[float, float], text: str, size: int, color: pygame.typing.ColorLike, outline_color: pygame.typing.ColorLike="black",
-                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf", outline: int=0, priority:int=0) -> None:
+                 id=0, hidden=False, font_path="assets/fonts/JetBrainsMono-Regular.ttf", outline: int=0, layer:int=0) -> None:
         self.text = text
         self.coord = coord
         self.size = size
@@ -120,7 +120,7 @@ class Text:
         self.font_path = to_absolute_path(font_path)
         self.id = id
         self.hidden = hidden
-        self.priority = priority
+        self.priority = layer
 
         self.font = pygame.font.Font(self.font_path, self.size) # Créer un objet de texte
         self.outline_font = pygame.font.Font(self.font_path, self.size)

@@ -90,7 +90,7 @@ ui_play_menu_list = [
 ui_editor_list = [
     # Fond d'éditeur : n'a pas de comportement
     UI((810, 900), "assets/textures/editor_background.png", (1620, 220), id=1),
-    UI((809, 400), "assets/textures/edit_interface.png", (1418, 700), id=2, hidden=True, priority=1)
+    UI((809, 400), "assets/textures/edit_interface.png", (1418, 700), id=2, hidden=True, layer=1)
     ]
 button_editor_list = [
     # Boutons pour créer des objets
@@ -111,7 +111,7 @@ button_editor_list = [
     Button((1500, 900), "assets/textures/control_mode.png", (140, 140), id=2),
     # Bouton d'édition
     Button((1520, 80), "assets/textures/edit.png", (90, 90), id=7),
-    Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True, priority=2),
+    Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True, layer=2),
     # Bouton save
     Button((80, 80), "assets/textures/save.png", (90, 90), id=8),
     # Bouton copier-coller
@@ -127,23 +127,23 @@ button_editor_list = [
 text_editor_list = [
     Text((10, 520), "Salle ", 50, text_color, id=1),
     Text((10, 520), "", 20, "black", "black", outline=1, id=2, hidden=True),
-    Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True, priority=1), # x
-    Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True, priority=1), # y
-    Text((125, 205), "Direction:", 34, text_color, id=105, hidden=True, priority=1), # direction
-    Text((125, 255), "Defined color:", 34, text_color, id=107, hidden=True, priority=1), # color
-    Text((125, 305), "Trigger ID:", 34, text_color, id=109, hidden=True, priority=1), # trigger id
-    Text((125, 355), "Size a:", 34, text_color, id=111, hidden=True, priority=1), # size a
-    Text((125, 405), "Size b:", 34, text_color, id=113, hidden=True, priority=1), # size b
-    Text((125, 455), "R color:", 34, text_color, id=115, hidden=True, priority=1), # r color
-    Text((125, 505), "G color:", 34, text_color, id=117, hidden=True, priority=1), # g color
-    Text((125, 555), "B color:", 34, text_color, id=119, hidden=True, priority=1), # b color
-    Text((125, 605), "Cauchy's coefficient A:", 34, text_color, id=121, hidden=True, priority=1), # cauchy's coefficients[0]
-    Text((125, 655), "Cauchy's coefficient B:", 34, text_color, id=123, hidden=True, priority=1), # cauchy's coefficients[1]
-    Text((800, 105), "Position x2:", 34, text_color, id=125, hidden=True, priority=1), # coord2[0]
-    Text((800, 155), "Position y2:", 34, text_color, id=127, hidden=True, priority=1), # coord2[1]
-    Text((800, 205), "Blocked colors:", 34, text_color, id=129, hidden=True, priority=1), # blocked colors
-    Text((800, 255), "Can be rotated:", 34, text_color, id=131, hidden=True, priority=1), # can be rotated
-    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True, priority=1),
+    Text((125, 105), "Position x:", 34, text_color, id=101, hidden=True, layer=1), # x
+    Text((125, 155), "Position y:", 34, text_color, id=103, hidden=True, layer=1), # y
+    Text((125, 205), "Direction:", 34, text_color, id=105, hidden=True, layer=1), # direction
+    Text((125, 255), "Defined color:", 34, text_color, id=107, hidden=True, layer=1), # color
+    Text((125, 305), "Trigger ID:", 34, text_color, id=109, hidden=True, layer=1), # trigger id
+    Text((125, 355), "Size a:", 34, text_color, id=111, hidden=True, layer=1), # size a
+    Text((125, 405), "Size b:", 34, text_color, id=113, hidden=True, layer=1), # size b
+    Text((125, 455), "R color:", 34, text_color, id=115, hidden=True, layer=1), # r color
+    Text((125, 505), "G color:", 34, text_color, id=117, hidden=True, layer=1), # g color
+    Text((125, 555), "B color:", 34, text_color, id=119, hidden=True, layer=1), # b color
+    Text((125, 605), "Cauchy's coefficient A:", 34, text_color, id=121, hidden=True, layer=1), # cauchy's coefficients[0]
+    Text((125, 655), "Cauchy's coefficient B:", 34, text_color, id=123, hidden=True, layer=1), # cauchy's coefficients[1]
+    Text((800, 105), "Position x2:", 34, text_color, id=125, hidden=True, layer=1), # coord2[0]
+    Text((800, 155), "Position y2:", 34, text_color, id=127, hidden=True, layer=1), # coord2[1]
+    Text((800, 205), "Blocked colors:", 34, text_color, id=129, hidden=True, layer=1), # blocked colors
+    Text((800, 255), "Can be rotated:", 34, text_color, id=131, hidden=True, layer=1), # can be rotated
+    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True, layer=1),
 ]
 #endregion
 # Logique de création de boutons se répète, donc automatisation :
@@ -154,10 +154,10 @@ for i in range(len(text_editor_list)):
         x = 1293
         y = (i - 12) * 50
     button_editor_list.append(TextEntryButton((x + 37, 130 + y), "assets/textures/text_box.png", (135, 45),
-                                              id=(i+1) * 2 - 1 + 100, hidden=True, priority=3))
+                                              id=(i+1) * 2 - 1 + 100, hidden=True, layer=3))
     button_editor_list.append(Button((x + 132, 130 + y), "assets/textures/checkmark.png",
-                                     (45, 45), id=(i+1) * 2 + 100, hidden=True, priority=1))
-    text_editor_list.append(Text((x - 20, 105 + y), "", 34, text_color, id=(i+1) * 2 + 100, hidden=True, priority=1),)
+                                     (45, 45), id=(i+1) * 2 + 100, hidden=True, layer=1))
+    text_editor_list.append(Text((x - 20, 105 + y), "", 34, text_color, id=(i+1) * 2 + 100, hidden=True, layer=1),)
 #region Textes constants
 fps_text = Text((10, 10), "FPS : 0", 34, "black")
 debug_text_list = [fps_text]
