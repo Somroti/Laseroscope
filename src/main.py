@@ -88,7 +88,7 @@ ui_play_menu_list = [
 
 #region UI, boutons et textes menu éditeur
 button_editor_menu_list = [
-    DraggableButton((1550, 150), "assets/textures/image.png", (50, 200), (150,850), id=-1),
+    DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
     Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
     Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
 ]
@@ -101,7 +101,7 @@ text_editor_menu_list = [
 for i, level in enumerate(screen.created_level_list):
     index = i + 1
     level.load()
-    button_editor_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
+    button_editor_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
     text_editor_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
 
 ui_editor_menu_list = [
