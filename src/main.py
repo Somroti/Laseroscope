@@ -56,7 +56,7 @@ for level_path in created_level_path_list:
 button_play_menu_list = [
     DraggableButton((1550, 150), "assets/textures/image.png", (50, 200), (150,850), id=-1),
     Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
-    Button((-1, 0), "assets/textures/image.png", (1, 1)) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
+    Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
 ]
 text_play_menu_list = [
     Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
@@ -70,7 +70,7 @@ for i, level in enumerate(screen.main_level_list):
     button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
     text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
 
-button_play_menu_list.append(Button((-1, 0), "assets/textures/image.png", (1, 1))) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
+button_play_menu_list.append(Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True)) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
 text_play_menu_list.append(Text((50, 70 + 110*(len(screen.main_level_list)+1)), "Created levels", 50, text_color, id=len(screen.main_level_list)+1))
 
 for i, level in enumerate(screen.created_level_list):
@@ -81,7 +81,7 @@ for i, level in enumerate(screen.created_level_list):
 
 ui_play_menu_list = [
     UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
-    UI((-1000,-1000), "assets/textures/image.png", (400,400), id=1)
+    UI((1000, 400), "assets/textures/image.png", (400,400), id=1)
 ]
 #endregion
 
@@ -340,7 +340,7 @@ while running:
                     if screen.current_screen == "play_menu":
                         for ui in screen.ui_list:
                             if ui.id == 1:
-                                ui.set_position((-1000, -1000))
+                                ui.hidden = True
                         for b in screen.button_list:
                             if b.id == -2:
                                 b.hidden = True
@@ -801,7 +801,7 @@ while running:
 
                         for ui in screen.ui_list:
                             if ui.id == 1:
-                                ui.set_position((1000, 400))
+                                ui.hidden = False
                                 ui.set_image(chosen_level.overview_path)
                         for b in screen.button_list:
                             if b.id == -2:
@@ -820,7 +820,7 @@ while running:
                     case -2:
                         for ui in screen.ui_list:
                             if ui.id == 1:
-                                ui.set_position((-1000, -1000))
+                                ui.hidden = True
                         for b in screen.button_list:
                             if b.id == -2:
                                 b.hidden = True
