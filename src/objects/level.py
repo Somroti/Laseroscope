@@ -103,3 +103,4 @@ class Level:
         """ Créer un niveau dans le chemin """
         self.name = name
         self.description = "No decription"
+        self.room_list = [Room([], "assets/textures/fond.png")]

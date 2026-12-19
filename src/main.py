@@ -44,73 +44,87 @@ button_main_menu_list = [
 ]
 #endregion
 
+button_play_menu_list = []
+ui_play_menu_list = []
+text_play_menu_list = []
+button_editor_menu_list = []
+ui_editor_menu_list = []
+text_editor_menu_list = []
 
-main_level_path_list = os.listdir(to_absolute_path("assets/main_levels"))
-for level_path in main_level_path_list:
-    screen.main_level_list.append(Level("assets/main_levels/" + level_path))
 
-created_level_path_list = os.listdir(to_absolute_path("user/created_levels"))
-for level_path in created_level_path_list:
-    screen.created_level_list.append(Level("user/created_levels/" + level_path))
+def reload_play_editor_menus_ui():
+    """Recharge les listes de ui & co pour les menus éditeur et jouer"""
+    global button_play_menu_list, button_editor_menu_list, ui_play_menu_list, ui_editor_menu_list, text_play_menu_list, text_editor_menu_list
 
-#region UI, boutons et menu jouer
-button_play_menu_list = [
-    DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
-    Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
-    Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
-]
-text_play_menu_list = [
-    Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
-    Text((520,700), "", 20, text_color, id=-2),
-    Text((50, 70), "Main levels", 50, text_color, id=0)
-]
+    screen.main_level_list, screen.created_level_list = [], []
 
-for i, level in enumerate(screen.main_level_list):
-    index = i + 1
-    level.load()
-    button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
-    text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
+    main_level_path_list = os.listdir(to_absolute_path("assets/main_levels"))
+    for level_path in main_level_path_list:
+        screen.main_level_list.append(Level("assets/main_levels/" + level_path))
 
-button_play_menu_list.append(Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True)) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
-text_play_menu_list.append(Text((50, 70 + 110*(len(screen.main_level_list)+1)), "Created levels", 50, text_color, id=len(screen.main_level_list)+1))
+    created_level_path_list = os.listdir(to_absolute_path("user/created_levels"))
+    for level_path in created_level_path_list:
+        screen.created_level_list.append(Level("user/created_levels/" + level_path))
 
-for i, level in enumerate(screen.created_level_list):
-    index = i + len(screen.main_level_list)+2
-    level.load()
-    button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
-    text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
+    #region UI, boutons et menu jouer
+    button_play_menu_list = [
+        DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
+        Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
+        Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
+    ]
+    text_play_menu_list = [
+        Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
+        Text((520,700), "", 20, text_color, id=-2),
+        Text((50, 70), "Main levels", 50, text_color, id=0)
+    ]
 
-ui_play_menu_list = [
-    UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
-    UI((1000, 400), "assets/textures/image.png", (400,400), id=1, hidden=True)
-]
-#endregion
+    for i, level in enumerate(screen.main_level_list):
+        index = i + 1
+        level.load()
+        button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
+        text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
 
-#region UI, boutons et textes menu éditeur
-button_editor_menu_list = [
-    DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
-    Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
-    Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
-]
-text_editor_menu_list = [
-    Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
-    Text((520,700), "", 20, text_color, id=-2),
-    Text((50, 70), "Created levels", 50, text_color, id=0)
-]
+    button_play_menu_list.append(Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True)) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
+    text_play_menu_list.append(Text((50, 70 + 110*(len(screen.main_level_list)+1)), "Created levels", 50, text_color, id=len(screen.main_level_list)+1))
 
-for i, level in enumerate(screen.created_level_list):
-    index = i + 1
-    level.load()
-    button_editor_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
-    text_editor_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
+    for i, level in enumerate(screen.created_level_list):
+        index = i + len(screen.main_level_list)+2
+        level.load()
+        button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
+        text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
 
-button_editor_menu_list.append(Button((300, 100 + 110*(len(button_editor_menu_list)-2)), "assets/textures/create_level.png", (100, 100), id=len(button_editor_menu_list)-2))
+    ui_play_menu_list = [
+        UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
+        UI((1000, 400), "assets/textures/image.png", (400,400), id=1, hidden=True)
+    ]
+    #endregion
 
-ui_editor_menu_list = [
-    UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
-    UI((1000, 400), "assets/textures/image.png", (400,400), id=1, hidden=True)
-]
-#endregion
+    #region UI, boutons et textes menu éditeur
+    button_editor_menu_list = [
+        DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
+        Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
+        Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
+    ]
+    text_editor_menu_list = [
+        Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
+        Text((520,700), "", 20, text_color, id=-2),
+        Text((50, 70), "Created levels", 50, text_color, id=0)
+    ]
+
+    for i, level in enumerate(screen.created_level_list):
+        index = i + 1
+        level.load()
+        button_editor_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
+        text_editor_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
+
+    button_editor_menu_list.append(Button((300, 100 + 110*(len(button_editor_menu_list)-2)), "assets/textures/create_level.png", (100, 100), id=len(button_editor_menu_list)-2))
+
+    ui_editor_menu_list = [
+        UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
+        UI((1000, 400), "assets/textures/image.png", (400,400), id=1, hidden=True)
+    ]
+    #endregion
+reload_play_editor_menus_ui()
 
 #region UI, boutons et textes éditeur
 ui_editor_list = [
@@ -831,9 +845,14 @@ while running:
                         elif button.id != len(screen.button_list)-3:
                             chosen_level = screen.created_level_list[button.id - 1]
                         else:
-                            screen.created_level_list.append(Level("user/created_level/untitled.json"))
-                            screen.created_level_list[-1].create("untitled")
+                            screen.created_level_list.append(Level(f"user/created_levels/untitled{button.id}.json"))
                             chosen_level = screen.created_level_list[-1]
+                            chosen_level.create("untitled")
+                            chosen_level.save()
+                            reload_play_editor_menus_ui()
+                            screen.button_list = button_editor_menu_list
+                            screen.ui_list= ui_editor_menu_list
+                            screen.text_list = text_editor_menu_list
 
                         for ui in screen.ui_list:
                             if ui.id == 1:
