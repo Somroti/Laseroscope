@@ -3,7 +3,6 @@
 # Imports
 import json
 from importlib import util
-from operator import length_hint
 import pygame
 import os
 
@@ -28,16 +27,13 @@ level_list = []
 for level_path in level_path_list:
     level_list.append(Level("assets/main_levels/" + level_path))
 button_play_menu_list = [
-    DraggableButton((1500, 100), "assets/textures/image.png", (300, 100), (100,900), id=-1)
+    DraggableButton((1550, 150), "assets/textures/image.png", (50, 200), (150,850), id=-1)
 ]
 text_play_menu_list = []
 for index, level in enumerate(level_list):
     level.load()
     button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
     text_play_menu_list.append(Text((200, 70 + 110*index), level.name, 50, text_color, id=index))
-for i in range(20):
-    index = i + 2
-    button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/image.png", (300, 100), id=index))
 
 laser_list = []
 main_1 = Level("assets/main_levels/main_1.json")
@@ -605,7 +601,7 @@ while running:
     if current_screen == "main_menu" and was_mouse_on_button:
         do_object_moved = True
 
-    # Menu play
+    # Menu play scrolling
     if current_screen == "play_menu":
         scroll += wheel * 50
         if scroll > 0:
@@ -613,14 +609,16 @@ while running:
         elif scroll < -((len(button_list)-2) * 110 + 100 - 900):
             scroll = -((len(button_list)-2) * 110 + 100 - 900)
 
-        for button in button_list:
-            if button.id >= 0:
-                button.set_position((button.x, scroll + 100 + 110 * button.id))
-            if button.id == -1 and not skip_drag_button:
-                button.set_position((button.x, button.line.start.y - scroll / ((len(button_list)-2) * 110 + 100 - 900) * (button.line.end.y-button.line.start.y)))
-        skip_drag_button = False
-        for text in text_list:
-            text.coord = (text.coord[0], scroll + 70 + 110 * text.id)
+        if ((len(button_list)-2) * 110 + 100 - 900) >= 1000:
+            # Scrolling bloqué lorsqu'il y a trop peu de niveaux
+            for button in button_list:
+                if button.id >= 0:
+                    button.set_position((button.x, scroll + 100 + 110 * button.id))
+                if button.id == -1 and not skip_drag_button:
+                    button.set_position((button.x, button.line.start.y - scroll / ((len(button_list)-2) * 110 + 100 - 900) * (button.line.end.y-button.line.start.y)))
+            skip_drag_button = False
+            for text in text_list:
+                text.coord = (text.coord[0], scroll + 70 + 110 * text.id)
 
     # ---------- Mise à jour des textes dans l'interface "EDIT" ----------
 
