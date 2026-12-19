@@ -1,5 +1,5 @@
 {
     "fullscreen": false,
-    "rpc": true,
+    "rpc": false,
     "max-fps": 60
 }

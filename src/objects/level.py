@@ -17,7 +17,7 @@ class Level:
         self.path = to_absolute_path(path)
         self.name = ""
         self.description = "No decription"
-        self.overview_path = "assets/screenshots/default.png"
+        self.overview_path = "user/screenshots/default.png"
         self.room_list = []
 
     def load(self) -> None:

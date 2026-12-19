@@ -104,6 +104,8 @@ for i, level in enumerate(screen.created_level_list):
     button_editor_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
     text_editor_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
 
+button_editor_menu_list.append(Button((300, 100 + 110*(len(button_editor_menu_list)-2)), "assets/textures/create_level.png", (100, 100), id=len(button_editor_menu_list)-2))
+
 ui_editor_menu_list = [
     UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
     UI((1000, 400), "assets/textures/image.png", (400,400), id=1, hidden=True)
@@ -826,8 +828,12 @@ while running:
                                 chosen_level = screen.main_level_list[button.id - 1]
                             else:
                                 chosen_level = screen.created_level_list[button.id - 2 - len(screen.main_level_list)]
-                        else:
+                        elif button.id != len(screen.button_list)-3:
                             chosen_level = screen.created_level_list[button.id - 1]
+                        else:
+                            screen.created_level_list.append(Level("user/created_level/untitled.json"))
+                            screen.created_level_list[-1].create("untitled")
+                            chosen_level = screen.created_level_list[-1]
 
                         for ui in screen.ui_list:
                             if ui.id == 1:
