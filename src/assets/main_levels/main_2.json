@@ -451,6 +451,22 @@
                     "line": null
                 },
                 {
+                    "x": 1075.0,
+                    "y": 288.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1331.0,
+                    "y": 288.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
                     "x": 1331.0,
                     "y": 416.0,
                     "direction": 0,
@@ -459,7 +475,39 @@
                     "line": null
                 },
                 {
-                    "x": 1331.0,
+                    "x": 1203.0,
+                    "y": 416.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1075.0,
+                    "y": 416.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1075.0,
+                    "y": 544.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1203.0,
+                    "y": 544.0,
+                    "direction": 0,
+                    "type": "PlainBlock",
+                    "can_be_rotated": false,
+                    "line": null
+                },
+                {
+                    "x": 1203.0,
                     "y": 288.0,
                     "direction": 0,
                     "type": "PlainBlock",
