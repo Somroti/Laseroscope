@@ -82,7 +82,7 @@ for i, level in enumerate(screen.created_level_list):
 
 ui_play_menu_list = [
     UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
-    UI((1000, 400), "assets/textures/image.png", (400,400), id=1)
+    UI((1000, 400), "assets/textures/image.png", (400,400), id=1, hidden=True)
 ]
 #endregion
 
@@ -106,7 +106,7 @@ for i, level in enumerate(screen.created_level_list):
 
 ui_editor_menu_list = [
     UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
-    UI((1000, 400), "assets/textures/image.png", (400,400), id=1)
+    UI((1000, 400), "assets/textures/image.png", (400,400), id=1, hidden=True)
 ]
 #endregion
 
