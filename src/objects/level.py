@@ -15,6 +15,7 @@ class Level:
     def __init__(self, path: str) -> None:
         self.path = to_absolute_path(path)
         self.name = ""
+        self.description = "No decription"
         self.room_list = []
 
     def load(self) -> None:
@@ -23,6 +24,7 @@ class Level:
         with open(self.path, "r") as w:
             f = json.load(w)
         self.name = f["name"]
+        self.description = f["description"]
         room_list = f["room_list"]
         new_room_list = []
         for room in room_list:
@@ -87,7 +89,7 @@ class Level:
                 new_block_list.append(block.to_dict())
             new_room_list.append({"block_list": new_block_list, "background_path": room.background_path})
 
-        save = {"name": self.name, "room_list": new_room_list}
+        save = {"name": self.name, "description": self.description, "room_list": new_room_list}
 
         with open(self.path, "w") as f:
             json.dump(save, f, indent=4)
@@ -97,4 +99,4 @@ class Level:
     def create(self, name: str) -> None:
         """ Créer un niveau dans le chemin """
         self.name = name
-
+        self.description = "No decription"
