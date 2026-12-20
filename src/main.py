@@ -510,8 +510,27 @@ while running:
         # ---------- Contrôles de blocs ----------
 
         # Surbrillance control_selected_block
-        if control_selected_block is not None and \
-        (old_selected_block != control_selected_block or do_object_moved):
+        if control_selected_block is not None and (old_selected_block != control_selected_block or do_object_moved):
+
+            #region Mettre à jour le debug text
+            debug_text_list = debug_text_list[:1]  # Reset le text de debug
+            debug_text_list.append(Text((10, 44), f"Type: {control_selected_block.type}", 34, "black"))
+            debug_text_list.append(Text((10, 10+34*2), f"Coords: {control_selected_block.x, control_selected_block.y}", 34, "black"))
+            debug_text_list.append(
+                Text((10, 10 + 34 * 3), f"Trigger ID: {control_selected_block.trigger_id}", 34, "black"))
+            debug_text_list.append(
+                Text((10, 10 + 34 * 4), f"Color: {control_selected_block.color}", 34, "black"))
+            debug_text_list.append(
+                Text((10, 10 + 34 * 5), f"Direction: {control_selected_block.direction}", 34, "black"))
+            debug_text_list.append(
+                Text((10, 10 + 34 * 6), f"Antialiased: {control_selected_block.antialiased}", 34, "black"))
+            debug_text_list.append(
+                Text((10, 10 + 34 * 7), f"Can be rotated: {control_selected_block.can_be_rotated}", 34, "black"))
+            debug_text_list.append(
+                Text((10, 10 + 34 * 8), f"Size: {control_selected_block.a, control_selected_block.b}", 34, "black"))
+
+
+            #endregion
             old_selected_block = control_selected_block
             screen.overlay.set_attributes((control_selected_block.x, control_selected_block.y),
                             control_selected_block.direction,
@@ -520,6 +539,7 @@ while running:
         else:
             if not is_overlay_reset and control_selected_block is None:
                 screen.overlay.set_attributes((0,0), 0, (1,1))
+                debug_text_list = debug_text_list[:1] # Reset le text de debug
                 is_overlay_reset = True
 
         # Selection d'un bloc
@@ -534,8 +554,9 @@ while running:
                                     drag_selected_block = block
                                 elif mode == 0:
                                     control_selected_block = block
+                                    left_pressed = False # Arrêter le clic pour pas glisser
                                     break
-                            elif mode == 0:
+                            elif mode == 0: # Si la souris clique en dehors d'un bloc
                                 control_selected_block = None
                                 old_selected_block = None
     
@@ -790,6 +811,7 @@ while running:
                             for text in screen.text_list:
                                 if text.id == 1:
                                     text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
+                        control_selected_block = None # Désélectionner le bloc puisqu'on a changé de salle
                         left_pressed = False
 
                     case 21: # Suppr salle actuelle
