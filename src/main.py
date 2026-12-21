@@ -70,12 +70,12 @@ def reload_play_editor_menus_ui():
     button_play_menu_list = [
         DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
         Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
-        Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
     ]
     text_play_menu_list = [
         Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
         Text((520,700), "", 20, text_color, id=-2),
-        Text((50, 70), "Main levels", 50, text_color, id=0)
+        Text((50, 70), "Main levels", 50, text_color, id=0),
+        Text((50, 70 + 110*(len(screen.main_level_list)+1)), "Created levels", 50, text_color, id=len(screen.main_level_list)+1)
     ]
 
     for i, level in enumerate(screen.main_level_list):
@@ -83,9 +83,6 @@ def reload_play_editor_menus_ui():
         level.load()
         button_play_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
         text_play_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
-
-    button_play_menu_list.append(Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True)) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
-    text_play_menu_list.append(Text((50, 70 + 110*(len(screen.main_level_list)+1)), "Created levels", 50, text_color, id=len(screen.main_level_list)+1))
 
     for i, level in enumerate(screen.created_level_list):
         index = i + len(screen.main_level_list)+2
@@ -104,7 +101,8 @@ def reload_play_editor_menus_ui():
         DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
         Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
         TextEntryButton((1000, 80), "assets/textures/text_box.png", (900, 60), id=-3, hidden=True),
-        Button((1250, 900), "assets/textures/red_trash.png", (100, 100), id=-4, hidden=True)  # Supprimer un niveau
+        Button((1250, 900), "assets/textures/red_trash.png", (100, 100), id=-4, hidden=True),  # Supprimer un niveau
+        Button((300, 100 + 110*(len(screen.created_level_list)+1)), "assets/textures/create_level.png", (100, 100), id=len(screen.created_level_list)+1)
     ]
     text_editor_menu_list = [
         Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
@@ -117,8 +115,6 @@ def reload_play_editor_menus_ui():
         level.load()
         button_editor_menu_list.append(Button((300, 100 + 110*index), "assets/textures/level_name_ui.png", (300, 100), id=index))
         text_editor_menu_list.append(Text((165, 70 + 110*index), level.name, 50, text_color, id=index, max_length=9))
-
-    button_editor_menu_list.append(Button((300, 100 + 110*(len(button_editor_menu_list)-2)), "assets/textures/create_level.png", (100, 100), id=len(button_editor_menu_list)-2))
 
     ui_editor_menu_list = [
         UI((1000, 500), "assets/textures/image.png", (1000,1000), id=0),
@@ -700,21 +696,25 @@ while running:
     if screen.current_screen == "main_menu" and was_mouse_on_button:
         do_object_moved = True
 
-    # Menu play scrolling
+    # Menu play et editor scrolling
     if screen.current_screen in ("play_menu", "editor_menu"):
+        if screen.current_screen == "play_menu":
+            menu_length = (len(screen.main_level_list) + len(screen.created_level_list) + 2) * 110 + 100 - 900
+        else:
+            menu_length = (len(screen.created_level_list) + 2) * 110 + 100 - 900
         scroll += wheel * 50
         if scroll > 0:
             scroll = 0
-        elif scroll < -((len(screen.button_list)-2) * 110 + 100 - 900):
-            scroll = -((len(screen.button_list)-2) * 110 + 100 - 900)
+        elif scroll < -menu_length:
+            scroll = -menu_length
 
-        if ((len(screen.button_list)-2) * 110 + 100 - 900) >= 100:
+        if menu_length >= 100:
             # Scrolling bloqué lorsqu'il y a trop peu de niveaux
             for button in screen.button_list:
                 if button.id >= 0:
                     button.set_position((button.x, scroll + 100 + 110 * button.id))
                 if button.id == -1 and not skip_drag_button:
-                    button.set_position((button.x, button.line.start.y - scroll / ((len(screen.button_list)-2) * 110 + 100 - 900) * (button.line.end.y-button.line.start.y)))
+                    button.set_position((button.x, button.line.start.y - scroll / menu_length * (button.line.end.y-button.line.start.y)))
             skip_drag_button = False
             for text in screen.text_list:
                 if text.id >= 0:
@@ -918,7 +918,7 @@ while running:
                                 chosen_level = screen.main_level_list[button.id - 1]
                             else:
                                 chosen_level = screen.created_level_list[button.id - 2 - len(screen.main_level_list)]
-                        elif button.id != len(screen.button_list)-3:
+                        elif button.id != len(screen.created_level_list)+1:
                             chosen_level = screen.created_level_list[button.id - 1]
                         else:
                             screen.created_level_list.append(Level(f"user/created_levels/untitled{button.id}.json"))
@@ -950,7 +950,7 @@ while running:
                         screen.update_zone_surfaces()
                     case -1:
                         if button.mouse_on and left_pressed:
-                            scroll = ((button.line.start.y - button.y) / (button.line.end.y - button.line.start.y) * ((len(screen.button_list)-2) * 110 + 100 - 900))
+                            scroll = ((button.line.start.y - button.y) / (button.line.end.y - button.line.start.y) * menu_length)
                             skip_drag_button = True
                     case -2:
                         for ui in screen.ui_list:
