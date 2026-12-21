@@ -261,7 +261,7 @@ class FinishBlock(Sensor):
         
         self.sidebc.ignore = True
         self.sideda.ignore = True
-        self.set_image("assets/textures/image.png")
+        self.set_image("assets/textures/i_did_not_cook.png")
         self.type = "FinishBlock"
     
     def update_surface(self):
