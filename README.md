@@ -29,6 +29,7 @@ A[Chemin relatif de l'image] -->|Fonction to_absolute_path| B[Chemin absolu de l
 
 ---
 ### Pourquoi ce jeu est-il super ?
+#### Ceci n'est fondé que sur notre point de vue erroné et totalement arbitraire
 
 | Fonctionnalité                                    | Laseroscope | Autres jeux |
 |:--------------------------------------------------|:-----------:|:-----------:|
