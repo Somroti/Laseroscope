@@ -794,6 +794,7 @@ while running:
                             screen.current_room = screen.current_level.room_list[screen.index_current_room]
                             screen.block_list = screen.current_room.block_list
                             screen.set_background(screen.current_level.room_list[screen.index_current_room].background_path)
+                            control_selected_block = None  # Désélectionner le bloc puisqu'on a changé de salle
 
                             for text in screen.text_list:
                                 if text.id == 1:
@@ -807,11 +808,11 @@ while running:
                             screen.current_room = screen.current_level.room_list[screen.index_current_room]
                             screen.block_list = screen.current_room.block_list
                             screen.set_background(screen.current_level.room_list[screen.index_current_room].background_path)
+                            control_selected_block = None  # Désélectionner le bloc puisqu'on a changé de salle
 
                             for text in screen.text_list:
                                 if text.id == 1:
                                     text.update_text(f"Room {screen.index_current_room+1}/{len(screen.current_level.room_list)}", "white", "black", None, 40, 1)
-                        control_selected_block = None # Désélectionner le bloc puisqu'on a changé de salle
                         left_pressed = False
 
                     case 21: # Suppr salle actuelle
@@ -826,6 +827,7 @@ while running:
                             screen.current_room = screen.current_level.room_list[screen.index_current_room]
                             screen.block_list = screen.current_room.block_list
                             screen.set_background(screen.current_level.room_list[screen.index_current_room].background_path)
+                            control_selected_block = None  # Désélectionner le bloc puisqu'on a changé de salle
 
                             for text in screen.text_list:
                                 if text.id == 1:
