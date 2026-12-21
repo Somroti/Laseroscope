@@ -103,7 +103,7 @@ def reload_play_editor_menus_ui():
     button_editor_menu_list = [
         DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
         Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
-        Button((-1, 0), "assets/textures/image.png", (1, 1), hidden=True) # Bouton invisible qui sert juste à ajouter 1 à len(liste)
+        TextEntryButton((1000, 80), "assets/textures/text_box.png", (900, 60), id=-3, hidden=True)
     ]
     text_editor_menu_list = [
         Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
@@ -224,6 +224,7 @@ f1_activated = False
 placing_help = False # Aide pour placer des blocs précisément
 rotation_speed = 5
 skip_drag_button = False
+chosen_level = None
 
 left_pressed = False
 right_pressed = False
@@ -394,7 +395,7 @@ while running:
                             if ui.id == 1:
                                 ui.hidden = True
                         for b in screen.button_list:
-                            if b.id == -2:
+                            if b.id in (-2,-3):
                                 b.hidden = True
                         for text in screen.text_list:
                             match text.id:
@@ -414,6 +415,7 @@ while running:
                         screen.change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
                         screen.set_caption("Browsing play menus")
 
+                    # Retour au editor_menu
                     if screen.current_screen == "editor":
                         screen.change_current_screen("editor_menu", ui_editor_menu_list, button_editor_menu_list, text_editor_menu_list, new_background_path="assets/textures/editor_menu_background.png")
                         screen.set_caption("Browsing editor menus")
@@ -476,8 +478,31 @@ while running:
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_BACKSPACE:
                     text_entry_selected.add_character("")
-                elif event.key == pygame.K_RETURN:
+                elif event.key in (pygame.K_RETURN, pygame.K_ESCAPE):
                     text_entry_selected.click_changed(None) # Désélectionne
+
+                    if screen.current_screen == "editor_menu":
+                        chosen_level.save()
+                        reload_play_editor_menus_ui()
+                        screen.button_list = button_editor_menu_list
+                        screen.ui_list= ui_editor_menu_list
+                        screen.text_list = text_editor_menu_list
+
+                        for ui in screen.ui_list:
+                            if ui.id == 1:
+                                ui.hidden = False
+                                ui.set_image(chosen_level.overview_path)
+                        for b in screen.button_list:
+                            match b.id:
+                                case -2:
+                                    b.hidden = False
+                                case -3:
+                                    b.hidden = False
+                                    b.value = chosen_level.name
+                        for text in screen.text_list:
+                            match text.id:
+                                case -2:
+                                    text.update_text(chosen_level.description)
                 else:
                     text_entry_selected.add_character(event.unicode)
 
@@ -710,6 +735,15 @@ while running:
                                     control_selected_block.set_attribute_with_edit_interface(text_button.id, text_button.value)
                                     do_object_moved = True
 
+    # ---------- Mise à jour des textes dans l'interface "editor menu" ----------
+
+    if screen.current_screen == "editor_menu" and chosen_level is not None:
+        for text in screen.text_list:
+            for button in screen.button_list:
+                if button.id == -3 and text.id == -1:
+                    text.update_text(button.value)
+                    chosen_level.name = button.value
+
     # -------- Info-bulles bouton --------
 
     for text in screen.text_list:
@@ -899,12 +933,14 @@ while running:
                                 ui.hidden = False
                                 ui.set_image(chosen_level.overview_path)
                         for b in screen.button_list:
-                            if b.id == -2:
-                                b.hidden = False
+                            match b.id:
+                                case -2:
+                                    b.hidden = False
+                                case -3:
+                                    b.hidden = False
+                                    b.value = chosen_level.name
                         for text in screen.text_list:
                             match text.id:
-                                case -1:
-                                    text.update_text(chosen_level.name)
                                 case -2:
                                     text.update_text(chosen_level.description)
                         screen.update_zone_surfaces()
@@ -917,7 +953,7 @@ while running:
                             if ui.id == 1:
                                 ui.hidden = True
                         for b in screen.button_list:
-                            if b.id == -2:
+                            if b.id in (-2,-3):
                                 b.hidden = True
                         for text in screen.text_list:
                             match text.id:
