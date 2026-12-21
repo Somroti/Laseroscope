@@ -103,7 +103,8 @@ def reload_play_editor_menus_ui():
     button_editor_menu_list = [
         DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
         Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
-        TextEntryButton((1000, 80), "assets/textures/text_box.png", (900, 60), id=-3, hidden=True)
+        TextEntryButton((1000, 80), "assets/textures/text_box.png", (900, 60), id=-3, hidden=True),
+        Button((1250, 900), "assets/textures/red_trash.png", (100, 100), id=-4, hidden=True)  # Supprimer un niveau
     ]
     text_editor_menu_list = [
         Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
@@ -395,7 +396,7 @@ while running:
                             if ui.id == 1:
                                 ui.hidden = True
                         for b in screen.button_list:
-                            if b.id in (-2,-3):
+                            if b.id in (-2,-3,-4):
                                 b.hidden = True
                         for text in screen.text_list:
                             match text.id:
@@ -939,6 +940,8 @@ while running:
                                 case -3:
                                     b.hidden = False
                                     b.value = chosen_level.name
+                                case -4:
+                                    b.hidden = False
                         for text in screen.text_list:
                             match text.id:
                                 case -2:
@@ -973,6 +976,18 @@ while running:
                         chosen_level = None
                         button.value = False
                         scroll = 0
+
+                    case -4:
+                        screen.created_level_list.remove(chosen_level)
+                        try:
+                            os.remove(chosen_level.path)
+                        except FileNotFoundError:
+                            print("Fichier introuvable")
+                        chosen_level = None
+                        reload_play_editor_menus_ui()
+                        screen.button_list = button_editor_menu_list
+                        screen.ui_list = ui_editor_menu_list
+                        screen.text_list = text_editor_menu_list
 
 
     for b in screen.button_list:
