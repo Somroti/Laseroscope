@@ -778,6 +778,7 @@ while running:
                             control_selected_block = None
                         elif mode != 2:
                             placing_block = None
+                        left_pressed = False
 
                         # Changer la texture
                         match mode:
