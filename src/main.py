@@ -70,12 +70,13 @@ def reload_play_editor_menus_ui():
     button_play_menu_list = [
         DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
         Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
+        Button((80, 80), "assets/textures/back_arrow.png", (90, 90), id=-100)
     ]
     text_play_menu_list = [
         Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
         Text((520,700), "", 20, text_color, id=-2),
-        Text((50, 70), "Main levels", 50, text_color, id=0),
-        Text((50, 70 + 110*(len(screen.main_level_list)+1)), "Created levels", 50, text_color, id=len(screen.main_level_list)+1)
+        Text((150, 70), "Main levels", 50, text_color, id=0),
+        Text((150, 70 + 110*(len(screen.main_level_list)+1)), "Your levels", 50, text_color, id=len(screen.main_level_list)+1)
     ]
 
     for i, level in enumerate(screen.main_level_list):
@@ -100,6 +101,7 @@ def reload_play_editor_menus_ui():
     button_editor_menu_list = [
         DraggableButton((1550, 150), "assets/textures/scroll_bar.png", (50, 200), (150,850), id=-1),
         Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
+        Button((80, 80), "assets/textures/back_arrow.png", (90, 90), id=-100),
         TextEntryButton((1000, 80), "assets/textures/text_box.png", (900, 60), id=-3, hidden=True),
         Button((1250, 900), "assets/textures/red_trash.png", (100, 100), id=-4, hidden=True),  # Supprimer un niveau
         Button((300, 100 + 110*(len(screen.created_level_list)+1)), "assets/textures/create_level.png", (100, 100), id=len(screen.created_level_list)+1)
@@ -107,7 +109,7 @@ def reload_play_editor_menus_ui():
     text_editor_menu_list = [
         Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
         Text((520,700), "", 20, text_color, id=-2),
-        Text((50, 70), "Created levels", 50, text_color, id=0)
+        Text((150, 70), "Your levels", 50, text_color, id=0)
     ]
 
     for i, level in enumerate(screen.created_level_list):
@@ -130,6 +132,8 @@ ui_editor_list = [
     UI((809, 400), "assets/textures/edit_interface.png", (1418, 700), id=2, hidden=True, layer=1)
     ]
 button_editor_list = [
+    # Retour
+    Button((80, 80), "assets/textures/back_arrow.png", (90, 90), id=-100),
     # Boutons pour créer des objets
     Button((120, 900), "assets/textures/mirror_item.png", (90, 90), id=1, name="Mirror"),
     Button((220, 900), "assets/textures/plain_block_item.png", (90, 90), id=3, name="Plain Block"),
@@ -150,7 +154,7 @@ button_editor_list = [
     Button((1520, 80), "assets/textures/edit.png", (90, 90), id=7),
     Button((1520, 80), "assets/textures/back.png", (90, 90), id=100, hidden=True, layer=2),
     # Bouton save
-    Button((80, 80), "assets/textures/save.png", (90, 90), id=8),
+    Button((80, 180), "assets/textures/save.png", (90, 90), id=8),
     # Bouton copier-coller
     Button((1520, 180), "assets/textures/copy_paste.png", (90, 90), id=17, hidden=True),
     # Bouton supprimer
@@ -266,6 +270,42 @@ if start_on_fullscreen:
     pygame.display.toggle_fullscreen()
 
 screen.update_zone_surfaces()
+def go_back():
+    global is_overlay_reset, grid_visible, do_object_moved, chosen_level
+    screen.overlay.set_attributes((0,0), 0, (1,1))
+    is_overlay_reset = True
+    grid_visible = False
+    do_object_moved = True
+
+    if screen.current_screen in ("play_menu", "editor_menu"):
+        for ui in screen.ui_list:
+            if ui.id == 1:
+                ui.hidden = True
+        for b in screen.button_list:
+            if b.id in (-2,-3,-4):
+                b.hidden = True
+        for text in screen.text_list:
+            match text.id:
+                case -1:
+                    text.update_text("No level selected")
+                case -2:
+                    text.update_text("")
+        chosen_level = None
+
+    # Retour au menu principal
+    if screen.current_screen in ("play_menu", "editor_menu"):
+        screen.change_current_screen("main_menu", ui_main_menu_list, button_main_menu_list, [], main_menu)
+        screen.set_caption()
+
+    # Retour au play_menu
+    if screen.current_screen == "play":
+        screen.change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
+        screen.set_caption("Browsing play menus")
+
+    # Retour au editor_menu
+    if screen.current_screen == "editor":
+        screen.change_current_screen("editor_menu", ui_editor_menu_list, button_editor_menu_list, text_editor_menu_list, new_background_path="assets/textures/editor_menu_background.png")
+        screen.set_caption("Browsing editor menus")
 
 # ---------- Boucle principale ----------
 while running:
@@ -382,40 +422,7 @@ while running:
 
                 # ECHAP
                 if event.key == pygame.K_ESCAPE:
-                    screen.overlay.set_attributes((0,0), 0, (1,1))
-                    is_overlay_reset = True
-                    grid_visible = False
-                    do_object_moved = True
-
-                    if screen.current_screen in ("play_menu", "editor_menu"):
-                        for ui in screen.ui_list:
-                            if ui.id == 1:
-                                ui.hidden = True
-                        for b in screen.button_list:
-                            if b.id in (-2,-3,-4):
-                                b.hidden = True
-                        for text in screen.text_list:
-                            match text.id:
-                                case -1:
-                                    text.update_text("No level selected")
-                                case -2:
-                                    text.update_text("")
-                        chosen_level = None
-
-                    # Retour au menu principal
-                    if screen.current_screen in ("play_menu", "editor_menu"):
-                        screen.change_current_screen("main_menu", ui_main_menu_list, button_main_menu_list, [], main_menu)
-                        screen.set_caption()
-
-                    # Retour au play_menu
-                    if screen.current_screen == "play":
-                        screen.change_current_screen("play_menu", ui_play_menu_list, button_play_menu_list, text_play_menu_list, new_background_path="assets/textures/play_menu_background.png")
-                        screen.set_caption("Browsing play menus")
-
-                    # Retour au editor_menu
-                    if screen.current_screen == "editor":
-                        screen.change_current_screen("editor_menu", ui_editor_menu_list, button_editor_menu_list, text_editor_menu_list, new_background_path="assets/textures/editor_menu_background.png")
-                        screen.set_caption("Browsing editor menus")
+                    go_back()
 
                 # Changer de mode
                 # Control : 0, Drag : 1, Build : 2
@@ -762,8 +769,12 @@ while running:
 
     for button in screen.button_list:
         if button.value:
+            # Retour arrière (simule un "échap")
+            if button.id == -100:
+                go_back()
+                left_pressed = False
             # ÉDITEUR
-            if screen.current_screen == "editor":
+            elif screen.current_screen == "editor":
                 match button.id:
                     #region Placement de blocs
                     case 1|3|4|5|6|9|10|11|12|13|14|15|16:
