@@ -302,16 +302,16 @@ while running:
                     music2.stop()
 
                 # Translater un bloc (control)
-                if event.key == pygame.K_d and control_selected_block is not None:
+                if (event.key == pygame.K_d or event.key == pygame.K_RIGHT) and control_selected_block is not None:
                     control_selected_block.set_position((control_selected_block.x + 64, control_selected_block.y))
                     do_object_moved = True
-                if event.key == pygame.K_q and control_selected_block is not None:
+                if (event.key == pygame.K_q or event.key == pygame.K_LEFT) and control_selected_block is not None:
                     control_selected_block.set_position((control_selected_block.x - 64, control_selected_block.y))
                     do_object_moved = True
-                if event.key == pygame.K_z and control_selected_block is not None:
+                if (event.key == pygame.K_z or event.key == pygame.K_UP) and control_selected_block is not None:
                     control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 64))
                     do_object_moved = True
-                if event.key == pygame.K_s and control_selected_block is not None:
+                if (event.key == pygame.K_s or event.key == pygame.K_DOWN) and control_selected_block is not None:
                     control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 64))
                     do_object_moved = True
 
