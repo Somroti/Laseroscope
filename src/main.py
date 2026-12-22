@@ -515,7 +515,8 @@ while running:
                                     b.value = chosen_level.description
 
                 else:
-                    text_entry_selected.add_character(event.unicode)
+                    if len(event.unicode) > 0:
+                        text_entry_selected.add_character(event.unicode)
 
 
         # ---------- Détection des clics ----------
