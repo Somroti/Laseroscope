@@ -107,7 +107,8 @@ def reload_play_editor_menus_ui():
         Button((80, 80), "assets/textures/back_arrow.png", (90, 90), id=-100),
         TextEntryButton((1000, 80), "assets/textures/text_box.png", (900, 60), id=-3, hidden=True),
         TextEntryButton((1000, 750), "assets/textures/text_box.png", (980, 100), id=-4, hidden=True),
-        Button((1250, 900), "assets/textures/red_trash.png", (100, 100), id=-5, hidden=True),  # Supprimer un niveau
+        TextEntryButton((1000, 650), "assets/textures/text_box.png", (300, 50), id=-5, hidden=True),
+        Button((1250, 900), "assets/textures/red_trash.png", (100, 100), id=-6, hidden=True),  # Supprimer un niveau
         Button((300, 100 + 110*(len(screen.created_level_list)+1)), "assets/textures/create_level.png", (100, 100), id=len(screen.created_level_list)+1)
     ]
     text_editor_menu_list = [
@@ -116,6 +117,7 @@ def reload_play_editor_menus_ui():
         Text((520,720), "", 20, text_color, id=-3),
         Text((520,740), "", 20, text_color, id=-4),
         Text((520,760), "", 20, text_color, id=-5),
+        Text((860,635), "", 20, text_color, id=-6, max_length=24),
         Text((150, 70), "Your levels", 50, text_color, id=0)
     ]
 
@@ -289,7 +291,7 @@ def go_back():
             if ui.id == 1:
                 ui.hidden = True
         for b in screen.button_list:
-            if b.id in (-2,-3,-4,-5):
+            if b.id in (-2,-3,-4,-5,-6):
                 b.hidden = True
         for text in screen.text_list:
             match text.id:
@@ -765,6 +767,9 @@ while running:
                         text.update_text(button.value[(-text.id - 2)*80:])
                     else:
                         text.update_text(button.value[(-text.id - 2)*80:(-text.id - 1)*80])
+                if button.id == -5 and text.id == -6:
+                    text.update_text(button.value)
+                    chosen_level.overview_path = "user/screenshots/" + button.value
 
     # -------- Info-bulles bouton --------
 
@@ -971,6 +976,9 @@ while running:
                                     b.value = chosen_level.description
                                 case -5:
                                     b.hidden = False
+                                    b.value = chosen_level.overview_path[17:]
+                                case -6:
+                                    b.hidden = False
                         for text in screen.text_list:
                             if text.id == -1:
                                 text.update_text(chosen_level.name)
@@ -1010,7 +1018,7 @@ while running:
                         button.value = False
                         scroll = 0
 
-                    case -5:
+                    case -6:
                         screen.created_level_list.remove(chosen_level)
                         try:
                             os.remove(chosen_level.path)
