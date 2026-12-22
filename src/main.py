@@ -75,6 +75,9 @@ def reload_play_editor_menus_ui():
     text_play_menu_list = [
         Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
         Text((520,700), "", 20, text_color, id=-2),
+        Text((520,720), "", 20, text_color, id=-3),
+        Text((520,740), "", 20, text_color, id=-4),
+        Text((520,760), "", 20, text_color, id=-5),
         Text((150, 70), "Main levels", 50, text_color, id=0),
         Text((150, 70 + 110*(len(screen.main_level_list)+1)), "Your levels", 50, text_color, id=len(screen.main_level_list)+1)
     ]
@@ -103,12 +106,16 @@ def reload_play_editor_menus_ui():
         Button((1400,900), "assets/textures/checkmark.png", (100,100), id=-2, hidden=True),
         Button((80, 80), "assets/textures/back_arrow.png", (90, 90), id=-100),
         TextEntryButton((1000, 80), "assets/textures/text_box.png", (900, 60), id=-3, hidden=True),
-        Button((1250, 900), "assets/textures/red_trash.png", (100, 100), id=-4, hidden=True),  # Supprimer un niveau
+        TextEntryButton((1000, 750), "assets/textures/text_box.png", (980, 100), id=-4, hidden=True),
+        Button((1250, 900), "assets/textures/red_trash.png", (100, 100), id=-5, hidden=True),  # Supprimer un niveau
         Button((300, 100 + 110*(len(screen.created_level_list)+1)), "assets/textures/create_level.png", (100, 100), id=len(screen.created_level_list)+1)
     ]
     text_editor_menu_list = [
         Text((570,50), "No level selected", 50, text_color, outline=1, id=-1, max_length=28),
         Text((520,700), "", 20, text_color, id=-2),
+        Text((520,720), "", 20, text_color, id=-3),
+        Text((520,740), "", 20, text_color, id=-4),
+        Text((520,760), "", 20, text_color, id=-5),
         Text((150, 70), "Your levels", 50, text_color, id=0)
     ]
 
@@ -282,13 +289,13 @@ def go_back():
             if ui.id == 1:
                 ui.hidden = True
         for b in screen.button_list:
-            if b.id in (-2,-3,-4):
+            if b.id in (-2,-3,-4,-5):
                 b.hidden = True
         for text in screen.text_list:
             match text.id:
                 case -1:
                     text.update_text("No level selected")
-                case -2:
+                case -2|-3|-4|-5:
                     text.update_text("")
         chosen_level = None
 
@@ -503,10 +510,10 @@ while running:
                                 case -3:
                                     b.hidden = False
                                     b.value = chosen_level.name
-                        for text in screen.text_list:
-                            match text.id:
-                                case -2:
-                                    text.update_text(chosen_level.description)
+                                case -4:
+                                    b.hidden = False
+                                    b.value = chosen_level.description
+
                 else:
                     text_entry_selected.add_character(event.unicode)
 
@@ -751,6 +758,12 @@ while running:
                 if button.id == -3 and text.id == -1:
                     text.update_text(button.value)
                     chosen_level.name = button.value
+                if button.id == -4 and text.id in (-2,-3,-4,-5):
+                    chosen_level.description = button.value
+                    if len(button.value) < (-text.id - 1)*80:
+                        text.update_text(button.value[(-text.id - 2)*80:])
+                    else:
+                        text.update_text(button.value[(-text.id - 2)*80:(-text.id - 1)*80])
 
     # -------- Info-bulles bouton --------
 
@@ -954,10 +967,17 @@ while running:
                                     b.value = chosen_level.name
                                 case -4:
                                     b.hidden = False
+                                    b.value = chosen_level.description
+                                case -5:
+                                    b.hidden = False
                         for text in screen.text_list:
-                            match text.id:
-                                case -2:
-                                    text.update_text(chosen_level.description)
+                            if text.id == -1:
+                                text.update_text(chosen_level.name)
+                            if text.id in (-2,-3,-4,-5):
+                                if len(chosen_level.description) < (-text.id - 1)*80:
+                                    text.update_text(chosen_level.description[(-text.id - 2)*80:])
+                                else:
+                                    text.update_text(chosen_level.description[(-text.id - 2)*80:(-text.id - 1)*80])
                         screen.update_zone_surfaces()
                     case -1:
                         if button.mouse_on and left_pressed:
@@ -974,7 +994,7 @@ while running:
                             match text.id:
                                 case -1:
                                     text.update_text("No level selected")
-                                case -2:
+                                case -2|-3|-4|-5:
                                     text.update_text("")
                         if screen.current_screen == "play_menu":
                             screen.change_current_screen("play", [], [], [], chosen_level)
@@ -989,7 +1009,7 @@ while running:
                         button.value = False
                         scroll = 0
 
-                    case -4:
+                    case -5:
                         screen.created_level_list.remove(chosen_level)
                         try:
                             os.remove(chosen_level.path)
