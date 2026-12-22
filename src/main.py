@@ -504,7 +504,11 @@ while running:
                         for ui in screen.ui_list:
                             if ui.id == 1:
                                 ui.hidden = False
-                                ui.set_image(chosen_level.overview_path)
+                                try:
+                                    ui.set_image(chosen_level.overview_path)
+                                except FileNotFoundError:
+                                    chosen_level.overview_path = "user/screenshots/default.png"
+                                    ui.set_image(chosen_level.overview_path)
                         for b in screen.button_list:
                             match b.id:
                                 case -2:
@@ -963,7 +967,11 @@ while running:
                         for ui in screen.ui_list:
                             if ui.id == 1:
                                 ui.hidden = False
-                                ui.set_image(chosen_level.overview_path)
+                                try:
+                                    ui.set_image(chosen_level.overview_path)
+                                except FileNotFoundError:
+                                    chosen_level.overview_path = "user/screenshots/default.png"
+                                    ui.set_image(chosen_level.overview_path)
                         for b in screen.button_list:
                             match b.id:
                                 case -2:
