@@ -4,6 +4,7 @@
 import json
 from importlib import util
 import os
+from xmlrpc.client import FastMarshaller
 import pygame
 
 from objects.block_types import *
@@ -12,6 +13,7 @@ from objects.sound import Sound
 from objects.laser import Laser
 from objects.misc import Color, screen, to_absolute_path
 from objects.level import Level, Room
+from objects.guy import Guy
 
 # Initialisation pygame
 pygame.init()
@@ -217,6 +219,7 @@ screen.ui_list = ui_main_menu_list
 screen.button_list = button_main_menu_list
 
 screen.overlay = Overlay((0,0), 0, (1,1))
+screen.guy = Guy((1418, 800),(309,400))
 
 # Initialisation des variables
 control_selected_block = None
@@ -235,6 +238,7 @@ placing_help = False # Aide pour placer des blocs précisément
 rotation_speed = 5
 skip_drag_button = False
 chosen_level = None
+can_user_interact = True
 
 left_pressed = False
 right_pressed = False
@@ -321,6 +325,9 @@ while running:
     # Delta time en secondes (aled c de la physique)
     dt = clock.tick(max_fps) / 1000.0
 
+    # Actualise l'horloge de guy
+    screen.guy.update_clock()
+
     frame_counter += 1 # frame counter entre 1 et 10 pour le FPS counter
     if frame_counter > 10:
         frame_counter = 0
@@ -339,213 +346,226 @@ while running:
         # ---------- Détections des touches ----------
         if not text_entry_selected:
             if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_1:
-                    music1.play(10)
-                if event.key == pygame.K_2:
-                    music1.stop()
-                if event.key == pygame.K_3:
-                    music2.play()
-                if event.key == pygame.K_4:
-                    music2.stop()
-
-                # Translater un bloc (control)
-                if (event.key == pygame.K_d or event.key == pygame.K_RIGHT) and control_selected_block is not None:
-                    control_selected_block.set_position((control_selected_block.x + 64, control_selected_block.y))
-                    do_object_moved = True
-                if (event.key == pygame.K_q or event.key == pygame.K_LEFT) and control_selected_block is not None:
-                    control_selected_block.set_position((control_selected_block.x - 64, control_selected_block.y))
-                    do_object_moved = True
-                if (event.key == pygame.K_z or event.key == pygame.K_UP) and control_selected_block is not None:
-                    control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 64))
-                    do_object_moved = True
-                if (event.key == pygame.K_s or event.key == pygame.K_DOWN) and control_selected_block is not None:
-                    control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 64))
-                    do_object_moved = True
-
-                # Tourner un bloc (control)
-                if event.key == pygame.K_a and control_selected_block is not None:
-                    control_selected_block.set_direction((control_selected_block.direction + 45))
-                    do_object_moved = True
-                if event.key == pygame.K_e and control_selected_block is not None:
-                    control_selected_block.set_direction((control_selected_block.direction - 45))
-                    do_object_moved = True
-                if event.key == pygame.K_c and control_selected_block is not None:
-                    control_selected_block.set_direction(0)
-                    do_object_moved = True
-
-                # Debug screen
-                if event.key == pygame.K_F3:
-                    show_debug_screen = not show_debug_screen
-
-                # Fullscreen
-                if event.key == pygame.K_F11:
-                    if fullscreen:
-                        fullscreen = False
-                        pygame.display.toggle_fullscreen()
-                        screen.width, screen.height = window_before_fullscreen
-                        screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
-                                                                | pygame.DOUBLEBUF)
+                # ENTRÉE
+                if event.key == pygame.K_RETURN:
+                    if screen.guy.is_speaking:
+                        screen.guy.skip_speaking()
                     else:
-                        fullscreen = True
-                        window_before_fullscreen = (screen.width, screen.height)
-                        desktop_size = pygame.display.get_desktop_sizes()[0]
-                        screen.width, screen.height = desktop_size[0], desktop_size[1]
-                        screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
-                                                                | pygame.DOUBLEBUF)
-                        pygame.display.toggle_fullscreen()
-                    screen.update_zone_surfaces()
-                
-                # Aligner
-                if event.key == pygame.K_SPACE: # Aide pour placer des blocs toggle
-                    placing_help = not placing_help
-                
-                # Faire disparaître l'UI build_mode
-                if screen.current_screen == "editor":
-                    if event.key == pygame.K_F1:
-                        f1_activated = not f1_activated
-                        if not f1_activated:
-                            for ui in screen.ui_list:
-                                if ui.id == 1:
-                                    ui.hidden = True
-                            for button in screen.button_list:
-                                if 1 <= button.id <= 50:
-                                    button.hidden = True
-                            for text in screen.text_list:
-                                if text.id == 1:
-                                    text.hidden = True
-                        else:
-                            for ui in screen.ui_list:
-                                if ui.id == 1:
-                                    ui.hidden = False
-                            for button in screen.button_list:
-                                if 1 <= button.id <= 50:
-                                    button.hidden = False
-                            for text in screen.text_list:
-                                if text.id == 1:
-                                    text.hidden = False
+                        can_user_interact = True
+                        screen.guy.pass_to_next_speaking()
 
-                # Afficher la grille
-                if screen.current_screen == "editor":
-                    if event.key == pygame.K_LALT:
-                        grid_visible = not grid_visible
+            if can_user_interact:
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_1:
+                        music1.play(10)
+                    if event.key == pygame.K_2:
+                        music1.stop()
+                    if event.key == pygame.K_3:
+                        music2.play()
+                    if event.key == pygame.K_4:
+                        music2.stop()
+                    if event.key == pygame.K_5:
+                        can_user_interact = False
+                        screen.guy.say("Salut toi ^^", state="horror")
 
-                # ECHAP
-                if event.key == pygame.K_ESCAPE:
-                    go_back()
-
-                # Changer de mode
-                # Control : 0, Drag : 1, Build : 2
-                if screen.current_screen == "editor":
-                    if event.key == pygame.K_LSHIFT:
-                        mode += 1
-                        if mode == 3:
-                            mode = 0
-                        if mode != 0:
-                            control_selected_block = None
-                        # Changer la texture
-                        for button in screen.button_list:
-                            if button.id == 2:
-                                match mode:
-                                    case 0:
-                                        button.set_image("assets/textures/control_mode.png")
-                                    case 1:
-                                        button.set_image("assets/textures/drag_mode.png")
-                                    case 2:
-                                        button.set_image("assets/textures/build_mode.png")
-
-                # SUPPR
-                if event.key == pygame.K_DELETE:
-                    # Supprimer un bloc
-                    if screen.current_screen == "editor" and control_selected_block is not None:
-                        screen.block_list.remove(control_selected_block)
-                        control_selected_block = None
+                    # Translater un bloc (control)
+                    if (event.key == pygame.K_d or event.key == pygame.K_RIGHT) and control_selected_block is not None:
+                        control_selected_block.set_position((control_selected_block.x + 64, control_selected_block.y))
+                        do_object_moved = True
+                    if (event.key == pygame.K_q or event.key == pygame.K_LEFT) and control_selected_block is not None:
+                        control_selected_block.set_position((control_selected_block.x - 64, control_selected_block.y))
+                        do_object_moved = True
+                    if (event.key == pygame.K_z or event.key == pygame.K_UP) and control_selected_block is not None:
+                        control_selected_block.set_position((control_selected_block.x, control_selected_block.y - 64))
+                        do_object_moved = True
+                    if (event.key == pygame.K_s or event.key == pygame.K_DOWN) and control_selected_block is not None:
+                        control_selected_block.set_position((control_selected_block.x, control_selected_block.y + 64))
                         do_object_moved = True
 
-                    # Supprimer un niveau
-                    elif screen.current_screen == "editor_menu" and chosen_level is not None:
-                        screen.created_level_list.remove(chosen_level)
-                        try:
-                            os.remove(chosen_level.path)
-                        except FileNotFoundError:
-                            print("Fichier introuvable")
-                        chosen_level = None
-                        reload_play_editor_menus_ui()
-                        screen.button_list = button_editor_menu_list
-                        screen.ui_list= ui_editor_menu_list
-                        screen.text_list = text_editor_menu_list
+                    # Tourner un bloc (control)
+                    if event.key == pygame.K_a and control_selected_block is not None:
+                        control_selected_block.set_direction((control_selected_block.direction + 45))
+                        do_object_moved = True
+                    if event.key == pygame.K_e and control_selected_block is not None:
+                        control_selected_block.set_direction((control_selected_block.direction - 45))
+                        do_object_moved = True
+                    if event.key == pygame.K_c and control_selected_block is not None:
+                        control_selected_block.set_direction(0)
+                        do_object_moved = True
 
-            
-            # Gérer la vitesse de rotation drag
-            if screen.current_screen == "editor" or "play":
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_LCTRL:
-                        rotation_speed = 1
-                if event.type == pygame.KEYUP:
-                    if event.key == pygame.K_LCTRL:
-                        rotation_speed = 5
+                    # Debug screen
+                    if event.key == pygame.K_F3:
+                        show_debug_screen = not show_debug_screen
 
-        # ---------- Entrée de texte de TextEntryButton ----------
-        if text_entry_selected is not None:
-            if not text_entry_selected.selected:
-                text_entry_selected = None
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_BACKSPACE:
-                    text_entry_selected.add_character("")
-                elif event.key in (pygame.K_RETURN, pygame.K_ESCAPE):
-                    text_entry_selected.click_changed(None) # Désélectionne
+                    # Fullscreen
+                    if event.key == pygame.K_F11:
+                        if fullscreen:
+                            fullscreen = False
+                            pygame.display.toggle_fullscreen()
+                            screen.width, screen.height = window_before_fullscreen
+                            screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                                                    | pygame.DOUBLEBUF)
+                        else:
+                            fullscreen = True
+                            window_before_fullscreen = (screen.width, screen.height)
+                            desktop_size = pygame.display.get_desktop_sizes()[0]
+                            screen.width, screen.height = desktop_size[0], desktop_size[1]
+                            screen.window = pygame.display.set_mode((screen.width, screen.height), pygame.RESIZABLE
+                                                                    | pygame.DOUBLEBUF)
+                            pygame.display.toggle_fullscreen()
+                        screen.update_zone_surfaces()
+                    
+                    # Aligner
+                    if event.key == pygame.K_SPACE: # Aide pour placer des blocs toggle
+                        placing_help = not placing_help
+                    
+                    # Faire disparaître l'UI build_mode
+                    if screen.current_screen == "editor":
+                        if event.key == pygame.K_F1:
+                            f1_activated = not f1_activated
+                            if not f1_activated:
+                                for ui in screen.ui_list:
+                                    if ui.id == 1:
+                                        ui.hidden = True
+                                for button in screen.button_list:
+                                    if 1 <= button.id <= 50:
+                                        button.hidden = True
+                                for text in screen.text_list:
+                                    if text.id == 1:
+                                        text.hidden = True
+                            else:
+                                for ui in screen.ui_list:
+                                    if ui.id == 1:
+                                        ui.hidden = False
+                                for button in screen.button_list:
+                                    if 1 <= button.id <= 50:
+                                        button.hidden = False
+                                for text in screen.text_list:
+                                    if text.id == 1:
+                                        text.hidden = False
 
-                    if screen.current_screen == "editor_menu":
-                        chosen_level.save()
-                        reload_play_editor_menus_ui()
-                        screen.button_list = button_editor_menu_list
-                        screen.ui_list= ui_editor_menu_list
-                        screen.text_list = text_editor_menu_list
+                    # Afficher la grille
+                    if screen.current_screen == "editor":
+                        if event.key == pygame.K_LALT:
+                            grid_visible = not grid_visible
 
-                        for ui in screen.ui_list:
-                            if ui.id == 1:
-                                ui.hidden = False
-                                try:
-                                    ui.set_image(chosen_level.overview_path)
-                                except FileNotFoundError:
-                                    chosen_level.overview_path = "user/screenshots/default.png"
-                                    ui.set_image(chosen_level.overview_path)
-                        for b in screen.button_list:
-                            match b.id:
-                                case -2:
-                                    b.hidden = False
-                                case -3:
-                                    b.hidden = False
-                                    b.value = chosen_level.name
-                                case -4:
-                                    b.hidden = False
-                                    b.value = chosen_level.description
+                    # ECHAP
+                    if event.key == pygame.K_ESCAPE:
+                        go_back()
 
-                else:
-                    if len(event.unicode) > 0:
-                        text_entry_selected.add_character(event.unicode)
+                    # Changer de mode
+                    # Control : 0, Drag : 1, Build : 2
+                    if screen.current_screen == "editor":
+                        if event.key == pygame.K_LSHIFT:
+                            mode += 1
+                            if mode == 3:
+                                mode = 0
+                            if mode != 0:
+                                control_selected_block = None
+                            # Changer la texture
+                            for button in screen.button_list:
+                                if button.id == 2:
+                                    match mode:
+                                        case 0:
+                                            button.set_image("assets/textures/control_mode.png")
+                                        case 1:
+                                            button.set_image("assets/textures/drag_mode.png")
+                                        case 2:
+                                            button.set_image("assets/textures/build_mode.png")
+
+                    # SUPPR
+                    if event.key == pygame.K_DELETE:
+                        # Supprimer un bloc
+                        if screen.current_screen == "editor" and control_selected_block is not None:
+                            screen.block_list.remove(control_selected_block)
+                            control_selected_block = None
+                            do_object_moved = True
+
+                        # Supprimer un niveau
+                        elif screen.current_screen == "editor_menu" and chosen_level is not None:
+                            screen.created_level_list.remove(chosen_level)
+                            try:
+                                os.remove(chosen_level.path)
+                            except FileNotFoundError:
+                                print("Fichier introuvable")
+                            chosen_level = None
+                            reload_play_editor_menus_ui()
+                            screen.button_list = button_editor_menu_list
+                            screen.ui_list= ui_editor_menu_list
+                            screen.text_list = text_editor_menu_list
+
+                
+                # Gérer la vitesse de rotation drag
+                if screen.current_screen == "editor" or "play":
+                    if event.type == pygame.KEYDOWN:
+                        if event.key == pygame.K_LCTRL:
+                            rotation_speed = 1
+                    if event.type == pygame.KEYUP:
+                        if event.key == pygame.K_LCTRL:
+                            rotation_speed = 5
+
+                # ---------- Entrée de texte de TextEntryButton ----------
+                if text_entry_selected is not None:
+                    if not text_entry_selected.selected:
+                        text_entry_selected = None
+                    elif event.type == pygame.KEYDOWN:
+                        if event.key == pygame.K_BACKSPACE:
+                            text_entry_selected.add_character("")
+                        elif event.key in (pygame.K_RETURN, pygame.K_ESCAPE):
+                            text_entry_selected.click_changed(None) # Désélectionne
+
+                            if screen.current_screen == "editor_menu":
+                                chosen_level.save()
+                                reload_play_editor_menus_ui()
+                                screen.button_list = button_editor_menu_list
+                                screen.ui_list= ui_editor_menu_list
+                                screen.text_list = text_editor_menu_list
+
+                                for ui in screen.ui_list:
+                                    if ui.id == 1:
+                                        ui.hidden = False
+                                        try:
+                                            ui.set_image(chosen_level.overview_path)
+                                        except FileNotFoundError:
+                                            chosen_level.overview_path = "user/screenshots/default.png"
+                                            ui.set_image(chosen_level.overview_path)
+                                for b in screen.button_list:
+                                    match b.id:
+                                        case -2:
+                                            b.hidden = False
+                                        case -3:
+                                            b.hidden = False
+                                            b.value = chosen_level.name
+                                        case -4:
+                                            b.hidden = False
+                                            b.value = chosen_level.description
+
+                        else:
+                            if len(event.unicode) > 0:
+                                text_entry_selected.add_character(event.unicode)
 
 
-        # ---------- Détection des clics ----------
+                # ---------- Détection des clics ----------
 
-        # Clic tenu
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == pygame.BUTTON_LEFT:
-                left_pressed = True
-                drag_selected_block = None
-            if event.button == pygame.BUTTON_RIGHT:
-                right_pressed = True
-                drag_selected_block = None
+                # Clic tenu
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == pygame.BUTTON_LEFT:
+                        left_pressed = True
+                        drag_selected_block = None
+                    if event.button == pygame.BUTTON_RIGHT:
+                        right_pressed = True
+                        drag_selected_block = None
 
-        # Clic relâché
-        if event.type == pygame.MOUSEBUTTONUP:
-            if event.button == pygame.BUTTON_LEFT:
-                left_pressed = False
-            if event.button == pygame.BUTTON_RIGHT:
-                right_pressed = False
+                # Clic relâché
+                if event.type == pygame.MOUSEBUTTONUP:
+                    if event.button == pygame.BUTTON_LEFT:
+                        left_pressed = False
+                    if event.button == pygame.BUTTON_RIGHT:
+                        right_pressed = False
 
-        # Molette
-        if event.type == pygame.MOUSEWHEEL:
-            wheel = event.y
+                # Molette
+                if event.type == pygame.MOUSEWHEEL:
+                    wheel = event.y
 
 
     # ********** INTERACTIONS ÉDITEUR **********
@@ -1159,20 +1179,19 @@ while running:
 
     # UI, puis boutons, puis texte, puis texte de debug, puis bordures
     draw_list = []
-    temp_draw_list = screen.ui_list[:] + screen.button_list[:] + screen.text_list[:]
-    
+    temp_draw_list = screen.ui_list[:] + screen.button_list[:] + screen.text_list[:] + [screen.guy]
+
     min = 0
     for element in temp_draw_list:
-        if element.priority < min:
-            min = element.priority
+        if element.layer < min:
+            min = element.layer
 
     while len(temp_draw_list) != 0:
         for element in temp_draw_list[:]:
-            if element.priority == min:
+            if element.layer == min:
                 draw_list.append(element)
                 temp_draw_list.remove(element)
         min += 1
- 
 
     for element in draw_list:
         if not element.hidden:

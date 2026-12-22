@@ -14,7 +14,7 @@ class UI(Block):
         self.sidecd.ignore = True
         self.sideda.ignore = True
         self.id = id
-        self.priority = layer
+        self.layer = layer
 
         self.hidden = hidden
 
@@ -30,7 +30,7 @@ class Button(Block):
         self.sideda.ignore = True
         self.id = id
         self.name = name
-        self.priority = layer
+        self.layer = layer
 
         self.value = False
         self.hidden = hidden
@@ -51,7 +51,7 @@ class ToggleButton(Button):
     """ Bouton poussoir """
     def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, layer:int=0) -> None:
         super().__init__(coord, texture_path, size, id, hidden)
-        self.priority = layer
+        self.layer = layer
 
         self.was_clicked = False
 
@@ -65,7 +65,7 @@ class ToggleButton(Button):
 class DraggableButton(Button):
     def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, line: tuple[float,float], id=0, hidden=False, layer:int=0) -> None:
         super().__init__(coord, texture_path, size, id, hidden)
-        self.priority = layer
+        self.layer = layer
         self.line = Line(None, None, True) # Line initialisée aléatoirement, pour ensuite appeler la méthode set_equation_from_points()
         self.line.set_equation_from_points(Point(self.x, line[0]), Point(self.x, line[1]), True)
         self.value = (self.y - self.line.start.y) / self.line.end.y
@@ -83,7 +83,7 @@ class TextEntryButton(Button):
     """ Entrée de texte """
     def __init__(self, coord: tuple[float,float], texture_path: str, size: tuple, id=0, hidden=False, layer:int=0) -> None:
         super().__init__(coord, texture_path, size, id, hidden)
-        self.priority = layer
+        self.layer = layer
 
         self.was_clicked = False
         self.selected = False
@@ -120,7 +120,7 @@ class Text:
         self.id = id
         self.hidden = hidden
         self.max_length = max_length
-        self.priority = layer
+        self.layer = layer
 
         self.size = size
         self.actual_size = size

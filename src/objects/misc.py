@@ -105,6 +105,7 @@ class Screen:
         self.text_list = []
         self.activated_trigger_list = [0] # Trigger 0 = TOUJOURS ACTIVÉ
         self.overlay = None
+        self.guy = None
 
         self.main_level_list = []
         self.created_level_list = []
@@ -207,6 +208,7 @@ class Screen:
         for text in self.text_list:
             text.update_surface()
         self.overlay.update_surface()
+        self.guy.update_surface()
 
     def change_current_screen(self, new_screen: str, new_ui_list: list[UI],
                             new_button_list: list[Button], new_text_list: list[Text]|None = None, new_level: Level | None = None, new_background_path:str|None=None) -> None:

@@ -2,7 +2,6 @@
 import json
 from objects.block_types import *
 from objects.block import Block
-from objects.button import UI
 from objects.misc import to_absolute_path, Color
 
 class Room:
