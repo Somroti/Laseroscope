@@ -351,8 +351,8 @@ while running:
                     if screen.guy.is_speaking:
                         screen.guy.skip_speaking()
                     else:
-                        can_user_interact = True
-                        screen.guy.pass_to_next_speaking()
+                        if not screen.guy.pass_to_next_speaking():
+                            can_user_interact = True
 
             if can_user_interact:
                 if event.type == pygame.KEYDOWN:
@@ -365,8 +365,9 @@ while running:
                     if event.key == pygame.K_4:
                         music2.stop()
                     if event.key == pygame.K_5:
+                        screen.guy.add_to_queue("Salut toi ^^", state="normal")
+                        screen.guy.add_to_queue("Salut toi ^^", state="horror")
                         can_user_interact = False
-                        screen.guy.say("Salut toi ^^", state="horror")
 
                     # Translater un bloc (control)
                     if (event.key == pygame.K_d or event.key == pygame.K_RIGHT) and control_selected_block is not None:

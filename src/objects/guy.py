@@ -25,8 +25,9 @@ class Guy(UI):
         super().__init__(coord, "assets/textures/guy.png", size)
 
         self.layer = 1000
-        self.hidden = False
+        self.hidden = True
         self.is_speaking = False
+        self.was_speaking = False
         self.speaking_left = ""
         self.speaking_time_left = 0
         self.actual_line = 0
@@ -63,11 +64,20 @@ class Guy(UI):
     def add_to_queue(self, text: str, color: ColorLike = "black", state: str = "normal") -> None:
         """ Ajoute des paroles à la queue de dialogue """
         self.queue.append({"text": text, "color": color, "state": state})
+        if not self.was_speaking:
+            text = self.queue[0]["text"]
+            color = self.queue[0]["color"]
+            state = self.queue[0]["state"]
+            self.queue = self.queue[1:]
+            self.say(text, color, state)
+            
 
     def say(self, text: str, color: ColorLike = "black", state: str = "normal") -> None:
         """ Le perso parle """
         self.state = state
+        self.hidden = False
         self.is_speaking = True
+        self.was_speaking = True
         self.speaking_left = text
         self.speaking_time_left = len(text) * 5
         self.actual_line = 0
@@ -77,9 +87,11 @@ class Guy(UI):
         for t in screen.text_list:
             if t.id in range(1000,1007):
                 text_number += 1
+                t.hidden = False
                 t.update_text("")
         for ui in screen.ui_list:
             if ui.id == 1000:
+                ui.hidden = False
                 do_ui_exist = True
 
         while text_number != 7:
@@ -100,21 +112,25 @@ class Guy(UI):
                     if len(t.text) + 1 > 30:
                         self.actual_line += 1
 
-    def pass_to_next_speaking(self) -> None:
+    def pass_to_next_speaking(self) -> bool:
         """ Passe aux prochaines paroles si elles existent"""
         if len(self.queue) != 0:
             text = self.queue[0]["text"]
             color = self.queue[0]["color"]
             state = self.queue[0]["state"]
+            self.queue = self.queue[1:]
             self.say(text, color, state)
-        else:
-            self.hidden = True
-            for ui in screen.ui_list:
-                if ui.id == 1000:
-                    ui.hidden = True
-            for t in screen.text_list:
-                if t.id in range(1000,1007):
-                    t.hidden = True
+            return True
+
+        self.hidden = True
+        for ui in screen.ui_list:
+            if ui.id == 1000:
+                ui.hidden = True
+        for t in screen.text_list:
+            if t.id in range(1000,1007):
+                t.hidden = True
+        self.was_speaking = False
+        return False
 
 
     def draw(self) -> None:
