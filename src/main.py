@@ -368,11 +368,11 @@ while running:
                         screen.guy.add_to_queue("Salut toi ^^", state="normal")
                         screen.guy.add_to_queue("Je sais où tu habites JE SAIS OÙ TU HABITES", state="horror")
                         screen.guy.add_to_queue("JE SAIS OÙ TU HABITES !!!!", "red", state="horror")
-                        screen.guy.add_to_queue("JE...", "red", state="horror")
-                        screen.guy.add_to_queue("...SAIS...", "red", state="horror")
-                        screen.guy.add_to_queue("...OÙ...", "red", state="horror")
-                        screen.guy.add_to_queue("...TU...", "red", state="horror")
-                        screen.guy.add_to_queue("...HABITES !", "red", state="horror")
+                        screen.guy.add_to_queue("JE...", "red", state="horror", font="assets/fonts/blood.ttf")
+                        screen.guy.add_to_queue("...SAIS...", "red", state="horror", font="assets/fonts/blood.ttf")
+                        screen.guy.add_to_queue("...OÙ...", "red", state="horror", font="assets/fonts/blood.ttf")
+                        screen.guy.add_to_queue("...TU...", "red", state="horror", font="assets/fonts/blood.ttf")
+                        screen.guy.add_to_queue("...HABITES !", "red", state="horror", font="assets/fonts/blood.ttf")
                         can_user_interact = False
 
                     # Translater un bloc (control)
