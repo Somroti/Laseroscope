@@ -511,47 +511,6 @@ while running:
                         if event.key == pygame.K_LCTRL:
                             rotation_speed = 5
 
-                # ---------- Entrée de texte de TextEntryButton ----------
-                if text_entry_selected is not None:
-                    if not text_entry_selected.selected:
-                        text_entry_selected = None
-                    elif event.type == pygame.KEYDOWN:
-                        if event.key == pygame.K_BACKSPACE:
-                            text_entry_selected.add_character("")
-                        elif event.key in (pygame.K_RETURN, pygame.K_ESCAPE):
-                            text_entry_selected.click_changed(None) # Désélectionne
-
-                            if screen.current_screen == "editor_menu":
-                                chosen_level.save()
-                                reload_play_editor_menus_ui()
-                                screen.button_list = button_editor_menu_list
-                                screen.ui_list= ui_editor_menu_list
-                                screen.text_list = text_editor_menu_list
-
-                                for ui in screen.ui_list:
-                                    if ui.id == 1:
-                                        ui.hidden = False
-                                        try:
-                                            ui.set_image(chosen_level.overview_path)
-                                        except FileNotFoundError:
-                                            chosen_level.overview_path = "user/screenshots/default.png"
-                                            ui.set_image(chosen_level.overview_path)
-                                for b in screen.button_list:
-                                    match b.id:
-                                        case -2:
-                                            b.hidden = False
-                                        case -3:
-                                            b.hidden = False
-                                            b.value = chosen_level.name
-                                        case -4:
-                                            b.hidden = False
-                                            b.value = chosen_level.description
-
-                        else:
-                            if len(event.unicode) > 0:
-                                text_entry_selected.add_character(event.unicode)
-
-
                 # ---------- Détection des clics ----------
 
                 # Clic tenu
@@ -573,6 +532,46 @@ while running:
                 # Molette
                 if event.type == pygame.MOUSEWHEEL:
                     wheel = event.y
+
+        # ---------- Entrée de texte de TextEntryButton ----------
+        if text_entry_selected is not None:
+            if not text_entry_selected.selected:
+                text_entry_selected = None
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_BACKSPACE:
+                    text_entry_selected.add_character("")
+                elif event.key in (pygame.K_RETURN, pygame.K_ESCAPE):
+                    text_entry_selected.click_changed(None) # Désélectionne
+
+                    if screen.current_screen == "editor_menu":
+                        chosen_level.save()
+                        reload_play_editor_menus_ui()
+                        screen.button_list = button_editor_menu_list
+                        screen.ui_list= ui_editor_menu_list
+                        screen.text_list = text_editor_menu_list
+
+                        for ui in screen.ui_list:
+                            if ui.id == 1:
+                                ui.hidden = False
+                                try:
+                                    ui.set_image(chosen_level.overview_path)
+                                except FileNotFoundError:
+                                    chosen_level.overview_path = "user/screenshots/default.png"
+                                    ui.set_image(chosen_level.overview_path)
+                        for b in screen.button_list:
+                            match b.id:
+                                case -2:
+                                    b.hidden = False
+                                case -3:
+                                    b.hidden = False
+                                    b.value = chosen_level.name
+                                case -4:
+                                    b.hidden = False
+                                    b.value = chosen_level.description
+
+                else:
+                    if len(event.unicode) > 0:
+                        text_entry_selected.add_character(event.unicode)
 
 
     # ********** INTERACTIONS ÉDITEUR **********
