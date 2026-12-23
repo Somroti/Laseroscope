@@ -2,7 +2,7 @@
 
 from pygame.image import load
 from pygame.transform import flip
-from pygame.typing import ColorLike
+from pygame.typing import ColorLike, FileLike
 from objects.misc import to_absolute_path, screen
 from objects.button import UI, Text
 
@@ -61,18 +61,15 @@ class Guy(UI):
         for state, image in self.images.items():
             self.surfaces[state] = screen.get_surface((self.a, self.b), image, self.direction, antialiasing=self.antialiased)
 
-    def add_to_queue(self, text: str, color: ColorLike = "black", state: str = "normal") -> None:
+    def add_to_queue(self, text: str, color: ColorLike = "black", state: str = "normal", font: FileLike = "assets/fonts/JetBrainsMono-Regular.ttf") -> None:
         """ Ajoute des paroles à la queue de dialogue """
-        self.queue.append({"text": text, "color": color, "state": state})
         if not self.was_speaking:
-            text = self.queue[0]["text"]
-            color = self.queue[0]["color"]
-            state = self.queue[0]["state"]
-            self.queue = self.queue[1:]
-            self.say(text, color, state)
+            self.say(text, color, state, font)
+        else:
+            self.queue.append({"text": text, "color": color, "state": state, "font": font})
             
 
-    def say(self, text: str, color: ColorLike = "black", state: str = "normal") -> None:
+    def say(self, text: str, color: ColorLike = "black", state: str = "normal", font: FileLike = "assets/fonts/JetBrainsMono-Regular.ttf") -> None:
         """ Le perso parle """
         self.state = state
         self.hidden = False
@@ -88,14 +85,14 @@ class Guy(UI):
             if t.id in range(1000,1007):
                 text_number += 1
                 t.hidden = False
-                t.update_text("")
+                t.update_text("", color, new_font = font)
         for ui in screen.ui_list:
             if ui.id == 1000:
                 ui.hidden = False
                 do_ui_exist = True
 
         while text_number != 7:
-            screen.text_list.append(Text((1238,860+((text_number-1)*20)), "", 20, color, id=1000+text_number, layer=1001))
+            screen.text_list.append(Text((1238,860+((text_number-1)*20)), "", 20, color, id=1000+text_number, font_path=font, layer=1001))
             text_number += 1
         if not do_ui_exist:
             screen.ui_list.append(UI((self.x, self.y + (self.a / 2.35)), "assets/textures/image.png", (400, 200), id=1000, layer=1001))
@@ -118,8 +115,9 @@ class Guy(UI):
             text = self.queue[0]["text"]
             color = self.queue[0]["color"]
             state = self.queue[0]["state"]
+            font = self.queue[0]["font"]
             self.queue = self.queue[1:]
-            self.say(text, color, state)
+            self.say(text, color, state, font)
             return True
 
         self.hidden = True
