@@ -279,6 +279,15 @@ class Block:
                     if button_value != "":
                         self.line = Line(None, None, True)
                         self.line.set_equation_from_direction_and_point(float(button_value), Point(self.x, self.y))
+                        start = 0
+                        end = 1618
+
+                        if self.line.slope is not None:
+                            self.line.start = Point(start, start*self.line.slope+self.line.y_intercept)
+                            self.line.end = Point(end, end*self.line.slope+self.line.y_intercept)
+                        else:
+                            self.line.start = Point(self.line.y_intercept, start)
+                            self.line.end = Point(self.line.y_intercept, end)
                     else:
                         self.line = None
                 case 135:

@@ -355,7 +355,8 @@ while running:
                         if not screen.guy.pass_to_next_speaking():
                             can_user_interact = True
 
-            if can_user_interact:
+        if can_user_interact:
+            if not text_entry_selected:
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_1:
                         music1.play(10)
@@ -512,27 +513,27 @@ while running:
                         if event.key == pygame.K_LCTRL:
                             rotation_speed = 5
 
-                # ---------- Détection des clics ----------
+            # ---------- Détection des clics ----------
 
-                # Clic tenu
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    if event.button == pygame.BUTTON_LEFT:
-                        left_pressed = True
-                        drag_selected_block = None
-                    if event.button == pygame.BUTTON_RIGHT:
-                        right_pressed = True
-                        drag_selected_block = None
+            # Clic tenu
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == pygame.BUTTON_LEFT:
+                    left_pressed = True
+                    drag_selected_block = None
+                if event.button == pygame.BUTTON_RIGHT:
+                    right_pressed = True
+                    drag_selected_block = None
 
-                # Clic relâché
-                if event.type == pygame.MOUSEBUTTONUP:
-                    if event.button == pygame.BUTTON_LEFT:
-                        left_pressed = False
-                    if event.button == pygame.BUTTON_RIGHT:
-                        right_pressed = False
+            # Clic relâché
+            if event.type == pygame.MOUSEBUTTONUP:
+                if event.button == pygame.BUTTON_LEFT:
+                    left_pressed = False
+                if event.button == pygame.BUTTON_RIGHT:
+                    right_pressed = False
 
-                # Molette
-                if event.type == pygame.MOUSEWHEEL:
-                    wheel = event.y
+            # Molette
+            if event.type == pygame.MOUSEWHEEL:
+                wheel = event.y
 
         # ---------- Entrée de texte de TextEntryButton ----------
         if text_entry_selected is not None:
