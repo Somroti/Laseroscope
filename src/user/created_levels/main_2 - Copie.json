@@ -11,7 +11,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 0.0,
@@ -19,7 +20,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 139.34,
@@ -29,7 +31,8 @@
                     "can_be_rotated": false,
                     "color": "BLUE",
                     "trigger_id": 0,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1041.11,
@@ -37,7 +40,8 @@
                     "direction": 180,
                     "type": "Mirror",
                     "can_be_rotated": true,
-                    "line": 90.0
+                    "line": 90.0,
+                    "interval": "0.0-1618.0"
                 },
                 {
                     "x": 460.28999999999996,
@@ -45,7 +49,8 @@
                     "direction": 138,
                     "type": "Mirror",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 0.0,
@@ -53,7 +58,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 128.0,
@@ -61,7 +67,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 256.0,
@@ -69,7 +76,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 128.0,
@@ -77,7 +85,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 256.0,
@@ -85,7 +94,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 256.0,
@@ -93,7 +103,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 700.0,
@@ -101,7 +112,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 700.0,
@@ -109,7 +121,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1587.0,
@@ -117,7 +130,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1203.0,
@@ -125,7 +139,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 256.0,
@@ -133,7 +148,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 128.0,
@@ -141,7 +157,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 0.0,
@@ -149,7 +166,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 0.0,
@@ -157,7 +175,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 128.0,
@@ -165,7 +184,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 128.0,
@@ -173,7 +193,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 0.0,
@@ -181,7 +202,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 0.0,
@@ -189,7 +211,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1587.0,
@@ -197,7 +220,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1459.0,
@@ -205,7 +229,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1459.0,
@@ -213,7 +238,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1587.0,
@@ -221,7 +247,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1587.0,
@@ -229,7 +256,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1459.0,
@@ -237,7 +265,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1331.0,
@@ -245,7 +274,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 256.0,
@@ -253,7 +283,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 256.0,
@@ -261,7 +292,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 128.0,
@@ -269,7 +301,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1075.0,
@@ -277,7 +310,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1587.0,
@@ -285,7 +319,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1203.0,
@@ -293,7 +328,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1331.0,
@@ -301,7 +337,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1459.0,
@@ -309,7 +346,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1075.0,
@@ -317,7 +355,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1075.0,
@@ -325,7 +364,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1203.0,
@@ -333,7 +373,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1331.0,
@@ -341,7 +382,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1459.0,
@@ -349,7 +391,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1426.55,
@@ -361,7 +404,8 @@
                         140,
                         220
                     ],
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 937.27,
@@ -369,7 +413,8 @@
                     "direction": 40,
                     "type": "Mirror",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 484.92,
@@ -377,7 +422,8 @@
                     "direction": 95,
                     "type": "Mirror",
                     "can_be_rotated": true,
-                    "line": 0.0
+                    "line": 0.0,
+                    "interval": "500.0-800.0"
                 },
                 {
                     "x": 1587.0,
@@ -385,7 +431,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1587.0,
@@ -393,7 +440,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1459.0,
@@ -401,7 +449,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1075.0,
@@ -409,7 +458,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1459.0,
@@ -417,7 +467,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1203.0,
@@ -425,7 +476,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1331.0,
@@ -433,7 +485,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1331.0,
@@ -441,7 +494,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1075.0,
@@ -449,7 +503,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1331.0,
@@ -457,7 +512,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1331.0,
@@ -465,7 +521,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1203.0,
@@ -473,7 +530,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1075.0,
@@ -481,7 +539,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1075.0,
@@ -489,7 +548,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1203.0,
@@ -497,7 +557,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1203.0,
@@ -505,7 +566,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 700.0,
@@ -513,7 +575,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 700.0,
@@ -521,7 +584,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 700.0,
@@ -529,7 +593,8 @@
                     "direction": 0,
                     "type": "PlainBlock",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 }
             ],
             "background_path": "assets/textures/fond.png"

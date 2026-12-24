@@ -13,7 +13,8 @@
                     "can_be_rotated": false,
                     "color": "RED",
                     "trigger_id": 1,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 133.5033112582782,
@@ -23,7 +24,8 @@
                     "can_be_rotated": false,
                     "color": "BLUE",
                     "trigger_id": 2,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 211.08136234626303,
@@ -33,7 +35,8 @@
                     "can_be_rotated": false,
                     "color": "GREEN",
                     "trigger_id": 3,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1341.639545884579,
@@ -43,7 +46,8 @@
                     "can_be_rotated": false,
                     "color": "MAGENTA",
                     "trigger_id": 4,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 809,
@@ -55,7 +59,8 @@
                         600,
                         100
                     ],
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 649,
@@ -67,7 +72,8 @@
                         275,
                         100
                     ],
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 969,
@@ -79,7 +85,8 @@
                         275,
                         100
                     ],
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 809,
@@ -101,7 +108,8 @@
                         9.191e-15
                     ],
                     "blocked_colors": [],
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 809,
@@ -123,7 +131,8 @@
                         1.91e-16
                     ],
                     "blocked_colors": [],
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1495.8495742667928,
@@ -133,7 +142,8 @@
                     "can_be_rotated": false,
                     "color": "ORANGE",
                     "trigger_id": 5,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 1511.7502477700693,
@@ -143,7 +153,8 @@
                     "can_be_rotated": false,
                     "color": "RED",
                     "trigger_id": 0,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 479.77,
@@ -151,7 +162,8 @@
                     "direction": 315,
                     "type": "Mirror",
                     "can_be_rotated": false,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 },
                 {
                     "x": 492.07,
@@ -161,7 +173,8 @@
                     "can_be_rotated": false,
                     "color": "RED",
                     "trigger_id": 0,
-                    "line": null
+                    "line": null,
+                    "interval": null
                 }
             ],
             "background_path": "assets/textures/main_menu_background.png"

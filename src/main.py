@@ -195,7 +195,8 @@ text_editor_list = [
     Text((800, 155), "Position y2:", 34, text_color, id=127, hidden=True, layer=1), # coord2[1]
     Text((800, 205), "Blocked colors:", 34, text_color, id=129, hidden=True, layer=1), # blocked colors
     Text((800, 255), "Can be rotated:", 34, text_color, id=131, hidden=True, layer=1), # can be rotated
-    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True, layer=1),
+    Text((800, 305), "Axis direction:", 34, text_color, id=133, hidden=True, layer=1), # line direction
+    Text((800, 355), "Axis interval:", 34, text_color, id=135, hidden=True, layer=1), # line interval
 ]
 #endregion
 # Logique de création de boutons se répète, donc automatisation :
@@ -301,7 +302,7 @@ def go_back():
             match text.id:
                 case -1:
                     text.update_text("No level selected")
-                case -2|-3|-4|-5:
+                case -2|-3|-4|-5|-6:
                     text.update_text("")
         chosen_level = None
 
@@ -1031,13 +1032,13 @@ while running:
                             if ui.id == 1:
                                 ui.hidden = True
                         for b in screen.button_list:
-                            if b.id in (-2,-3):
+                            if b.id in (-2,-3,-4,-5):
                                 b.hidden = True
                         for text in screen.text_list:
                             match text.id:
                                 case -1:
                                     text.update_text("No level selected")
-                                case -2|-3|-4|-5:
+                                case -2|-3|-4|-5|-6:
                                     text.update_text("")
                         if screen.current_screen == "play_menu":
                             screen.change_current_screen("play", [], [], [], chosen_level)

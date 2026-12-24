@@ -15,7 +15,7 @@ class Block:
     - taille a et b
     """
     def __init__(self, coord: tuple[float,float], direction: float, texture_path: str,
-                 size: tuple, can_be_rotated = False, line_direction: float|None = None, antialiased=True) -> None:
+                 size: tuple, can_be_rotated = False, line_direction: float|None = None, interval: str|None=None, antialiased=True) -> None:
         self.trigger_id = None
         self.color = None
         self.type = None
@@ -32,11 +32,26 @@ class Block:
         self.image = load(to_absolute_path(self.texture_path)).convert_alpha()
         self.antialiased = antialiased
         self.can_be_rotated = can_be_rotated # Décide si l'objet peut être bougé par le joueur ou non
-        if line_direction is not None: # ligne associée au bloc si il peut être modifié
+        if line_direction is not None: # ligne associée au bloc s'il peut être modifié
             self.line = Line(None, None, True)
             self.line.set_equation_from_direction_and_point(float(line_direction), Point(self.x, self.y))
+
+            if interval is not None:
+                start = float(interval[:interval.find("-")])
+                end = float(interval[interval.find("-")+1:])
+            else:
+                start = 0
+                end = 1618
+
+            if self.line.slope is not None:
+                self.line.start = Point(start, start*self.line.slope+self.line.y_intercept)
+                self.line.end = Point(end, end*self.line.slope+self.line.y_intercept)
+            else:
+                self.line.start = Point(self.line.y_intercept, start)
+                self.line.end = Point(self.line.y_intercept, end)
+
         else:
-            self.line = None 
+            self.line = None
         
         self.surface = screen.get_surface((self.a, self.b), self.image, self.direction)
         self.update_surface()
@@ -72,8 +87,16 @@ class Block:
             
         if self.line is not None:
             dict_res["line"] = self.line.direction
+            if self.line.slope is not None:
+                interval = f"{self.line.start.x}-{self.line.end.x}"
+            else:
+                interval = f"{self.line.start.y}-{self.line.end.y}"
+            dict_res["interval"] = interval
+
         else:
             dict_res["line"] = None
+            dict_res["interval"] = None
+
         return dict_res
 
     def copy(self):
@@ -258,6 +281,22 @@ class Block:
                         self.line.set_equation_from_direction_and_point(float(button_value), Point(self.x, self.y))
                     else:
                         self.line = None
+                case 135:
+                    interval = button_value
+                    if self.line is not None:
+                        if interval is not None:
+                            start = float(interval[:interval.find("-")])
+                            end = float(interval[interval.find("-")+1:])
+                        else:
+                            start = 0
+                            end = 1618
+
+                        if self.line.slope is not None:
+                            self.line.start = Point(start, start*self.line.slope+self.line.y_intercept)
+                            self.line.end = Point(end, end*self.line.slope+self.line.y_intercept)
+                        else:
+                            self.line.start = Point(self.line.y_intercept, start)
+                            self.line.end = Point(self.line.y_intercept, end)
 
 
             if self.type == "OpticalMedium" \
@@ -279,18 +318,23 @@ class Block:
     def get_attribute_id_for_edit_interface(self) -> tuple[list[int], dict]:
         """ Renvoie la liste des id de boutons qui doivent apparaître,
         car ils correspondent à des attributs """
-        returned_list = [101, 102, 103, 104, 105, 106, 131, 132, 133, 134] # Coords xy + direction toujours là
+        returned_list = [101, 102, 103, 104, 105, 106, 131, 132, 133, 134, 135, 136] # Coords xy + direction toujours là
         
         if self.line is not None:
             line = self.line.direction
+            if self.line.slope is not None:
+                interval = f"{self.line.start.x}-{self.line.end.x}"
+            else:
+                interval = f"{self.line.start.y}-{self.line.end.y}"
         else:
             line = None
+            interval = None
         
         
         if self.type == "MovingBlock":
-            returned_dict = {101: self.coord1[0], 103: self.coord1[1], 105: self.direction, 131: self.can_be_rotated, 133: line}
+            returned_dict = {101: self.coord1[0], 103: self.coord1[1], 105: self.direction, 131: self.can_be_rotated, 133: line, 135: interval}
         else:
-            returned_dict = {101: self.x, 103: self.y, 105: self.direction, 131: self.can_be_rotated, 133: line}
+            returned_dict = {101: self.x, 103: self.y, 105: self.direction, 131: self.can_be_rotated, 133: line, 135: interval}
         dict_attribute = self.to_dict()
         for attribute in dict_attribute:
             match attribute:
